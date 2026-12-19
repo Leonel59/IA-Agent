@@ -1,5 +1,7 @@
 <div align="center">
 
+**Idiomas:** **Español** · [English](./README.en.md)
+
 # IA a Escala Institucional: +800K Líneas de Código
 
 **Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza Técnica en Sistemas Empresariales Reales**
@@ -11,7 +13,7 @@
 [![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
 [![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
 [![Protocol](https://img.shields.io/badge/Benchmark-Protocol_v1.0-30d158?style=flat-square)](./RESEARCH_PROTOCOL.md)
-[![Status](https://img.shields.io/badge/Status-Active_Research-6e6e73?style=flat-square)](#hoja-de-ruta-hacia-publicacion-q1q2)
+[![Status](https://img.shields.io/badge/Status-Submitted_to_IEEE_Software-0ea5e9?style=flat-square)](./paper/ieee_software/main_ieee_software.tex)
 
 [Página Interactiva](https://leonel59.github.io/IA-Agent/) · [Arquitectura](#los-4-pilares-de-la-arquitectura-de-contexto) · [Sistematización](./CONTEXT_SYSTEMATIZATION.md) · [Protocolo Empírico](./RESEARCH_PROTOCOL.md) · [Plantilla AGENTS.md](./templates/AGENTS.template.md) · [Citar](#como-citar)
 
@@ -127,7 +129,8 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 - [x] Sistematización formal de contexto [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md).
 - [x] Protocolo formal de evaluación empírica [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
 - [x] **Paquete de replicabilidad archivado con DOI oficial en Zenodo:** [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271).
-- [ ] Expansión confirmatoria (`N >= 24` tareas con telemetría de tokens) y envío a revista indexada Q1/Q2.
+- [x] **Artículo enviado a *IEEE Software* (en revisión editorial).**
+- [ ] Expansión confirmatoria (`N >= 24` tareas multi-archivo con telemetría de tokens).
 
 ---
 
