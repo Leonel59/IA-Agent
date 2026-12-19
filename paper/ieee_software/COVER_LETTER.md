@@ -20,6 +20,6 @@ The manuscript fits within IEEE Software's feature-article word limit (including
 Sincerely,
 Luis Leonel Mejía Romero
 Universidad Nacional Autónoma de Honduras (UNAH)
-[EMAIL] | [ORCID]
+luisleonel596@gmail.com | https://orcid.org/0009-0002-4199-7460
 https://doi.org/10.5281/zenodo.25423271
 ```
