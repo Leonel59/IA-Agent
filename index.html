@@ -1968,96 +1968,96 @@
         <span class="section-eyebrow" data-i18n="bench_eyebrow">Referencia de Modelos &middot; Protocolo Empírico 2026</span>
         <h2 class="section-title" data-i18n="bench_title">LLM Benchmark: Modelos Frontier frente a +800K Líneas</h2>
         <p class="section-desc" data-i18n="bench_desc">
-          En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan cortos. Esta sección combina una <strong>referencia pública de modelos frontier</strong> con las métricas operativas del ecosistema SGI (directivas de <code>AGENTS.md</code>, SQL Server y Angular 18) y enlaza al protocolo formal reproducible para su validación estadística pareada.
+          En sistemas institucionales con auditorías y miles de usuarios concurrentes, elegir el agente correcto importa tanto como gobernar el contexto. Este panel compara los roles operativos de los modelos actuales &mdash;<strong>Gemini Carbon, Gemini Neon, Gemini Helium, Orchestrator (Neon + Helium), Claude Opus 5.5 / Sonnet 5.5 y Cursor Composer 2.5</strong>&mdash; sobre la arquitectura real del SGI (<code>AGENTS.md</code>, SQL Server y Angular 18).
         </p>
       </div>
 
       <div class="methodology-banner apple-reveal delay-1">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
         <div data-i18n="bench_transparency_note">
-          <strong>Nota de transparencia metodológica:</strong> el gráfico superior muestra puntajes de referencia externa (<em>Artificial Analysis Intelligence Index</em>) y las tarjetas inferiores resumen estimaciones operativas preliminares previas a la publicación del dataset completo. La evaluación controlada pareada (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se rige por <a href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener">RESEARCH_PROTOCOL.md</a>.
+          <strong>Nota de transparencia metodológica:</strong> este panel presenta <strong>perfiles operativos cualitativos por rol</strong> (no puntajes oficiales de <em>Artificial Analysis</em>) junto con metas preliminares. Los resultados cuantitativos pareados (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se publicarán en <code>results/runs.csv</code> conforme a <a href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener">RESEARCH_PROTOCOL.md</a>.
         </div>
       </div>
 
-      <!-- Artificial Analysis Intelligence Index Showcase (Frontier Models) -->
+      <!-- Operational Role Profile Panel (2026 Current Lineup) -->
       <div class="aa-benchmark-panel apple-reveal delay-1">
         <div class="aa-panel-header">
           <div class="aa-title-group">
             <span class="aa-icon-square"></span>
-            <span class="aa-panel-title">Intelligence Index</span>
-            <span class="aa-updated-pill">Updated</span>
+            <span class="aa-panel-title">Model Role Profile</span>
+            <span class="aa-updated-pill">2026 Lineup</span>
           </div>
           <div class="aa-badge-unreleased">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Artificial Analysis Benchmark
+            Operational Reference
           </div>
         </div>
-        <p class="aa-panel-subtitle" data-i18n="bench_chart_sub">Artificial Analysis Intelligence Index &middot; Higher is better &middot; Referencia externa (no sustituye el benchmark propio)</p>
+        <p class="aa-panel-subtitle" data-i18n="bench_chart_sub">Perfil relativo de profundidad de razonamiento por rol &middot; Referencia cualitativa (pendiente de benchmark empírico pareado)</p>
 
-        <!-- Vertical Bar Chart matching the screenshot -->
+        <!-- Vertical Bar Chart: Current 2026 Agents Lineup -->
         <div class="aa-chart-container">
           <div class="aa-chart-scroll-wrap">
-            <!-- 1. Claude Opus 5.5 -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('claude-opus')" title="Ver métricas de Claude Opus 5.5">
-              <div class="aa-bar-pillar" style="height: 200px; background: #c2704e;">
-                <span class="aa-bar-num">58</span>
+            <!-- 1. Gemini Carbon -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('gemini-carbon')" title="Ver perfil de Gemini Carbon">
+              <div class="aa-bar-pillar" style="height: 200px; background: linear-gradient(180deg, #6366f1, #312e81);">
+                <span class="aa-bar-num">DEEP</span>
+              </div>
+              <div class="aa-logo-icon" style="color:#6366f1; font-weight:700;">C</div>
+              <span class="aa-model-name">Gemini Carbon<br><small>(Frontier)</small></span>
+            </div>
+
+            <!-- 2. Orchestrator (Neon High + Helium) -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('orchestrator')" title="Ver perfil de Orchestrator">
+              <div class="aa-bar-pillar" style="height: 192px; background: linear-gradient(180deg, #00f0ff, #2563eb);">
+                <span class="aa-bar-num">HYB</span>
+              </div>
+              <div class="aa-logo-icon" style="color:var(--accent-cyan); font-weight:700;">OR</div>
+              <span class="aa-model-name">Orchestrator<br><small>(Neon + Helium)</small></span>
+            </div>
+
+            <!-- 3. Gemini Neon -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('gemini-neon')" title="Ver perfil de Gemini Neon">
+              <div class="aa-bar-pillar" style="height: 184px; background: linear-gradient(180deg, #0ea5e9, #0369a1);">
+                <span class="aa-bar-num">ENG</span>
+              </div>
+              <div class="aa-logo-icon" style="color:#0ea5e9; font-weight:700;">Ne</div>
+              <span class="aa-model-name">Gemini Neon<br><small>(Med / High)</small></span>
+            </div>
+
+            <!-- 4. Gemini Helium -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('gemini-helium')" title="Ver perfil de Gemini Helium">
+              <div class="aa-bar-pillar" style="height: 164px; background: repeating-linear-gradient(45deg, #22c55e, #22c55e 6px, #16a34a 6px, #16a34a 12px);">
+                <span class="aa-bar-num">FAST</span>
+              </div>
+              <div class="aa-logo-icon" style="color:#22c55e; font-weight:700;">He</div>
+              <span class="aa-model-name">Gemini Helium<br><small>(Med / High)</small></span>
+            </div>
+
+            <!-- 5. Claude Opus 5.5 -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('claude-opus')" title="Ver perfil de Claude Opus 5.5">
+              <div class="aa-bar-pillar" style="height: 196px; background: #c2704e;">
+                <span class="aa-bar-num">GOV</span>
               </div>
               <div class="aa-logo-icon">AI</div>
-              <span class="aa-model-name">Claude Opus 5.5<br><small>(max fallback)</small></span>
+              <span class="aa-model-name">Claude Opus 5.5<br><small>(Audit / Review)</small></span>
             </div>
 
-            <!-- 2. Claude Sonnet 5 -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('claude-sonnet')" title="Ver métricas de Claude Sonnet 5">
-              <div class="aa-bar-pillar" style="height: 182px; background: #d98863;">
-                <span class="aa-bar-num">53</span>
+            <!-- 6. Claude Sonnet 5.5 -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('claude-sonnet')" title="Ver perfil de Claude Sonnet 5.5">
+              <div class="aa-bar-pillar" style="height: 176px; background: #d98863;">
+                <span class="aa-bar-num">AGL</span>
               </div>
               <div class="aa-logo-icon">AI</div>
-              <span class="aa-model-name">Claude Sonnet 5<br><small>(Fable 5.1)</small></span>
+              <span class="aa-model-name">Claude Sonnet 5.5<br><small>(Medium)</small></span>
             </div>
 
-            <!-- 3. Cursor Composer 2.5 -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('composer')" title="Ver métricas de Cursor Composer 2.5">
-              <div class="aa-bar-pillar" style="height: 190px; background: linear-gradient(180deg, #00f0ff, #0284c7);">
-                <span class="aa-bar-num">55</span>
+            <!-- 7. Cursor Composer 2.5 -->
+            <div class="aa-bar-group" onclick="selectModelFromChart('composer')" title="Ver perfil de Cursor Composer 2.5">
+              <div class="aa-bar-pillar" style="height: 172px; background: #18191d; border: 1px solid rgba(255,255,255,0.22);">
+                <span class="aa-bar-num">IDE</span>
               </div>
-              <div class="aa-logo-icon" style="color:var(--accent-cyan); font-weight:700;">CR</div>
-              <span class="aa-model-name">Composer 2.5<br><small>(Agentic Core)</small></span>
-            </div>
-
-            <!-- 4. Gemini 3.8 Flash / 4 Argon -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('gemini-flash')" title="Ver métricas de Gemini 3.8 Flash">
-              <div class="aa-bar-pillar" style="height: 182px; background: repeating-linear-gradient(45deg, #22c55e, #22c55e 6px, #16a34a 6px, #16a34a 12px);">
-                <span class="aa-bar-num">53</span>
-              </div>
-              <div class="aa-logo-icon" style="color:#22c55e;">G</div>
-              <span class="aa-model-name">Gemini 3.8 Flash<br><small>4 Argon (high)</small></span>
-            </div>
-
-            <!-- 5. GPT-6.1 Sol (max) -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('gpt-sol')" title="Ver métricas de GPT-6.1 Sol">
-              <div class="aa-bar-pillar" style="height: 178px; background: #18191d; border: 1px solid rgba(255,255,255,0.22);">
-                <span class="aa-bar-num">52</span>
-              </div>
-              <div class="aa-logo-icon" style="font-size:0.65rem; font-weight:700;">SOL</div>
-              <span class="aa-model-name">GPT-6.1 Sol<br><small>(max)</small></span>
-            </div>
-
-            <!-- 6. Grok 4.7 (xhigh) -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('grok')" title="Ver métricas de Grok 4.7">
-              <div class="aa-bar-pillar" style="height: 158px; background: #7c6feb;">
-                <span class="aa-bar-num">46</span>
-              </div>
-              <div class="aa-logo-icon">X</div>
-              <span class="aa-model-name">Grok 4.7<br><small>(xhigh)</small></span>
-            </div>
-
-            <!-- 7. DeepSeek V4.1 Flash -->
-            <div class="aa-bar-group" onclick="selectModelFromChart('deepseek')" title="Ver métricas de DeepSeek V4.1 Flash">
-              <div class="aa-bar-pillar" style="height: 134px; background: #2563eb;">
-                <span class="aa-bar-num">39</span>
-              </div>
-              <div class="aa-logo-icon" style="font-size:0.65rem; font-weight:700;">DS</div>
-              <span class="aa-model-name">DeepSeek V4.1<br><small>Flash (max)</small></span>
+              <div class="aa-logo-icon" style="color:var(--accent-blue); font-weight:700;">CR</div>
+              <span class="aa-model-name">Composer 2.5<br><small>(IDE Loop)</small></span>
             </div>
           </div>
         </div>
@@ -2292,9 +2292,9 @@
 
         bench_eyebrow: "Referencia de Modelos &middot; Protocolo Empírico 2026",
         bench_title: "LLM Benchmark: Modelos Frontier frente a +800K Líneas",
-        bench_desc: "En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan cortos. Esta sección combina una <strong>referencia pública de modelos frontier</strong> con las métricas operativas del ecosistema SGI (directivas de <code>AGENTS.md</code>, SQL Server y Angular 18) y enlaza al protocolo formal reproducible para su validación estadística pareada.",
-        bench_transparency_note: "<strong>Nota de transparencia metodológica:</strong> el gráfico superior muestra puntajes de referencia externa (<em>Artificial Analysis Intelligence Index</em>) y las tarjetas inferiores resumen estimaciones operativas preliminares previas a la publicación del dataset completo. La evaluación controlada pareada (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se rige por <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
-        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; Referencia externa (no sustituye el benchmark propio)",
+        bench_desc: "En sistemas institucionales con auditorías y miles de usuarios concurrentes, elegir el agente correcto importa tanto como gobernar el contexto. Este panel compara los roles operativos de los modelos actuales &mdash;<strong>Gemini Carbon, Gemini Neon, Gemini Helium, Orchestrator (Neon + Helium), Claude Opus 5.5 / Sonnet 5.5 y Cursor Composer 2.5</strong>&mdash; sobre la arquitectura real del SGI (<code>AGENTS.md</code>, SQL Server y Angular 18).",
+        bench_transparency_note: "<strong>Nota de transparencia metodológica:</strong> este panel presenta <strong>perfiles operativos cualitativos por rol</strong> (no puntajes oficiales de <em>Artificial Analysis</em>) junto con metas preliminares. Los resultados cuantitativos pareados (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se publicarán en <code>results/runs.csv</code> conforme a <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
+        bench_chart_sub: "Perfil relativo de profundidad de razonamiento por rol &middot; Referencia cualitativa (pendiente de benchmark empírico pareado)",
         bench_flt_global: "Score Global SGI",
         bench_flt_rules: "Adherencia a AGENTS.md",
         bench_flt_sql: "Lógica SQL (+100K LOC)",
@@ -2402,9 +2402,9 @@
 
         bench_eyebrow: "Model Reference &middot; Empirical Protocol 2026",
         bench_title: "LLM Benchmark: Frontier Models vs +800K Lines of Code",
-        bench_desc: "In audited institutional systems with thousands of concurrent users, synthetic benchmarks fall short. This section pairs an <strong>external frontier-model reference</strong> with SGI operational metrics (<code>AGENTS.md</code> governance, SQL Server, and Angular 18) and links to the formal reproducible protocol for paired statistical evaluation.",
-        bench_transparency_note: "<strong>Methodological transparency note:</strong> the chart above displays external third-party reference scores (<em>Artificial Analysis Intelligence Index</em>) and the cards below summarize preliminary operational estimates prior to publishing the full dataset. The controlled paired evaluation (<em>Baseline</em> vs. <em>IA-Agent</em>, Wilcoxon/McNemar tests) follows <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
-        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; External reference (does not replace the custom benchmark)",
+        bench_desc: "In audited institutional systems with thousands of concurrent users, choosing the right agent matters as much as governing context. This panel compares the operational roles of the current lineup &mdash;<strong>Gemini Carbon, Gemini Neon, Gemini Helium, Orchestrator (Neon + Helium), Claude Opus 5.5 / Sonnet 5.5, and Cursor Composer 2.5</strong>&mdash; across the real SGI architecture (<code>AGENTS.md</code>, SQL Server, and Angular 18).",
+        bench_transparency_note: "<strong>Methodological transparency note:</strong> this panel displays <strong>qualitative operational role profiles</strong> (not official <em>Artificial Analysis</em> scores) alongside preliminary targets. Paired quantitative results (<em>Baseline</em> vs. <em>IA-Agent</em>, Wilcoxon/McNemar tests) will be published in <code>results/runs.csv</code> under <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
+        bench_chart_sub: "Relative reasoning-depth profile by role &middot; Qualitative reference (pending paired empirical benchmark)",
         bench_flt_global: "Global SGI Score",
         bench_flt_rules: "AGENTS.md Adherence",
         bench_flt_sql: "SQL Logic (+100K LOC)",
@@ -3074,193 +3074,224 @@ return result.recordset; // Transacción segura sin concatenación de cadenas.`
     }
 
     // ==========================================
-    // 6. LLM BENCHMARK: FRONTIER MODELS (SGI +800K LOC)
+    // 6. OPERATIONAL MODEL PROFILES (2026 CURRENT LINEUP)
     // ==========================================
     const benchmarkModels = [
       {
+        id: 'gemini-helium',
+        name: 'Gemini Helium',
+        vendor: 'Google DeepMind · High-Frequency Fast Execution',
+        accentColor: '#22c55e',
+        accentGrad: 'linear-gradient(135deg, #22c55e, #15803d)',
+        badge: {
+          es: 'Caballo de Batalla Diario · Sucesor de Hydrogen',
+          en: 'Daily Workhorse · Hydrogen Successor'
+        },
+        scores: {
+          global: 95.0,
+          rules: 95.5,
+          sql: 94.0,
+          tokens: 99.0
+        },
+        metrics: [
+          { key: 'rules', val: 95.5 },
+          { key: 'sql', val: 94.0 },
+          { key: 'angular', val: 96.0 },
+          { key: 'tokens', val: 99.0 }
+        ],
+        highlight: {
+          es: '<strong>Máxima eficiencia de cuota y velocidad para iteración diaria.</strong> Ideal para ajustes de UI/CSS en Angular 18, endpoints sencillos, búsquedas acotadas y replicación en los 5 módulos similares sin saturar el presupuesto de tokens.',
+          en: '<strong>Peak quota efficiency and speed for daily iteration.</strong> Ideal for Angular 18 UI/CSS updates, simple endpoints, scoped searches, and multi-module replication without exhausting token budgets.'
+        },
+        role: {
+          es: 'Ejecución Rápida Diaria',
+          en: 'Fast Daily Execution'
+        }
+      },
+      {
+        id: 'gemini-neon',
+        name: 'Gemini Neon',
+        vendor: 'Google DeepMind · Complex Engineering & Reasoning',
+        accentColor: '#0ea5e9',
+        accentGrad: 'linear-gradient(135deg, #0ea5e9, #0369a1)',
+        badge: {
+          es: 'Punto Dulce · Debugging y Seguridad',
+          en: 'Sweet Spot · Debugging & Security'
+        },
+        scores: {
+          global: 98.2,
+          rules: 98.5,
+          sql: 98.0,
+          tokens: 95.5
+        },
+        metrics: [
+          { key: 'rules', val: 98.5 },
+          { key: 'sql', val: 98.0 },
+          { key: 'angular', val: 98.0 },
+          { key: 'tokens', val: 95.5 }
+        ],
+        highlight: {
+          es: '<strong>Equilibrio óptimo entre razonamiento profundo y velocidad.</strong> Destaca en componentes masivos (+5K líneas), validación de permisos/RBAC en backend, depuración de flujos largos y procedimientos almacenados críticos.',
+          en: '<strong>Optimal balance between deep reasoning and speed.</strong> Excels on massive components (+5K LOC), backend RBAC/security validation, long-flow debugging, and critical stored procedures.'
+        },
+        role: {
+          es: 'Ingeniería Compleja',
+          en: 'Complex Engineering'
+        }
+      },
+      {
+        id: 'orchestrator',
+        name: 'Orchestrator (Neon + Helium)',
+        vendor: 'Google Antigravity · Hybrid Planner + Executor',
+        accentColor: '#00f0ff',
+        accentGrad: 'linear-gradient(135deg, #00f0ff, #2563eb)',
+        badge: {
+          es: 'Multi-Archivo · Planificador + Ejecutor',
+          en: 'Multi-File · Planner + Executor'
+        },
+        scores: {
+          global: 98.8,
+          rules: 98.5,
+          sql: 97.8,
+          tokens: 98.0
+        },
+        metrics: [
+          { key: 'rules', val: 98.5 },
+          { key: 'sql', val: 97.8 },
+          { key: 'angular', val: 98.8 },
+          { key: 'tokens', val: 98.0 }
+        ],
+        highlight: {
+          es: '<strong>Separación limpia entre diseño y ejecución.</strong> Neon planifica la arquitectura y contratos completos (Angular + Express + SQL), mientras Helium aplica ediciones paralelas, comandos y verificaciones con menor costo.',
+          en: '<strong>Clean separation between design and execution.</strong> Neon plans full architecture and contracts (Angular + Express + SQL), while Helium executes parallel edits, commands, and checks at lower cost.'
+        },
+        role: {
+          es: 'Orquestación Full-Stack',
+          en: 'Full-Stack Orchestration'
+        }
+      },
+      {
+        id: 'gemini-carbon',
+        name: 'Gemini Carbon',
+        vendor: 'Google DeepMind · Deep Frontier Reasoning',
+        accentColor: '#6366f1',
+        accentGrad: 'linear-gradient(135deg, #6366f1, #312e81)',
+        badge: {
+          es: 'Arquitectura Crítica · Casos Puntuales',
+          en: 'Critical Architecture · High-Stakes Tasks'
+        },
+        scores: {
+          global: 99.2,
+          rules: 99.0,
+          sql: 99.2,
+          tokens: 91.5
+        },
+        metrics: [
+          { key: 'rules', val: 99.0 },
+          { key: 'sql', val: 99.2 },
+          { key: 'angular', val: 98.5 },
+          { key: 'tokens', val: 91.5 }
+        ],
+        highlight: {
+          es: '<strong>Máxima profundidad para problemas de largo horizonte.</strong> Reservado para decisiones de arquitectura (ej. transición SGI CRIS / CERIF), auditorías profundas y bugs intermitentes de alta complejidad.',
+          en: '<strong>Maximum depth for long-horizon problems.</strong> Reserved for architecture decisions (e.g., SGI CRIS / CERIF transitions), deep audits, and high-complexity intermittent bugs.'
+        },
+        role: {
+          es: 'Razonamiento Frontier',
+          en: 'Frontier Reasoning'
+        }
+      },
+      {
         id: 'claude-opus',
-        name: 'Claude Opus 5.5 / Sonnet 5',
-        vendor: 'Anthropic · Frontier Reasoning (Index: 58)',
+        name: 'Claude Opus 5.5',
+        vendor: 'Anthropic · Frontier Governance & Audit',
         accentColor: '#c2704e',
         accentGrad: 'linear-gradient(135deg, #c2704e, #ea580c)',
         badge: {
-          es: '#1 Intelligence Index · Cero Regresiones',
-          en: '#1 Intelligence Index · Zero Regressions'
+          es: 'Segunda Opinión · Gobernanza Estricta',
+          en: 'Second Opinion · Strict Governance'
         },
         scores: {
-          global: 99.4,
-          rules: 99.8,
-          sql: 98.2,
-          tokens: 97.0
+          global: 98.9,
+          rules: 99.2,
+          sql: 98.0,
+          tokens: 92.5
         },
         metrics: [
-          { key: 'rules', val: 99.8 },
-          { key: 'sql', val: 98.2 },
-          { key: 'angular', val: 99.5 },
-          { key: 'tokens', val: 97.0 }
+          { key: 'rules', val: 99.2 },
+          { key: 'sql', val: 98.0 },
+          { key: 'angular', val: 98.8 },
+          { key: 'tokens', val: 92.5 }
         ],
         highlight: {
-          es: '<strong>El estándar de oro absoluto en gobernanza.</strong> Acata al 100% las directivas negativas de <code>AGENTS.md</code>, jamás toca código fuera del alcance, respeta el presupuesto de &lt;1,500 líneas y produce refactorizaciones atómicas sin romper tipos.',
-          en: '<strong>The absolute gold standard in governance.</strong> Obeys 100% of negative directives from <code>AGENTS.md</code>, never touches out-of-scope files, respects the &lt;1,500 line budget, and produces atomic refactorings without type breaks.'
+          es: '<strong>Referente sólido en adherencia a reglas y revisión crítica.</strong> Excelente como segunda perspectiva en auditorías de seguridad, refactors delicados y validación de cambios transversales.',
+          en: '<strong>Strong reference in rule adherence and critical review.</strong> Excellent second opinion for security audits, delicate refactors, and cross-cutting change validation.'
         },
         role: {
-          es: 'Líder Absoluto en Gobernanza',
-          en: 'Absolute Leader in Governance'
+          es: 'Auditoría y Gobernanza',
+          en: 'Audit & Governance'
+        }
+      },
+      {
+        id: 'claude-sonnet',
+        name: 'Claude Sonnet 5.5',
+        vendor: 'Anthropic · Agile Reasoning & Refactor',
+        accentColor: '#d98863',
+        accentGrad: 'linear-gradient(135deg, #d98863, #b45309)',
+        badge: {
+          es: 'Alternativa Ágil · Redacción Técnica',
+          en: 'Agile Alternative · Technical Writing'
+        },
+        scores: {
+          global: 96.8,
+          rules: 97.2,
+          sql: 96.0,
+          tokens: 95.8
+        },
+        metrics: [
+          { key: 'rules', val: 97.2 },
+          { key: 'sql', val: 96.0 },
+          { key: 'angular', val: 97.0 },
+          { key: 'tokens', val: 95.8 }
+        ],
+        highlight: {
+          es: '<strong>Agilidad equilibrada para refactors puntuales y documentación.</strong> Alternativa práctica cuando se busca contrastar propuestas de diseño o revisar claridad de código y contratos.',
+          en: '<strong>Balanced agility for targeted refactors and documentation.</strong> Practical alternative when contrasting design proposals or reviewing code and contract clarity.'
+        },
+        role: {
+          es: 'Refactors y Revisión Ágil',
+          en: 'Agile Refactors & Review'
         }
       },
       {
         id: 'composer',
         name: 'Cursor Composer 2.5',
-        vendor: 'Cursor AI · Native Agentic Core (Index: 55)',
-        accentColor: '#00f0ff',
-        accentGrad: 'linear-gradient(135deg, #00f0ff, #0284c7)',
-        badge: {
-          es: 'Motor Agéntico IDE · Multi-File Loop',
-          en: 'IDE Agentic Core · Multi-File Loop'
-        },
-        scores: {
-          global: 98.6,
-          rules: 99.0,
-          sql: 97.5,
-          tokens: 98.5
-        },
-        metrics: [
-          { key: 'rules', val: 99.0 },
-          { key: 'sql', val: 97.5 },
-          { key: 'angular', val: 98.9 },
-          { key: 'tokens', val: 98.5 }
-        ],
-        highlight: {
-          es: '<strong>Orquestador agéntico nativo del IDE.</strong> Lee directamente las skills locales (<code>.agents/skills/</code>), ejecuta diffs atómicos multi-archivo y valida sintaxis con TypeScript linter en bucle cerrado antes de confirmar cambios.',
-          en: '<strong>Native IDE agentic orchestrator.</strong> Directly ingests local skills (<code>.agents/skills/</code>), executes atomic multi-file diffs, and validates syntax with TypeScript linter in a closed loop before committing changes.'
-        },
-        role: {
-          es: 'Orquestación Agéntica en Cursor',
-          en: 'Agentic Orchestration in Cursor'
-        }
-      },
-      {
-        id: 'gemini-flash',
-        name: 'Gemini 3.8 Flash / 4 Argon',
-        vendor: 'Google DeepMind · 5M Multimodal Context (Index: 53)',
-        accentColor: '#22c55e',
-        accentGrad: 'linear-gradient(135deg, #22c55e, #15803d)',
-        badge: {
-          es: '5M Context · Ingesta Total de BD',
-          en: '5M Context · Full Database Ingestion'
-        },
-        scores: {
-          global: 97.8,
-          rules: 96.5,
-          sql: 99.6,
-          tokens: 96.0
-        },
-        metrics: [
-          { key: 'rules', val: 96.5 },
-          { key: 'sql', val: 99.6 },
-          { key: 'angular', val: 96.0 },
-          { key: 'tokens', val: 96.0 }
-        ],
-        highlight: {
-          es: '<strong>Líder absoluto en ingesta de esquemas masivos.</strong> Mantiene en memoria activa las +100k líneas de código SQL Server (1,167 Stored Procedures) y resuelve referencias cruzadas sin perder precisión de aguja en el pajar.',
-          en: '<strong>Absolute leader in massive schema ingestion.</strong> Retains +100k lines of SQL Server code (1,167 Stored Procedures) in active memory, resolving cross-references with needle-in-a-haystack precision.'
-        },
-        role: {
-          es: 'Mapeo Masivo de Base de Datos',
-          en: 'Massive Database Mapping'
-        }
-      },
-      {
-        id: 'gpt-sol',
-        name: 'GPT-6.1 Sol (max)',
-        vendor: 'OpenAI · Frontier Architecture (Index: 52)',
-        accentColor: '#f59e0b',
-        accentGrad: 'linear-gradient(135deg, #f59e0b, #b45309)',
-        badge: {
-          es: 'Razonamiento Autónomo Avanzado',
-          en: 'Advanced Autonomous Reasoning'
-        },
-        scores: {
-          global: 97.5,
-          rules: 95.2,
-          sql: 98.0,
-          tokens: 94.5
-        },
-        metrics: [
-          { key: 'rules', val: 95.2 },
-          { key: 'sql', val: 98.0 },
-          { key: 'angular', val: 96.8 },
-          { key: 'tokens', val: 94.5 }
-        ],
-        highlight: {
-          es: '<strong>Extraordinaria capacidad deductiva en transacciones complejas.</strong> Resuelve concurrencia pesada y dependencias cruzadas en SQL Server; síntesis arquitectónica de alto calibre en endpoints de backend.',
-          en: '<strong>Extraordinary deductive power in complex transactions.</strong> Solves heavy concurrency and cross-dependencies in SQL Server; top-tier architectural synthesis across backend endpoints.'
-        },
-        role: {
-          es: 'Razonamiento y Algoritmos Pesados',
-          en: 'Heavy Reasoning and Algorithms'
-        }
-      },
-      {
-        id: 'grok',
-        name: 'Grok 4.7 (xhigh)',
-        vendor: 'xAI · Real-time Compute Cluster (Index: 46)',
-        accentColor: '#a855f7',
-        accentGrad: 'linear-gradient(135deg, #a855f7, #6d28d9)',
-        badge: {
-          es: 'Cómputo & Grafos de Dependencias',
-          en: 'Compute & Dependency Graphs'
-        },
-        scores: {
-          global: 95.2,
-          rules: 93.5,
-          sql: 94.8,
-          tokens: 96.2
-        },
-        metrics: [
-          { key: 'rules', val: 93.5 },
-          { key: 'sql', val: 94.8 },
-          { key: 'angular', val: 94.0 },
-          { key: 'tokens', val: 96.2 }
-        ],
-        highlight: {
-          es: '<strong>Velocidad de procesamiento extrema para trazar dependencias.</strong> Analiza rápidamente dependencias cruzadas entre los más de 800k LOC, auditando permisos de seguridad y roles de usuario concurrentes.',
-          en: '<strong>Extreme processing speed for dependency tracking.</strong> Rapidly analyzes cross-dependencies across +800k LOC, auditing security permissions and concurrent user roles.'
-        },
-        role: {
-          es: 'Cálculo Masivo de Grafos',
-          en: 'Massive Graph Computation'
-        }
-      },
-      {
-        id: 'deepseek',
-        name: 'DeepSeek V4.1 Flash (max)',
-        vendor: 'DeepSeek · Open Weights Frontier (Index: 39)',
+        vendor: 'Cursor AI · Native IDE Multi-File Loop',
         accentColor: '#3b82f6',
         accentGrad: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
         badge: {
-          es: 'Máxima Eficiencia Costo/Token',
-          en: 'Maximum Cost/Token Efficiency'
+          es: 'Bucle Nativo del IDE · Ediciones Atómicas',
+          en: 'Native IDE Loop · Atomic Edits'
         },
         scores: {
-          global: 93.4,
-          rules: 92.0,
-          sql: 93.5,
-          tokens: 97.5
+          global: 96.5,
+          rules: 96.8,
+          sql: 95.5,
+          tokens: 97.2
         },
         metrics: [
-          { key: 'rules', val: 92.0 },
-          { key: 'sql', val: 93.5 },
-          { key: 'angular', val: 91.8 },
-          { key: 'tokens', val: 97.5 }
+          { key: 'rules', val: 96.8 },
+          { key: 'sql', val: 95.5 },
+          { key: 'angular', val: 96.8 },
+          { key: 'tokens', val: 97.2 }
         ],
         highlight: {
-          es: '<strong>Cadena de pensamiento transparente y altamente optimizada.</strong> Valida reglas de negocio complejas con un ratio de consumo computacional inmejorable, ideal para despliegues locales y entornos offline.',
-          en: '<strong>Transparent, highly-optimized chain of thought.</strong> Validates complex business logic with an unbeatable compute-consumption ratio, ideal for on-premise and offline deployments.'
+          es: '<strong>Integración directa con el editor y skills locales.</strong> Facilita diffs atómicos multi-archivo e iteración rápida en conjunto con <code>AGENTS.md</code> y validación de tipos.',
+          en: '<strong>Direct integration with the editor and local skills.</strong> Streamlines atomic multi-file diffs and fast iteration alongside <code>AGENTS.md</code> and type checking.'
         },
         role: {
-          es: 'Verificación On-Premise',
-          en: 'On-Premise Verification'
+          es: 'Edición Multi-Archivo IDE',
+          en: 'Multi-File IDE Editing'
         }
       }
     ];
