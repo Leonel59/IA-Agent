@@ -2116,10 +2116,10 @@
          ========================================================== -->
     <section class="section-wrap" id="research-section">
       <div class="section-header apple-reveal">
-        <span class="section-eyebrow" data-i18n="res_eyebrow">Rigor Académico &middot; Ciencia Abierta</span>
-        <h2 class="section-title" data-i18n="res_title">Protocolo Reproducible, Validez y Cómo Citar</h2>
+        <span class="section-eyebrow" data-i18n="res_eyebrow">Metodología &middot; Ciencia Abierta</span>
+        <h2 class="section-title" data-i18n="res_title">Protocolo Reproducible y Artefactos Abiertos</h2>
         <p class="section-desc" data-i18n="res_desc">
-          Todo lo necesario para que un revisor, investigador o equipo de ingeniería pueda auditar el diseño experimental, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones en su propio repositorio.
+          Todo lo necesario para auditar el enfoque técnico, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones de gobernanza en cualquier repositorio de gran escala.
         </p>
       </div>
 
@@ -2159,36 +2159,21 @@
           <span class="artifact-desc" data-i18n="art2_desc">Constitución operativa genérica y anonimizada con umbral de 1.000 líneas, búsquedas acotadas y checklist mínimo de seguridad.</span>
           <span class="artifact-cta" data-i18n="art_open">Ver en GitHub &rarr;</span>
         </a>
-        <a class="artifact-card" href="https://github.com/Leonel59/IA-Agent" target="_blank" rel="noopener">
-          <span class="artifact-label">github.com/Leonel59/IA-Agent</span>
-          <span class="artifact-title" data-i18n="art3_title">Repositorio y Hoja de Ruta</span>
-          <span class="artifact-desc" data-i18n="art3_desc">Documentación completa, recursos visuales, evolución hacia preprint con DOI (Zenodo/arXiv) y futuro envío a revista Q1/Q2.</span>
-          <span class="artifact-cta" data-i18n="art_repo">Explorar repo &rarr;</span>
+        <a class="artifact-card" href="https://github.com/Leonel59/IA-Agent/blob/main/CONTEXT_SYSTEMATIZATION.md" target="_blank" rel="noopener">
+          <span class="artifact-label">CONTEXT_SYSTEMATIZATION.md</span>
+          <span class="artifact-title" data-i18n="art3_title">Sistematización de Contexto</span>
+          <span class="artifact-desc" data-i18n="art3_desc">Taxonomía de 4 capas, ciclo de vida agéntico, matriz de decisión por tarea, catálogo de 8 modos de falla y modelo de madurez.</span>
+          <span class="artifact-cta" data-i18n="art_open">Ver en GitHub &rarr;</span>
         </a>
       </div>
 
       <div class="validity-card apple-reveal delay-2">
-        <h3 data-i18n="val_title">Amenazas a la Validez &amp; Higiene de Privacidad</h3>
+        <h3 data-i18n="val_title">Validez Metodológica &amp; Higiene de Privacidad</h3>
         <div class="validity-list">
           <div data-i18n="val_internal"><strong>Validez interna</strong>Mitigada mediante mismo commit inicial por tarea, repeticiones (2–3 corridas) y registro exacto de modelo y fecha.</div>
           <div data-i18n="val_external"><strong>Validez externa</strong>Evaluación nacida en Angular + Node.js + SQL Server; los principios de contexto se documentan de forma agnóstica al stack.</div>
           <div data-i18n="val_privacy"><strong>Privacidad y ética</strong>Cero código privado, credenciales, URLs internas ni datos personales reales de la institución. Todos los artefactos son anonimizados o sintéticos.</div>
         </div>
-      </div>
-
-      <div class="bibtex-panel apple-reveal delay-3">
-        <div class="bibtex-header">
-          <span>BibTeX &middot; Citation</span>
-          <button class="bibtex-copy-btn" type="button" onclick="copyBibtex()" data-i18n="bibtex_copy">Copiar BibTeX</button>
-        </div>
-        <pre class="bibtex-code" id="bibtex-source">@misc{mejia2026iaagent,
-  author       = {Mejía Romero, Luis Leonel},
-  title        = {IA a Escala Institucional: Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza en Sistemas de +800K Líneas de Código},
-  year         = {2026},
-  publisher    = {GitHub},
-  howpublished = {\url{https://github.com/Leonel59/IA-Agent}},
-  note         = {Interactive case study and empirical evaluation protocol: https://leonel59.github.io/IA-Agent/}
-}</pre>
       </div>
     </section>
 
@@ -2217,9 +2202,9 @@
     <div class="footer-text">
       <nav class="footer-links" aria-label="Enlaces del caso de estudio">
         <a href="https://github.com/Leonel59/IA-Agent" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Leonel59/IA-Agent/blob/main/CONTEXT_SYSTEMATIZATION.md" target="_blank" rel="noopener" data-i18n="footer_sys">Sistematización</a>
         <a href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener" data-i18n="footer_protocol">Protocolo Empírico</a>
         <a href="https://github.com/Leonel59/IA-Agent/blob/main/templates/AGENTS.template.md" target="_blank" rel="noopener" data-i18n="footer_template">Plantilla AGENTS.md</a>
-        <a href="#research-section" data-i18n="footer_cite">Citar (BibTeX)</a>
       </nav>
       <p class="footer-apple-tag" data-i18n="footer_tag">Luis Leonel Mejía Romero &middot; Ingeniería de Contexto &middot; 2026</p>
     </div>
@@ -2307,9 +2292,9 @@
         bstat3_desc: "Meta de verificación limpia en Angular 18 con Signals y OnPush a la primera pasada sin alterar dependencias.",
         bench_prelim_note: "* Cifras ilustrativas/preliminares sujetas a reemplazo por mediana e IQR auditables una vez publicado <code>results/runs.csv</code> conforme a <code>RESEARCH_PROTOCOL.md</code>.",
 
-        res_eyebrow: "Rigor Académico &middot; Ciencia Abierta",
-        res_title: "Protocolo Reproducible, Validez y Cómo Citar",
-        res_desc: "Todo lo necesario para que un revisor, investigador o equipo de ingeniería pueda auditar el diseño experimental, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones en su propio repositorio.",
+        res_eyebrow: "Metodología &middot; Ciencia Abierta",
+        res_title: "Protocolo Reproducible y Artefactos Abiertos",
+        res_desc: "Todo lo necesario para auditar el enfoque técnico, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones de gobernanza en cualquier repositorio de gran escala.",
         rq1_title: "Consumo de contexto y turnos",
         rq1_desc: "¿Cuánto se reducen los <code>input_tokens</code>, <code>output_tokens</code> y turnos necesarios al aplicar lectura parcial por rangos y reglas de <code>AGENTS.md</code>?",
         rq2_title: "Resolución correcta y alcance",
@@ -2322,11 +2307,10 @@
         art1_desc: "Condiciones Baseline vs. IA-Agent, 6 categorías de tareas (20–30 casos), esquema CSV y pruebas estadísticas Wilcoxon/McNemar.",
         art2_title: "Plantilla Abierta Reutilizable",
         art2_desc: "Constitución operativa genérica y anonimizada con umbral de 1.000 líneas, búsquedas acotadas y checklist mínimo de seguridad.",
-        art3_title: "Repositorio y Hoja de Ruta",
-        art3_desc: "Documentación completa, recursos visuales, evolución hacia preprint con DOI (Zenodo/arXiv) y futuro envío a revista Q1/Q2.",
+        art3_title: "Sistematización de Contexto",
+        art3_desc: "Taxonomía de 4 capas, ciclo de vida agéntico, matriz de decisión por tarea, catálogo de 8 modos de falla y modelo de madurez.",
         art_open: "Ver en GitHub &rarr;",
-        art_repo: "Explorar repo &rarr;",
-        val_title: "Amenazas a la Validez &amp; Higiene de Privacidad",
+        val_title: "Validez Metodológica &amp; Higiene de Privacidad",
         val_internal: "<strong>Validez interna</strong>Mitigada mediante mismo commit inicial por tarea, repeticiones (2–3 corridas) y registro exacto de modelo y fecha.",
         val_external: "<strong>Validez externa</strong>Evaluación nacida en Angular + Node.js + SQL Server; los principios de contexto se documentan de forma agnóstica al stack.",
         val_privacy: "<strong>Privacidad y ética</strong>Cero código privado, credenciales, URLs internas ni datos personales reales de la institución. Todos los artefactos son anonimizados o sintéticos.",
@@ -2335,9 +2319,9 @@
 
         manifesto_quote: "&ldquo;La inteligencia artificial no reemplaza al arquitecto de software: premia al desarrollador que sabe estructurar, documentar y gobernar su sistema.&rdquo;",
         footer_top: "Inicio",
+        footer_sys: "Sistematización",
         footer_protocol: "Protocolo Empírico",
         footer_template: "Plantilla AGENTS.md",
-        footer_cite: "Citar (BibTeX)",
         footer_tag: "Luis Leonel Mejía Romero &middot; Ingeniería de Contexto &middot; 2026"
       },
       en: {
@@ -2417,9 +2401,9 @@
         bstat3_desc: "Target first-pass clean verification in Angular 18 with Signals and OnPush without altering dependencies.",
         bench_prelim_note: "* Illustrative/preliminary figures to be replaced by auditable median and IQR metrics once <code>results/runs.csv</code> is published under <code>RESEARCH_PROTOCOL.md</code>.",
 
-        res_eyebrow: "Academic Rigor &middot; Open Science",
-        res_title: "Reproducible Protocol, Validity & How to Cite",
-        res_desc: "Everything a peer reviewer, researcher, or engineering team needs to audit the experimental design, reuse the <code>AGENTS.md</code> template, and replicate measurements on their own repository.",
+        res_eyebrow: "Methodology &middot; Open Science",
+        res_title: "Reproducible Protocol & Open Artifacts",
+        res_desc: "Everything needed to audit the technical approach, reuse the <code>AGENTS.md</code> template, and replicate governance measurements in any large-scale repository.",
         rq1_title: "Context usage and turns",
         rq1_desc: "How much do <code>input_tokens</code>, <code>output_tokens</code>, and total turns drop when applying ranged partial reads and <code>AGENTS.md</code> rules?",
         rq2_title: "Correctness and scope",
@@ -2432,11 +2416,10 @@
         art1_desc: "Baseline vs. IA-Agent conditions, 6 task categories (20–30 cases), CSV schema, and Wilcoxon/McNemar statistical tests.",
         art2_title: "Reusable Open Template",
         art2_desc: "Generic, anonymized operating constitution with a 1,000-line partial-read threshold, scoped searches, and minimum security checklist.",
-        art3_title: "Repository & Roadmap",
-        art3_desc: "Full documentation, visual assets, path toward a DOI preprint (Zenodo/arXiv), and future Q1/Q2 journal submission.",
+        art3_title: "Context Systematization",
+        art3_desc: "4-layer taxonomy, agentic lifecycle, per-task decision matrix, 8-item failure-mode catalog, and maturity model.",
         art_open: "View on GitHub &rarr;",
-        art_repo: "Explore repo &rarr;",
-        val_title: "Threats to Validity &amp; Privacy Hygiene",
+        val_title: "Methodological Validity &amp; Privacy Hygiene",
         val_internal: "<strong>Internal validity</strong>Mitigated using an identical initial commit per task, repeated runs (2–3), and exact logging of model and date.",
         val_external: "<strong>External validity</strong>Evaluation rooted in Angular + Node.js + SQL Server; context principles are documented in a stack-agnostic form.",
         val_privacy: "<strong>Privacy & ethics</strong>Zero private source code, credentials, internal URLs, or personal institutional data. All artifacts are anonymized or synthetic.",
@@ -2445,9 +2428,9 @@
 
         manifesto_quote: "&ldquo;Artificial intelligence does not replace the software architect: it rewards the developer who knows how to structure, document, and govern their system.&rdquo;",
         footer_top: "Top",
+        footer_sys: "Systematization",
         footer_protocol: "Empirical Protocol",
         footer_template: "AGENTS.md Template",
-        footer_cite: "Cite (BibTeX)",
         footer_tag: "Luis Leonel Mejía Romero &middot; Context Engineering &middot; 2026"
       }
     };
