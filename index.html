@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IA a Escala Institucional: +800K Líneas de Código en SGI-UNAH</title>
   <meta name="description" content="Caso de estudio y protocolo reproducible sobre cómo la ingeniería de contexto, AGENTS.md y agentes de IA gobiernan un repositorio institucional de más de 800,000 líneas de código.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1636,6 +1638,397 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* ==========================================================
+       INSTITUTIONAL JOURNAL / MACOS RECTANGULAR GLASS OVERRIDES
+       ========================================================== */
+    .ambient-glow {
+      opacity: 0.45;
+      filter: blur(110px);
+    }
+
+    .stat-card,
+    .comp-box,
+    .bento-card,
+    .video-showcase-container,
+    .sim-container,
+    .aa-benchmark-panel,
+    .bench-card,
+    .bench-stat-card,
+    .rq-card,
+    .artifact-card,
+    .validity-card,
+    .methodology-banner,
+    .bibtex-panel {
+      border-radius: 10px !important;
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, var(--card-shadow);
+    }
+
+    body.theme-light .stat-card,
+    body.theme-light .comp-box,
+    body.theme-light .bento-card,
+    body.theme-light .rq-card,
+    body.theme-light .artifact-card,
+    body.theme-light .validity-card,
+    body.theme-light .aa-benchmark-panel,
+    body.theme-light .bench-card,
+    body.theme-light .bench-stat-card {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-eyebrow,
+    .eyebrow,
+    .rq-tag {
+      border-radius: 4px !important;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn-apple,
+    .chip-btn,
+    .bench-filter-btn,
+    .footer-glass-btn {
+      border-radius: 8px !important;
+    }
+
+    .hero-title {
+      letter-spacing: -0.032em;
+    }
+
+    .section-header {
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    /* ==========================================================
+       FAILURE MODES EXPLORER (MF-01 to MF-08)
+       ========================================================== */
+    .fm-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .fm-filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s var(--apple-ease);
+    }
+
+    .fm-filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-focus);
+    }
+
+    .fm-filter-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-body);
+      border-color: var(--text-primary);
+    }
+
+    .fm-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .fm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .fm-card {
+      text-align: left;
+      width: 100%;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s var(--apple-ease), background 0.2s var(--apple-ease), transform 0.2s var(--apple-ease);
+    }
+
+    .fm-card:hover {
+      border-color: var(--border-focus);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .fm-card.active {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue) inset;
+      background: var(--bg-card-hover);
+    }
+
+    .fm-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+
+    .fm-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      letter-spacing: 0.04em;
+    }
+
+    .fm-layer-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      background: rgba(127, 127, 127, 0.08);
+    }
+
+    .fm-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .fm-detail-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.5rem;
+      backdrop-filter: blur(22px);
+      position: sticky;
+      top: 84px;
+    }
+
+    .fm-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .fm-detail-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 0.2rem;
+    }
+
+    .fm-detail-block {
+      margin-bottom: 1rem;
+    }
+
+    .fm-detail-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .fm-detail-text {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .fm-metric-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 4px;
+      padding: 0.22rem 0.55rem;
+      margin: 0.2rem 0.35rem 0 0;
+    }
+
+    body.theme-light .fm-metric-chip {
+      color: #0369a1;
+      background: rgba(2, 132, 199, 0.08);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    /* ==========================================================
+       INTERACTIVE AGENTS.MD GENERATOR
+       ========================================================== */
+    .gen-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .gen-controls-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.4rem;
+      backdrop-filter: blur(22px);
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .gen-field label.gen-lbl {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .gen-input,
+    .gen-select {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .gen-input:focus,
+    .gen-select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .gen-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 0.6rem;
+    }
+
+    .gen-check {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gen-check input {
+      accent-color: var(--accent-blue);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+
+    .gen-preview-panel {
+      background: var(--code-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .gen-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #c9d1d9;
+    }
+
+    .gen-preview-actions {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .gen-action-btn {
+      padding: 0.34rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f5f5f7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gen-action-btn:hover {
+      background: rgba(41, 151, 255, 0.22);
+      border-color: rgba(41, 151, 255, 0.55);
+    }
+
+    .gen-action-btn.primary {
+      background: #0071e3;
+      border-color: #0071e3;
+      color: #ffffff;
+    }
+
+    .gen-action-btn.primary:hover {
+      background: #0077ed;
+    }
+
+    .gen-code {
+      margin: 0;
+      padding: 1.15rem 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.58;
+      color: #e6edf3;
+      max-height: 500px;
+      overflow: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 960px) {
+      .fm-layout,
+      .gen-layout {
+        grid-template-columns: 1fr;
+      }
+      .fm-detail-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .fm-grid,
+      .gen-checks {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body id="hero-section">
@@ -2112,7 +2505,124 @@
     </section>
 
     <!-- ==========================================================
-         RESEARCH, METHODOLOGY & REPRODUCIBILITY (Q1/Q2 READY)
+         #2 FAILURE MODES EXPLORER (MF-01 TO MF-08)
+         ========================================================== -->
+    <section class="section-wrap" id="failures-section">
+      <div class="section-header apple-reveal">
+        <span class="section-eyebrow" data-i18n="fm_eyebrow">Sistematización &middot; Diagnóstico Técnico</span>
+        <h2 class="section-title" data-i18n="fm_title">Explorador de los 8 Modos de Falla</h2>
+        <p class="section-desc" data-i18n="fm_desc">
+          Catalogación técnica de los fallos recurrentes al operar agentes de IA sobre sistemas de gran escala. Selecciona un modo de falla para inspeccionar el síntoma, la contramedida operativa y la métrica asociada.
+        </p>
+      </div>
+
+      <div class="fm-filter-bar apple-reveal delay-1" role="tablist" aria-label="Filtrar por capa">
+        <button class="fm-filter-btn active" type="button" onclick="filterFailures('all', this)" data-i18n="fm_flt_all">Todos (8)</button>
+        <button class="fm-filter-btn" type="button" onclick="filterFailures('C1', this)" data-i18n="fm_flt_c1">C1 · Constitucional</button>
+        <button class="fm-filter-btn" type="button" onclick="filterFailures('C2', this)" data-i18n="fm_flt_c2">C2 · Modular</button>
+        <button class="fm-filter-btn" type="button" onclick="filterFailures('C3', this)" data-i18n="fm_flt_c3">C3 · Contratos</button>
+        <button class="fm-filter-btn" type="button" onclick="filterFailures('C4', this)" data-i18n="fm_flt_c4">C4 · Verificación</button>
+      </div>
+
+      <div class="fm-layout apple-reveal delay-2">
+        <div class="fm-grid" id="fm-grid-container"></div>
+        <div class="fm-detail-panel" id="fm-detail-container" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         #1 INTERACTIVE AGENTS.MD GENERATOR
+         ========================================================== -->
+    <section class="section-wrap" id="generator-section">
+      <div class="section-header apple-reveal">
+        <span class="section-eyebrow" data-i18n="gen_eyebrow">Herramienta Abierta &middot; Lista para Producción</span>
+        <h2 class="section-title" data-i18n="gen_title">Generador Interactivo de AGENTS.md</h2>
+        <p class="section-desc" data-i18n="gen_desc">
+          Configura el stack, escala y controles de seguridad de tu repositorio para obtener al instante una constitución operativa lista para copiar o descargar como <code>AGENTS.md</code>.
+        </p>
+      </div>
+
+      <div class="gen-layout apple-reveal delay-1">
+        <div class="gen-controls-panel">
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-project" data-i18n="gen_lbl_project">Nombre del proyecto</label>
+            <input id="gen-project" class="gen-input" type="text" value="MiSistema-Institucional" oninput="updateAgentsGenerator()" />
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-frontend" data-i18n="gen_lbl_frontend">Frontend</label>
+            <select id="gen-frontend" class="gen-select" onchange="updateAgentsGenerator()">
+              <option value="Angular 18">Angular 18</option>
+              <option value="React 19 + TypeScript">React 19 + TypeScript</option>
+              <option value="Vue 3 / Nuxt">Vue 3 / Nuxt</option>
+              <option value="Sin frontend">Solo backend / CLI</option>
+            </select>
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-backend" data-i18n="gen_lbl_backend">Backend</label>
+            <select id="gen-backend" class="gen-select" onchange="updateAgentsGenerator()">
+              <option value="Node.js / Express">Node.js / Express</option>
+              <option value="Python / FastAPI">Python / FastAPI</option>
+              <option value=".NET / C# ASP.NET Core">.NET / C# ASP.NET Core</option>
+              <option value="Java / Spring Boot">Java / Spring Boot</option>
+            </select>
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-db" data-i18n="gen_lbl_db">Base de datos</label>
+            <select id="gen-db" class="gen-select" onchange="updateAgentsGenerator()">
+              <option value="SQL Server">SQL Server (Stored Procedures)</option>
+              <option value="PostgreSQL">PostgreSQL</option>
+              <option value="MySQL / MariaDB">MySQL / MariaDB</option>
+              <option value="Sin BD relacional">Sin BD relacional</option>
+            </select>
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-os" data-i18n="gen_lbl_os">Entorno / Shell</label>
+            <select id="gen-os" class="gen-select" onchange="updateAgentsGenerator()">
+              <option value="Windows PowerShell 5.1">Windows / PowerShell 5.1</option>
+              <option value="Linux / macOS bash">Linux / macOS (bash / zsh)</option>
+              <option value="Multiplataforma">Multiplataforma (Win + Unix)</option>
+            </select>
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" for="gen-scale" data-i18n="gen_lbl_scale">Escala del repositorio</label>
+            <select id="gen-scale" class="gen-select" onchange="updateAgentsGenerator()">
+              <option value="1000">Grande (+200K–800K LOC · umbral 1.000 líneas)</option>
+              <option value="800">Mediano (50K–200K LOC · umbral 800 líneas)</option>
+              <option value="500">Estándar (&lt;50K LOC · umbral 500 líneas)</option>
+            </select>
+          </div>
+
+          <div class="gen-field">
+            <label class="gen-lbl" data-i18n="gen_lbl_modules">Módulos de gobernanza</label>
+            <div class="gen-checks">
+              <label class="gen-check"><input type="checkbox" id="gen-sec" checked onchange="updateAgentsGenerator()" /> <span data-i18n="gen_chk_sec">Checklist seguridad</span></label>
+              <label class="gen-check"><input type="checkbox" id="gen-dup" checked onchange="updateAgentsGenerator()" /> <span data-i18n="gen_chk_dup">Archivos duplicados</span></label>
+              <label class="gen-check"><input type="checkbox" id="gen-nobuild" checked onchange="updateAgentsGenerator()" /> <span data-i18n="gen_chk_nobuild">Excluir builds</span></label>
+              <label class="gen-check"><input type="checkbox" id="gen-dbrule" checked onchange="updateAgentsGenerator()" /> <span data-i18n="gen_chk_dbrule">Consultas TOP/LIMIT</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gen-preview-panel">
+          <div class="gen-preview-bar">
+            <span>AGENTS.md &middot; preview</span>
+            <div class="gen-preview-actions">
+              <button class="gen-action-btn" type="button" onclick="copyGeneratedAgents()" data-i18n="gen_btn_copy">Copiar</button>
+              <button class="gen-action-btn primary" type="button" onclick="downloadGeneratedAgents()" data-i18n="gen_btn_download">Descargar .md</button>
+            </div>
+          </div>
+          <pre class="gen-code" id="gen-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         RESEARCH, METHODOLOGY & REPRODUCIBILITY (OPEN ARTIFACTS)
          ========================================================== -->
     <section class="section-wrap" id="research-section">
       <div class="section-header apple-reveal">
@@ -2295,6 +2805,35 @@
         res_eyebrow: "Metodología &middot; Ciencia Abierta",
         res_title: "Protocolo Reproducible y Artefactos Abiertos",
         res_desc: "Todo lo necesario para auditar el enfoque técnico, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones de gobernanza en cualquier repositorio de gran escala.",
+        fm_eyebrow: "Sistematización &middot; Diagnóstico Técnico",
+        fm_title: "Explorador de los 8 Modos de Falla",
+        fm_desc: "Catalogación técnica de los fallos recurrentes al operar agentes de IA sobre sistemas de gran escala. Selecciona un modo de falla para inspeccionar el síntoma, la contramedida operativa y la métrica asociada.",
+        fm_flt_all: "Todos (8)",
+        fm_flt_c1: "C1 · Constitucional",
+        fm_flt_c2: "C2 · Modular",
+        fm_flt_c3: "C3 · Contratos",
+        fm_flt_c4: "C4 · Verificación",
+        fm_lbl_symptom: "Síntoma sin reglas",
+        fm_lbl_fix: "Contramedida sistematizada",
+        fm_lbl_metrics: "Métricas asociadas (RESEARCH_PROTOCOL.md)",
+        gen_eyebrow: "Herramienta Abierta &middot; Lista para Producción",
+        gen_title: "Generador Interactivo de AGENTS.md",
+        gen_desc: "Configura el stack, escala y controles de seguridad de tu repositorio para obtener al instante una constitución operativa lista para copiar o descargar como <code>AGENTS.md</code>.",
+        gen_lbl_project: "Nombre del proyecto",
+        gen_lbl_frontend: "Frontend",
+        gen_lbl_backend: "Backend",
+        gen_lbl_db: "Base de datos",
+        gen_lbl_os: "Entorno / Shell",
+        gen_lbl_scale: "Escala del repositorio",
+        gen_lbl_modules: "Módulos de gobernanza",
+        gen_chk_sec: "Checklist seguridad",
+        gen_chk_dup: "Archivos duplicados",
+        gen_chk_nobuild: "Excluir builds",
+        gen_chk_dbrule: "Consultas TOP/LIMIT",
+        gen_btn_copy: "Copiar",
+        gen_btn_download: "Descargar .md",
+        toast_agents_copied: "¡AGENTS.md copiado al portapapeles!",
+        toast_agents_downloaded: "AGENTS.md descargado",
         rq1_title: "Consumo de contexto y turnos",
         rq1_desc: "¿Cuánto se reducen los <code>input_tokens</code>, <code>output_tokens</code> y turnos necesarios al aplicar lectura parcial por rangos y reglas de <code>AGENTS.md</code>?",
         rq2_title: "Resolución correcta y alcance",
@@ -2404,6 +2943,35 @@
         res_eyebrow: "Methodology &middot; Open Science",
         res_title: "Reproducible Protocol & Open Artifacts",
         res_desc: "Everything needed to audit the technical approach, reuse the <code>AGENTS.md</code> template, and replicate governance measurements in any large-scale repository.",
+        fm_eyebrow: "Systematization &middot; Technical Diagnostics",
+        fm_title: "Explorer of the 8 Failure Modes",
+        fm_desc: "Technical catalog of recurring failure modes when operating AI agents on large-scale systems. Select any failure mode to inspect its symptom, operational countermeasure, and associated metric.",
+        fm_flt_all: "All (8)",
+        fm_flt_c1: "C1 · Constitutional",
+        fm_flt_c2: "C2 · Modular",
+        fm_flt_c3: "C3 · Contracts",
+        fm_flt_c4: "C4 · Verification",
+        fm_lbl_symptom: "Symptom without rules",
+        fm_lbl_fix: "Systematized countermeasure",
+        fm_lbl_metrics: "Associated metrics (RESEARCH_PROTOCOL.md)",
+        gen_eyebrow: "Open Tool &middot; Production Ready",
+        gen_title: "Interactive AGENTS.md Generator",
+        gen_desc: "Configure your repository's stack, scale, and security controls to instantly generate an operating constitution ready to copy or download as <code>AGENTS.md</code>.",
+        gen_lbl_project: "Project name",
+        gen_lbl_frontend: "Frontend",
+        gen_lbl_backend: "Backend",
+        gen_lbl_db: "Database",
+        gen_lbl_os: "Environment / Shell",
+        gen_lbl_scale: "Repository scale",
+        gen_lbl_modules: "Governance modules",
+        gen_chk_sec: "Security checklist",
+        gen_chk_dup: "Duplicate files",
+        gen_chk_nobuild: "Exclude builds",
+        gen_chk_dbrule: "TOP/LIMIT queries",
+        gen_btn_copy: "Copy",
+        gen_btn_download: "Download .md",
+        toast_agents_copied: "AGENTS.md copied to clipboard!",
+        toast_agents_downloaded: "AGENTS.md downloaded",
         rq1_title: "Context usage and turns",
         rq1_desc: "How much do <code>input_tokens</code>, <code>output_tokens</code>, and total turns drop when applying ranged partial reads and <code>AGENTS.md</code> rules?",
         rq2_title: "Correctness and scope",
@@ -2484,6 +3052,14 @@
       // Update benchmark view
       if (typeof switchBenchmark === 'function') {
         switchBenchmark(activeBenchmarkFilter);
+      }
+
+      // Update Failure Modes Explorer & AGENTS.md Generator
+      if (typeof renderFailureExplorer === 'function') {
+        renderFailureExplorer();
+      }
+      if (typeof updateAgentsGenerator === 'function') {
+        updateAgentsGenerator();
       }
 
       localStorage.setItem('sgi_lang', lang);
@@ -3404,15 +3980,305 @@ return result.recordset; // Transacción segura sin concatenación de cadenas.`
     switchBenchmark('global');
 
     // Toast function
-    function copyBibtex() {
-      const el = document.getElementById('bibtex-source');
-      if (!el) return;
-      const text = el.textContent.trim();
-      const msg = (translations[currentLang] && translations[currentLang].toast_bibtex_copied) || 'BibTeX copied!';
+    // ==========================================
+    // 7. FAILURE MODES EXPLORER (MF-01 TO MF-08)
+    // ==========================================
+    const failureModes = [
+      {
+        code: 'MF-01',
+        layer: 'C1',
+        title: { es: 'Desbordamiento de contexto', en: 'Context overflow' },
+        symptom: {
+          es: 'El agente lee completos archivos de 4.000 a 13.000 líneas, satura su ventana de atención y olvida instrucciones críticas previas.',
+          en: 'The agent reads entire 4,000–13,000-line files, saturates its attention window, and drops critical earlier instructions.'
+        },
+        fix: {
+          es: 'Umbral obligatorio de lectura parcial (>= 1.000 líneas): localizar primero el símbolo con grep/rg y leer solo el rango de líneas necesario.',
+          en: 'Mandatory partial-read threshold (>= 1,000 lines): locate symbols first with grep/rg and read only the required line range.'
+        },
+        metrics: ['input_tokens', 'turns']
+      },
+      {
+        code: 'MF-02',
+        layer: 'C3',
+        title: { es: 'Contaminación por carpetas build', en: 'Build-folder pollution' },
+        symptom: {
+          es: 'Las búsquedas globales devuelven decenas de miles de coincidencias duplicadas en dist/, .angular/ o node_modules/.',
+          en: 'Global searches return tens of thousands of duplicate matches inside dist/, .angular/, or node_modules/.'
+        },
+        fix: {
+          es: 'Regla explícita de búsqueda exclusiva sobre código fuente y exclusión de artefactos generados.',
+          en: 'Explicit rule restricting searches to source directories and excluding generated output artifacts.'
+        },
+        metrics: ['input_tokens', 'wall_time_sec']
+      },
+      {
+        code: 'MF-03',
+        layer: 'C3',
+        title: { es: 'Alucinación de contratos y SQL', en: 'Schema & contract hallucination' },
+        symptom: {
+          es: 'El modelo inventa columnas, rutas REST, nombres de tablas o parámetros de procedimientos almacenados inexistentes.',
+          en: 'The model fabricates non-existent columns, REST routes, table names, or stored procedure parameters.'
+        },
+        fix: {
+          es: 'Lectura previa obligatoria del esquema/contrato real mediante búsquedas puntuales y exploración acotada (TOP 20 / LIMIT 20).',
+          en: 'Mandatory pre-read of the real schema/contract via targeted lookups and bounded queries (TOP 20 / LIMIT 20).'
+        },
+        metrics: ['hallucinated_refs']
+      },
+      {
+        code: 'MF-04',
+        layer: 'C1',
+        title: { es: 'Deriva de alcance (scope creep)', en: 'Scope creep' },
+        symptom: {
+          es: 'Para resolver un bug puntual, modifica archivos no relacionados, altera dependencias o revierte cambios previos del usuario.',
+          en: 'To fix a targeted bug, it edits unrelated files, modifies dependencies, or reverts prior user changes.'
+        },
+        fix: {
+          es: 'Mandato de cambio mínimo y prohibición explícita de tocar archivos ajenos o revertir trabajo existente sin permiso.',
+          en: 'Minimum-change mandate and explicit prohibition against editing unrelated files or reverting existing work without permission.'
+        },
+        metrics: ['out_of_scope_files']
+      },
+      {
+        code: 'MF-05',
+        layer: 'C2',
+        title: { es: 'Desalineación en duplicados', en: 'Duplicate-family drift' },
+        symptom: {
+          es: 'Aplica una corrección en un módulo e ignora otras variantes casi idénticas (ej. 5 componentes con 95% de código compartido).',
+          en: 'Applies a fix to one module while missing near-identical sibling variants (e.g., 5 components sharing 95% of code).'
+        },
+        fix: {
+          es: 'Inventario documentado de familias similares: leer uno para entender, replicar y comprobar explícitamente en todos.',
+          en: 'Documented inventory of similar families: read one to understand, replicate and verify explicitly across all siblings.'
+        },
+        metrics: ['task_pass']
+      },
+      {
+        code: 'MF-06',
+        layer: 'C1',
+        title: { es: 'Saturación por salida de terminal', en: 'Terminal dump saturation' },
+        symptom: {
+          es: 'Volcados completos de logs, git diff o recordsets entran enteros al contexto y se reenvían en cada turno posterior.',
+          en: 'Full dumps of logs, git diff, or SQL recordsets enter the context and are re-sent on every subsequent turn.'
+        },
+        fix: {
+          es: 'Salidas recortadas (--oneline -20, --stat, filtros ERROR|WARNING) y redirección de salidas grandes a temporales _tmp_out.*.',
+          en: 'Trimmed outputs (--oneline -20, --stat, ERROR|WARNING filters) and redirection of large outputs to _tmp_out.*.'
+        },
+        metrics: ['input_tokens', 'output_tokens']
+      },
+      {
+        code: 'MF-07',
+        layer: 'C4',
+        title: { es: 'Omisión de seguridad en servidor', en: 'Server-side security bypass' },
+        symptom: {
+          es: 'Valida solo en UI/guards, concatena SQL con datos del usuario o expone stack traces en respuestas HTTP.',
+          en: 'Validates only in UI/guards, concatenates SQL with user input, or leaks stack traces in HTTP responses.'
+        },
+        fix: {
+          es: 'Checklist obligatorio para zonas sensibles: SQL parametrizado, validación y permisos en backend, secretos fuera del código.',
+          en: 'Mandatory checklist for sensitive zones: parameterized SQL, server-side validation and permissions, no hardcoded secrets.'
+        },
+        metrics: ['security_violations']
+      },
+      {
+        code: 'MF-08',
+        layer: 'C4',
+        title: { es: 'Afirmación no verificada', en: 'Unverified completion claim' },
+        symptom: {
+          es: 'Declara "todo listo y funcionando" sin haber ejecutado pruebas, chequeo de sintaxis ni indicar qué quedó pendiente.',
+          en: 'Claims "everything works" without running tests, syntax checks, or stating what could not be verified.'
+        },
+        fix: {
+          es: 'Formato de reporte auditable obligatorio: archivos tocados, comandos ejecutados, resultados reales y riesgos pendientes.',
+          en: 'Mandatory auditable report format: files changed, commands executed, actual results, and remaining risks.'
+        },
+        metrics: ['task_pass']
+      }
+    ];
+
+    let activeFailureFilter = 'all';
+    let selectedFailureCode = 'MF-01';
+
+    function filterFailures(layer, btn) {
+      activeFailureFilter = layer;
+      document.querySelectorAll('.fm-filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const visible = failureModes.filter(m => layer === 'all' || m.layer === layer);
+      if (visible.length && !visible.some(m => m.code === selectedFailureCode)) {
+        selectedFailureCode = visible[0].code;
+      }
+      renderFailureExplorer();
+    }
+
+    function selectFailure(code) {
+      selectedFailureCode = code;
+      renderFailureExplorer();
+    }
+
+    function renderFailureExplorer() {
+      const grid = document.getElementById('fm-grid-container');
+      const detail = document.getElementById('fm-detail-container');
+      if (!grid || !detail) return;
+      const lang = currentLang || 'es';
+      const t = translations[lang] || translations.es;
+
+      const visible = failureModes.filter(m => activeFailureFilter === 'all' || m.layer === activeFailureFilter);
+      grid.innerHTML = visible.map(m => `
+        <button type="button" class="fm-card ${m.code === selectedFailureCode ? 'active' : ''}" onclick="selectFailure('${m.code}')">
+          <div class="fm-card-top">
+            <span class="fm-code">${m.code}</span>
+            <span class="fm-layer-pill">${m.layer}</span>
+          </div>
+          <div class="fm-card-title">${m.title[lang]}</div>
+        </button>
+      `).join('');
+
+      const item = failureModes.find(m => m.code === selectedFailureCode) || visible[0];
+      if (!item) return;
+      detail.innerHTML = `
+        <div class="fm-detail-header">
+          <div>
+            <span class="fm-code">${item.code} &middot; ${item.layer}</span>
+            <h3 class="fm-detail-title">${item.title[lang]}</h3>
+          </div>
+          <span class="fm-layer-pill">${item.layer}</span>
+        </div>
+        <div class="fm-detail-block">
+          <div class="fm-detail-label">${t.fm_lbl_symptom}</div>
+          <p class="fm-detail-text">${item.symptom[lang]}</p>
+        </div>
+        <div class="fm-detail-block">
+          <div class="fm-detail-label">${t.fm_lbl_fix}</div>
+          <p class="fm-detail-text">${item.fix[lang]}</p>
+        </div>
+        <div class="fm-detail-block" style="margin-bottom:0;">
+          <div class="fm-detail-label">${t.fm_lbl_metrics}</div>
+          <div>${item.metrics.map(k => `<span class="fm-metric-chip">${k}</span>`).join('')}</div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 8. INTERACTIVE AGENTS.MD GENERATOR
+    // ==========================================
+    function buildAgentsMarkdown() {
+      const lang = currentLang || 'es';
+      const project = (document.getElementById('gen-project')?.value || 'MiSistema').trim();
+      const fe = document.getElementById('gen-frontend')?.value || 'Angular 18';
+      const be = document.getElementById('gen-backend')?.value || 'Node.js / Express';
+      const db = document.getElementById('gen-db')?.value || 'SQL Server';
+      const os = document.getElementById('gen-os')?.value || 'Windows PowerShell 5.1';
+      const threshold = document.getElementById('gen-scale')?.value || '1000';
+      const incSec = document.getElementById('gen-sec')?.checked ?? true;
+      const incDup = document.getElementById('gen-dup')?.checked ?? true;
+      const incNoBuild = document.getElementById('gen-nobuild')?.checked ?? true;
+      const incDbRule = document.getElementById('gen-dbrule')?.checked ?? true;
+
+      const isSQLServer = db.includes('SQL Server');
+      const limitSyntax = isSQLServer ? 'SELECT TOP 20' : 'SELECT ... LIMIT 20';
+
+      if (lang === 'en') {
+        const lines = [
+          `# AGENTS.md — ${project}`,
+          ``,
+          `## 1. System Objective`,
+          `\`${project}\` — Stack: ${fe} | ${be} | ${db}.`,
+          `Priority: stability, security, maintainability, and minimal verifiable diffs.`,
+          ``,
+          `## 2. Environment & General Rules`,
+          `- Shell compatibility: **${os}**.`,
+          `- Do not revert existing changes without explicit confirmation.`,
+          `- Do not edit files unrelated to the task.`,
+          `- Follow local conventions before introducing new abstractions.`,
+          `- Never hardcode secrets, tokens, credentials, or private URLs.`,
+        ];
+        if (incNoBuild) {
+          lines.push(`- Exclude generated directories from reads/searches: \`node_modules/\`, \`dist/\`, \`build/\`, \`.cache/\`, \`uploads/\`.`);
+        }
+        lines.push(
+          ``,
+          `## 3. Context Budget`,
+          `- **Partial-read threshold:** files >= **${threshold} lines** must never be read in full.`,
+          `- Locate symbols first with \`git grep\` or \`rg\`, then read only the relevant line range.`,
+          `- Trim terminal outputs (\`git log --oneline -20\`, \`git diff --stat\`).`,
+        );
+        if (incDup) {
+          lines.push(`- **Duplicate families:** read one variant to understand; replicate and explicitly verify across all sibling files.`);
+        }
+        if (incDbRule && !db.includes('Sin BD')) {
+          lines.push(``, `## 4. Database Queries (${db})`, `- Run \`SELECT COUNT(*)\` before fetching rows.`, `- Explore with \`${limitSyntax}\` and name explicit columns instead of \`SELECT *\`.`);
+        }
+        if (incSec) {
+          lines.push(
+            ``,
+            `## Security Checklist`,
+            `- [ ] Validate inputs on the backend (never rely solely on UI).`,
+            `- [ ] Use strictly parameterized SQL queries.`,
+            `- [ ] Enforce permissions server-side (not just hidden UI/guards).`,
+            `- [ ] No secrets or stack traces exposed in code or HTTP responses.`,
+          );
+        }
+        lines.push(``, `## Expected Report`, `- Files changed, commands run, verification results, and what could not be verified.`);
+        return lines.join('\n');
+      }
+
+      const lines = [
+        `# AGENTS.md — ${project}`,
+        ``,
+        `## 1. Objetivo del Sistema`,
+        `\`${project}\` — Stack: ${fe} | ${be} | ${db}.`,
+        `Prioridad: estabilidad, seguridad, mantenibilidad y cambios mínimos verificables.`,
+        ``,
+        `## 2. Entorno y Reglas Generales`,
+        `- Compatibilidad de terminal: **${os}**.`,
+        `- No revertir cambios existentes sin confirmación explícita.`,
+        `- No modificar archivos no relacionados con la tarea.`,
+        `- Seguir los patrones locales antes de introducir abstracciones nuevas.`,
+        `- Nunca hardcodear secretos, tokens, credenciales ni URLs privadas.`,
+      ];
+      if (incNoBuild) {
+        lines.push(`- Excluir salidas generadas de lecturas y búsquedas: \`node_modules/\`, \`dist/\`, \`build/\`, \`.cache/\`, \`uploads/\`.`);
+      }
+      lines.push(
+        ``,
+        `## 3. Presupuesto de Contexto`,
+        `- **Umbral de lectura parcial:** a partir de **${threshold} líneas**, no leer el archivo completo.`,
+        `- Localizar símbolos primero con \`git grep\`, \`rg\` o \`Select-String\`, y leer solo el rango relevante.`,
+        `- Recortar salidas de terminal (\`git log --oneline -20\`, \`git diff --stat\`).`,
+      );
+      if (incDup) {
+        lines.push(`- **Archivos casi idénticos:** leer uno para entender; replicar y verificar explícitamente en todos.`);
+      }
+      if (incDbRule && !db.includes('Sin BD')) {
+        lines.push(``, `## 4. Consultas de Base de Datos (${db})`, `- Pedir \`SELECT COUNT(*)\` antes de traer filas.`, `- Explorar con \`${limitSyntax}\` y nombrar columnas explícitas en vez de \`SELECT *\`.`);
+      }
+      if (incSec) {
+        lines.push(
+          ``,
+          `## Checklist Mínimo de Seguridad`,
+          `- [ ] Entradas validadas en backend (no confiar solo en frontend).`,
+          `- [ ] Consultas SQL estrictamente parametrizadas.`,
+          `- [ ] Permisos verificados en servidor (no depender solo de ocultamiento en UI/guards).`,
+          `- [ ] Cero secretos o stack traces expuestos en código o respuestas HTTP.`,
+        );
+      }
+      lines.push(``, `## Reporte Esperado`, `- Archivos modificados, comandos ejecutados, resultados de verificación y riesgos pendientes.`);
+      return lines.join('\n');
+    }
+
+    function updateAgentsGenerator() {
+      const out = document.getElementById('gen-output');
+      if (!out) return;
+      out.textContent = buildAgentsMarkdown();
+    }
+
+    function copyGeneratedAgents() {
+      const text = buildAgentsMarkdown();
+      const msg = (translations[currentLang] && translations[currentLang].toast_agents_copied) || 'AGENTS.md copied!';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
-          showToast(msg);
-        });
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => showToast(msg));
       } else {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -3422,6 +4288,21 @@ return result.recordset; // Transacción segura sin concatenación de cadenas.`
         document.body.removeChild(ta);
         showToast(msg);
       }
+    }
+
+    function downloadGeneratedAgents() {
+      const text = buildAgentsMarkdown();
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AGENTS.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      const msg = (translations[currentLang] && translations[currentLang].toast_agents_downloaded) || 'AGENTS.md downloaded';
+      showToast(msg);
     }
 
     function showToast(msg) {
