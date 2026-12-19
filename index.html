@@ -1705,6 +1705,49 @@
       margin-bottom: 2.25rem;
     }
 
+    /* Pillar 01 Golden Rule & Pillar 02 Skill Tags (WCAG AA+ in Dark & Light) */
+    .p1-golden-rule {
+      margin-top: 2rem;
+      padding: 0.95rem 1.2rem;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #38bdf8;
+    }
+
+    body.theme-light .p1-golden-rule {
+      background: #0f172a;
+      border-color: rgba(15, 23, 42, 0.2);
+      color: #7dd3fc;
+    }
+
+    .skill-tags-row {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+    }
+
+    .skill-tag.violet { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.35); }
+    .skill-tag.cyan   { background: rgba(0, 240, 255, 0.14); color: #67e8f9; border-color: rgba(0, 240, 255, 0.32); }
+    .skill-tag.blue   { background: rgba(41, 151, 255, 0.16); color: #93c5fd; border-color: rgba(41, 151, 255, 0.35); }
+
+    body.theme-light .skill-tag.violet { background: rgba(109, 40, 217, 0.10); color: #5b21b6; border-color: rgba(109, 40, 217, 0.28); }
+    body.theme-light .skill-tag.cyan   { background: rgba(3, 105, 161, 0.09); color: #0e7490; border-color: rgba(14, 116, 144, 0.28); }
+    body.theme-light .skill-tag.blue   { background: rgba(29, 78, 216, 0.09); color: #1d4ed8; border-color: rgba(29, 78, 216, 0.28); }
+
     /* ==========================================================
        FAILURE MODES EXPLORER (MF-01 to MF-08)
        ========================================================== */
@@ -2225,8 +2268,8 @@
               Cada sesión del agente arranca con una constitución obligatoria: compatibilidad nativa con Windows y PowerShell, prohibición estricta de tocar secretos o archivos generados, presupuesto estricto de lectura y la directriz de entregar soluciones completas y ejecutables.
             </p>
           </div>
-          <div style="margin-top:2rem; padding: 1rem 1.25rem; background: rgba(0,0,0,0.5); border: 1px solid var(--border-subtle); border-radius: 14px; font-family:'JetBrains Mono',monospace; font-size:0.85rem; color:#38bdf8;">
-            <span data-i18n="p1_rule">&gt; Regla de Oro: Archivos &gt; 1,500 líneas se leen exclusivamente por rangos acotados. Cero lectura ciega.</span>
+          <div class="p1-golden-rule">
+            <span data-i18n="p1_rule">&gt; Regla de Oro: Archivos &gt;= 1,000 líneas se leen exclusivamente por rangos acotados. Cero lectura ciega.</span>
           </div>
         </div>
 
@@ -2239,10 +2282,10 @@
               Especialización dinámica en <code>.agents/skills/</code>: Angular 18, Accesibilidad WCAG 2.2, diseño sobrio institucional y auditoría de seguridad.
             </p>
           </div>
-          <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
-            <span style="font-size:0.75rem; background:rgba(139,92,246,0.15); color:#c4b5fd; padding:0.25rem 0.6rem; border-radius:6px; border:1px solid rgba(139,92,246,0.3);">angular-dev</span>
-            <span style="font-size:0.75rem; background:rgba(0,240,255,0.15); color:#67e8f9; padding:0.25rem 0.6rem; border-radius:6px; border:1px solid rgba(0,240,255,0.3);">a11y-wcag</span>
-            <span style="font-size:0.75rem; background:rgba(41,151,255,0.15); color:#93c5fd; padding:0.25rem 0.6rem; border-radius:6px; border:1px solid rgba(41,151,255,0.3);">frontend-design</span>
+          <div class="skill-tags-row">
+            <span class="skill-tag violet">angular-dev</span>
+            <span class="skill-tag cyan">a11y-wcag</span>
+            <span class="skill-tag blue">frontend-design</span>
           </div>
         </div>
 
@@ -2766,7 +2809,7 @@
         p1_tag: "Pilar 01 &middot; La Constitución",
         p1_title: "AGENTS.md: Reglas operativas no negociables",
         p1_desc: "Cada sesión del agente arranca con una constitución obligatoria: compatibilidad nativa con Windows y PowerShell, prohibición estricta de tocar secretos o archivos generados, presupuesto estricto de lectura y la directriz de entregar soluciones completas y ejecutables.",
-        p1_rule: "&gt; Regla de Oro: Archivos &gt; 1,500 líneas se leen exclusivamente por rangos acotados. Cero lectura ciega.",
+        p1_rule: "&gt; Regla de Oro: Archivos &gt;= 1,000 líneas se leen exclusivamente por rangos acotados. Cero lectura ciega.",
         p2_tag: "Pilar 02 &middot; On-Demand",
         p2_title: "Skills Modulares",
         p2_desc: "Especialización dinámica en <code>.agents/skills/</code>: Angular 18, Accesibilidad WCAG 2.2, diseño sobrio institucional y auditoría de seguridad.",
@@ -2904,7 +2947,7 @@
         p1_tag: "Pillar 01 &middot; The Constitution",
         p1_title: "AGENTS.md: Non-negotiable operating rules",
         p1_desc: "Every agent session launches with a mandatory constitution: native Windows/PowerShell compatibility, strict prohibition against touching secrets or generated files, token read budgets, and the mandate to deliver complete, executable solutions.",
-        p1_rule: "&gt; Golden Rule: Files &gt; 1,500 lines are read exclusively via targeted ranges. Zero blind reading.",
+        p1_rule: "&gt; Golden Rule: Files &gt;= 1,000 lines are read exclusively via targeted ranges. Zero blind reading.",
         p2_tag: "Pillar 02 &middot; On-Demand",
         p2_title: "Modular Skills",
         p2_desc: "Dynamic specialization in <code>.agents/skills/</code>: Angular 18, WCAG 2.2 Accessibility, clean institutional design, and security audits.",
