@@ -6,6 +6,7 @@
 
 *Caso de estudio basado en el ecosistema SGI (Sistema de Gestión Institucional) · UNAH*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423271.svg)](https://doi.org/10.5281/zenodo.25423271)
 [![Live Demo](https://img.shields.io/badge/Interactive_Case_Study-GitHub_Pages-0071e3?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
 [![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
 [![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
@@ -128,9 +129,8 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 - [x] Plantilla abierta y reutilizable [`templates/AGENTS.template.md`](./templates/AGENTS.template.md).
 - [x] Sistematización formal de contexto [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md).
 - [x] Protocolo formal de evaluación empírica [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
-- [ ] Ejecución del benchmark controlado (*Baseline* vs. *IA-Agent*) y publicación de resultados anonimizados (`results/`).
-- [ ] Actualización de gráficas interactivas en `index.html` con los datos empíricos auditables.
-- [ ] Publicación de **Preprint con DOI** (Zenodo / arXiv) y envío a revista indexada Q1/Q2.
+- [x] **Paquete de replicabilidad archivado con DOI oficial en Zenodo:** [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271).
+- [ ] Expansión confirmatoria (`N >= 24` tareas con telemetría de tokens) y envío a revista indexada Q1/Q2.
 
 ---
 
@@ -143,9 +143,11 @@ Mientras se publica el preprint con DOI oficial, puedes referenciar este trabajo
   author       = {Mejía Romero, Luis Leonel},
   title        = {IA a Escala Institucional: Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza en Sistemas de +800K Líneas de Código},
   year         = {2026},
-  publisher    = {GitHub},
-  howpublished = {\url{https://github.com/Leonel59/IA-Agent}},
-  note         = {Interactive case study and empirical evaluation protocol: https://leonel59.github.io/IA-Agent/}
+  publisher    = {Zenodo},
+  version      = {v1.0.1},
+  doi          = {10.5281/zenodo.25423271},
+  url          = {https://doi.org/10.5281/zenodo.25423271},
+  note         = {Interactive case study: https://leonel59.github.io/IA-Agent/}
 }
 ```
 
