@@ -27,7 +27,7 @@
 
 Las demostraciones de IA generando aplicaciones en 30 segundos no reflejan el mantenimiento de sistemas institucionales con **cientos de miles de líneas de código**, auditorías de seguridad, control estricto de roles y bases de datos relacionales con lógica crítica en procedimientos almacenados.
 
-Este repositorio documenta y estandariza una metodología práctica de **Ingeniería de Contexto** diseñada para que agentes de IA operen con **lectura quirúrgica, respeto por los contratos del sistema y cero modificaciones destructivas**, junto con el sitio web interactivo, la sistematización formal y el protocolo reproducible rumbo a una publicación académica (**Preprint + DOI -> revista Q1/Q2**).
+Este repositorio documenta y estandariza una metodología práctica de **Ingeniería de Contexto** diseñada para que agentes de IA operen con **lectura quirúrgica, respeto por los contratos del sistema y cero modificaciones destructivas**, junto con el sitio web interactivo, la sistematización formal, el sandbox reproducible y un manuscrito **enviado a *IEEE Software* (en revisión editorial)**.
 
 ---
 
@@ -62,7 +62,7 @@ No se trata únicamente de ampliar la ventana de contexto, sino de **aumentar la
 
 ## <img src="./assets/icons/flask.svg" width="17" height="17" align="center" alt="" /> &nbsp;Rigor Científico y Estado de la Evidencia
 
-Para mantener total transparencia técnica y preparar este trabajo para **revisión por pares (Q1/Q2)**, este repositorio separa explícitamente dos planos:
+Para mantener total transparencia técnica y rigor en **revisión por pares**, este repositorio separa explícitamente dos planos:
 
 - **Implementado en práctica real:** arquitectura de 4 pilares, reglas operativas de lectura quirúrgica, skills modulares bajo demanda, flujos multi-repositorio y checklist de seguridad aplicados en un ecosistema institucional real (`Angular 18` + `Node.js/Express` + `SQL Server`).
 - **Evaluación empírica formal (en curso):** el protocolo controlado **Baseline (sin gobernanza) vs. IA-Agent (con gobernanza)** está documentado en [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md) para registrar mediciones reproducibles por tarea (`20–30` tareas, tokens reales, turnos, tasa de compilación/tests, referencias inexistentes y violaciones de seguridad) con datos anonimizados.
@@ -79,7 +79,7 @@ IA-Agent/
 ├── index.html                        # Caso de estudio interactivo (ES/EN, Dark/Light, Canvas)
 ├── README.md                         # Documentación principal del proyecto y caso de estudio
 ├── CONTEXT_SYSTEMATIZATION.md        # Taxonomía, matriz de decisión, modos de falla y madurez
-├── RESEARCH_PROTOCOL.md              # Protocolo reproducible para evaluación empírica (Q1/Q2)
+├── RESEARCH_PROTOCOL.md              # Protocolo reproducible para evaluación empírica
 ├── paper/
 │   ├── main.tex                      # Manuscrito IMRyD en LaTeX (listo para Overleaf)
 │   ├── references.bib                # Referencias base verificadas en formato BibTeX
@@ -122,7 +122,7 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 
 ---
 
-## <img src="./assets/icons/roadmap.svg" width="17" height="17" align="center" alt="" /> &nbsp;Hoja de Ruta hacia Publicación (Q1/Q2)
+## <img src="./assets/icons/roadmap.svg" width="17" height="17" align="center" alt="" /> &nbsp;Estado y Hoja de Ruta
 
 - [x] Caso de estudio interactivo desplegado en GitHub Pages (`index.html`).
 - [x] Plantilla abierta y reutilizable [`templates/AGENTS.template.md`](./templates/AGENTS.template.md).
