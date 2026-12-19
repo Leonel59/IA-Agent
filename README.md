@@ -134,9 +134,10 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 
 ---
 
-## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;Cómo Citar
+## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;Cita
 
-Mientras se publica el preprint con DOI oficial, puedes referenciar este trabajo como:
+<details>
+<summary>Mostrar referencia BibTeX (DOI: 10.5281/zenodo.25423271)</summary>
 
 ```bibtex
 @misc{mejia2026iaagent,
@@ -150,6 +151,8 @@ Mientras se publica el preprint con DOI oficial, puedes referenciar este trabajo
   note         = {Interactive case study: https://leonel59.github.io/IA-Agent/}
 }
 ```
+
+</details>
 
 ---
 

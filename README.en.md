@@ -49,7 +49,7 @@ The live site at **[leonel59.github.io/IA-Agent](https://leonel59.github.io/IA-A
 The goal is not merely expanding the context window, but **increasing the purity, relevance, and traceability** of everything entering it.
 
 <p align="center">
-  <img src="./assets/architecture-context-engineering.svg" width="100%" alt="Context Engineering Architecture — 4 Layers and 6-Phase Lifecycle" />
+  <img src="./assets/architecture-context-engineering.en.svg" width="100%" alt="Context Engineering Architecture — 4 Layers and 6-Phase Lifecycle" />
 </p>
 
 | Pillar | Role in the system | Failure mode prevented |
@@ -142,7 +142,10 @@ This repository contains **no proprietary source code, credentials, tokens, conf
 
 ---
 
-## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;How to Cite
+## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;Citation
+
+<details>
+<summary>Show BibTeX citation (DOI: 10.5281/zenodo.25423271)</summary>
 
 ```bibtex
 @misc{mejia2026iaagent,
@@ -156,6 +159,8 @@ This repository contains **no proprietary source code, credentials, tokens, conf
   note         = {Interactive case study: https://leonel59.github.io/IA-Agent/}
 }
 ```
+
+</details>
 
 ---
 
