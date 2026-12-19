@@ -83,3 +83,14 @@ T1-01,massive_component,model-fast,medium,ia_agent,1,,,,,,,,,""
 - **Validez interna:** variabilidad estocástica de los LLMs; mitigar con repeticiones y mismo commit inicial.
 - **Validez externa:** resultados obtenidos en un ecosistema específico (`Angular + Node.js + SQL Server`); mitigar evaluando múltiples modelos y describiendo qué principios son agnósticos al stack.
 - **Validez de constructo:** un revisor humano podría introducir sesgo al puntuar `task_pass` o `security_violations`; mitigar usando rúbrica binaria explícita, pruebas automatizadas y, si es posible, doble evaluación ciega.
+
+---
+
+## 8. Aprendizajes del Piloto (`v1.0`, `6/6` pares) y Endurecimiento `v2.0`
+
+El piloto inicial sobre el sandbox sintético (`results/runs.csv`, 6 pares `baseline` vs. `ia_agent`) alcanzó `task_pass = 100%` en ambas condiciones (`p = 1`, efecto techo). Este hallazgo permite endurecer la fase confirmatoria (`v2.0`):
+
+1. **Registro obligatorio de `input_tokens`, `output_tokens` y `wall_time_sec`:** incluso cuando ambas condiciones aciertan (`100%` vs. `100%`), la diferencia real de la Ingeniería de Contexto se manifiesta en **consumo de tokens, tiempo de pared y número de turnos**.
+2. **Aislamiento estricto de `baseline`:** ejecutar la condición `baseline` en una **ventana/carpeta independiente** sin ningún `AGENTS.md` en directorios padre para evitar contaminación del workspace.
+3. **Prompts basados en síntomas (sin rutas ni recetas):** formular tareas como reportes reales de usuario/auditoría para eliminar el efecto techo y evaluar búsqueda acotada, adherencia a contratos y disciplina de alcance.
+
