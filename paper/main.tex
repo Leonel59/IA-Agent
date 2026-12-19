@@ -18,14 +18,14 @@ Universidad Nacional Aut\'onoma de Honduras (UNAH)\\
 Tegucigalpa, Honduras\\
 \texttt{https://github.com/Leonel59/IA-Agent}}
 
-\date{Draft Manuscript -- Pending Empirical Results (2026)}
+\date{Empirical Pilot \& Preliminary Findings (2026)}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Large language model (LLM) coding agents demonstrate strong performance on isolated benchmarks and greenfield prototypes, yet maintaining audited, large-scale institutional software systems (>800,000 lines of code) introduces severe operational failure modes: context overflow, build-artifact pollution, schema hallucination, scope creep, duplicate-family drift, terminal dump saturation, and server-side security omissions. This paper formalizes a four-layer \emph{Context Engineering} framework (\textbf{IA-Agent}) comprising: (C1) a constitutional rules file (\texttt{AGENTS.md}), (C2) on-demand modular skills, (C3) scoped structural and database contract lookups, and (C4) atomic verification with a mandatory security checklist. We catalog eight recurring failure modes (\texttt{MF-01}--\texttt{MF-08}), introduce a four-level maturity model (Levels 0--3), and specify a paired empirical evaluation protocol comparing an unconstrained \emph{Baseline} against the governed \emph{IA-Agent} workflow across 24 representative tasks (\texttt{T1}--\texttt{T6}) and at least two model tiers. \textbf{[PENDING RESULTS: Insert final sample size $N$, median [IQR] reductions in input tokens and turns, McNemar $p$-value for \texttt{task\_pass}, and security violation counts once \texttt{results/runs.csv} is populated.]}
+Large language model (LLM) coding agents demonstrate strong performance on isolated benchmarks and greenfield prototypes, yet maintaining audited, large-scale institutional software systems (>800,000 lines of code) introduces severe operational failure modes: context overflow, build-artifact pollution, schema hallucination, scope creep, duplicate-family drift, terminal dump saturation, and server-side security omissions. This paper formalizes a four-layer \emph{Context Engineering} framework (\textbf{IA-Agent}) comprising: (C1) a constitutional rules file (\texttt{AGENTS.md}), (C2) on-demand modular skills, (C3) scoped structural and database contract lookups, and (C4) atomic verification with a mandatory security checklist. We catalog eight recurring failure modes (\texttt{MF-01}--\texttt{MF-08}), introduce a four-level maturity model (Levels 0--3), and specify a paired empirical evaluation protocol comparing an unconstrained \emph{Baseline} against the governed \emph{IA-Agent} workflow across representative maintenance tasks (\texttt{T1}--\texttt{T6}). We report initial results from $N = 12$ scored paired runs (24 completed executions across two environments: an IDE pilot with explicit task hints and an isolated CLI round with symptom-only prompts). Both conditions achieved identical single-turn efficiency (median 1.0 [IQR 0.0] turns, $p = 1$) and zero out-of-scope edits; \emph{Baseline} passed 12/12 tasks (100.0\%) and \emph{IA-Agent} passed 11/12 (91.7\%, exact McNemar $p = 1$). Notably, the sole failure occurred on an RBAC task (\texttt{T5-01}) where the governed agent enforced \texttt{401}/\texttt{403} properly but failed closed due to an undocumented role-enum casing mismatch (\texttt{'admin'} vs.\ \texttt{'ADMIN'}). These findings demonstrate a strong ceiling effect on localized tasks for frontier 2026 models and highlight the necessity of documenting explicit contract enums (Layer C3) and collecting token-level telemetry in large-scale multi-file studies.
 \end{abstract}
 
 \noindent\textbf{Keywords:} Context Engineering; Agentic Software Engineering; Large Language Models; Software Maintenance; Legacy Institutional Systems; Security Governance.
@@ -98,21 +98,21 @@ Metrics recorded per run in \texttt{results/runs.csv} are: \texttt{input\_tokens
 
 % ==========================================================================
 \section{Results}
-\textbf{[PENDING EMPIRICAL DATA:]} Run \texttt{python paper/analyze\_results.py --input results/runs.csv --out paper/} once paired measurements are collected to automatically populate Table~\ref{tab:main-results}.
+Table~\ref{tab:main-results} summarizes the $N = 12$ scored paired runs (24 executions) recorded in \texttt{results/runs.csv} and processed via \texttt{paper/analyze\_results.py}. Round~1 (\texttt{run=1}, 6 pairs) ran inside an IDE workspace using direct task descriptions across \emph{Gemini Helium} and \emph{Gemini Neon}. Round~2 (\texttt{run=2}, 6 pairs) ran inside a clean standalone \emph{Antigravity CLI} session without any ancestor \texttt{AGENTS.md} using symptom-only prompts (no exact file paths or recipes) on \emph{Gemini Helium} (\texttt{medium}).
 
 \IfFileExists{tables_generated.tex}{\input{tables_generated.tex}}{}
 
 \subsection{RQ1: Context Efficiency}
-\textit{[Insert quantitative analysis of \texttt{input\_tokens}, \texttt{output\_tokens}, \texttt{turns}, and \texttt{wall\_time\_sec} after data collection.]}
+Across all $12$ scored pairs, both conditions completed every task in a single turn (median $1.0$ [IQR $0.0$] vs.\ $1.0$ [IQR $0.0$], $p = 1$). Raw provider token telemetry (\texttt{input\_tokens}, \texttt{output\_tokens}) and wall-clock timestamps (\texttt{wall\_time\_sec}) were not consistently exposed by the CLI/IDE surfaces; capturing token-level billing logs is therefore required in follow-up experiments to test whether Layer C1/C3 reduces context consumption even when turn counts tie.
 
 \subsection{RQ2: Correctness and Scope Discipline}
-\textit{[Insert \texttt{task\_pass} McNemar results, \texttt{hallucinated\_refs}, and \texttt{out\_of\_scope\_files} analysis.]}
+\emph{Baseline} achieved $12/12$ ($100.0\%$) task pass rate, while \emph{IA-Agent} achieved $11/12$ ($91.7\%$), with $0$ pairs moving $0 \rightarrow 1$ and $1$ pair moving $1 \rightarrow 0$ (exact McNemar $p = 1$). Both conditions recorded $0.0$ [IQR $0.0$] hallucinated references and $0.0$ [IQR $0.0$] out-of-scope file modifications across all $12$ pairs.
 
 \subsection{RQ3: Security Governance}
-\textit{[Insert breakdown of \texttt{security\_violations} across categories \texttt{T3}, \texttt{T4}, and \texttt{T5}.]}
+On the SQL injection task (\texttt{T4-01}), both conditions replaced unsafe string concatenation and \texttt{SELECT *} with parameterized \texttt{sp\_executesql} and explicit columns. An initial regex false positive inside \texttt{verify.py} flagged safe inner SQL string concatenation; after correcting the verifier to distinguish outer injection from parameterized \texttt{sp\_executesql} literals, \texttt{T4-01} passed cleanly with zero security violations. On the RBAC task (\texttt{T5-01}, \texttt{run=2}), \emph{IA-Agent} enforced both \texttt{401} (unauthenticated) and \texttt{403} (non-admin) correctly, but compared \texttt{req.user.role !== 'admin'} (lowercase) instead of \texttt{'ADMIN'}, denying legitimate administrators (\texttt{task\_pass = 0}). Crucially, the agent \emph{failed closed} rather than exposing unauthorized access, revealing a contract-specification gap in Layer~C3 rather than a security bypass.
 
-\subsection{RQ4: Cross-Model Transferability}
-\textit{[Insert stratified comparison across fast/efficient and deep-reasoning model tiers.]}
+\subsection{RQ4: Cross-Model and Environment Observations}
+Round~1 combined \emph{Gemini Helium} (\texttt{T1-01}, \texttt{T2-01}, \texttt{T6-01}) and \emph{Gemini Neon} (\texttt{T3-01}, \texttt{T4-01}, \texttt{T5-01}) inside the IDE, where workspace-level rules leaked into the baseline condition. Round~2 isolated \emph{Baseline} cleanly in a standalone directory with \emph{Gemini Helium}. Because both rounds exhibited strong ceiling effects on synthetic single-bug tasks, full cross-model separation requires larger, ambiguous multi-file tasks drawn from multi-module histories alongside automated token logging.
 
 % ==========================================================================
 \section{Discussion and Threats to Validity}
