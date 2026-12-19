@@ -12,7 +12,7 @@
 [![Protocol](https://img.shields.io/badge/Benchmark-Protocol_v1.0-16a34a?style=for-the-badge)](./RESEARCH_PROTOCOL.md)
 [![Status](https://img.shields.io/badge/Status-Active_Research-f59e0b?style=for-the-badge)](#hoja-de-ruta-hacia-publicación-q1q2)
 
-[Ver Página Interactiva](https://leonel59.github.io/IA-Agent/) · [Arquitectura](#-los-4-pilares-de-la-arquitectura-de-contexto) · [Protocolo Empírico](./RESEARCH_PROTOCOL.md) · [Plantilla AGENTS.md](./templates/AGENTS.template.md) · [Cómo Citar](#-cómo-citar)
+[Ver Página Interactiva](https://leonel59.github.io/IA-Agent/) · [Arquitectura](#-los-4-pilares-de-la-arquitectura-de-contexto) · [Sistematización](./CONTEXT_SYSTEMATIZATION.md) · [Protocolo Empírico](./RESEARCH_PROTOCOL.md) · [Plantilla AGENTS.md](./templates/AGENTS.template.md) · [Cómo Citar](#-cómo-citar)
 
 </div>
 
@@ -78,6 +78,7 @@ Para mantener total transparencia técnica y preparar este trabajo para **revisi
 IA-Agent/
 ├── index.html                        # Caso de estudio interactivo (ES/EN, Dark/Light, Canvas)
 ├── README.md                         # Documentación principal del proyecto y caso de estudio
+├── CONTEXT_SYSTEMATIZATION.md        # Taxonomía, matriz de decisión, modos de falla y madurez
 ├── RESEARCH_PROTOCOL.md              # Protocolo reproducible para evaluación empírica (Q1/Q2)
 ├── templates/
 │   └── AGENTS.template.md            # Plantilla genérica y anonimizada lista para reutilizar
@@ -111,6 +112,7 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 
 - [x] Caso de estudio interactivo desplegado en GitHub Pages (`index.html`).
 - [x] Plantilla abierta y reutilizable [`templates/AGENTS.template.md`](./templates/AGENTS.template.md).
+- [x] Sistematización formal de contexto [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md).
 - [x] Protocolo formal de evaluación empírica [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
 - [ ] Ejecución del benchmark controlado (*Baseline* vs. *IA-Agent*) y publicación de resultados anonimizados (`results/`).
 - [ ] Actualización de gráficas interactivas en `index.html` con los datos empíricos auditables.
