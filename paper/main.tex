@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Context Engineering for Large-Scale Institutional Software Maintenance:\\
+A Governance Framework and Reproducible Empirical Protocol}
+
+\author{Luis Leonel Mej\'ia Romero\\
+Universidad Nacional Aut\'onoma de Honduras (UNAH)\\
+Tegucigalpa, Honduras\\
+\texttt{https://github.com/Leonel59/IA-Agent}}
+
+\date{Draft Manuscript -- Pending Empirical Results (2026)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large language model (LLM) coding agents demonstrate strong performance on isolated benchmarks and greenfield prototypes, yet maintaining audited, large-scale institutional software systems (>800,000 lines of code) introduces severe operational failure modes: context overflow, build-artifact pollution, schema hallucination, scope creep, duplicate-family drift, terminal dump saturation, and server-side security omissions. This paper formalizes a four-layer \emph{Context Engineering} framework (\textbf{IA-Agent}) comprising: (C1) a constitutional rules file (\texttt{AGENTS.md}), (C2) on-demand modular skills, (C3) scoped structural and database contract lookups, and (C4) atomic verification with a mandatory security checklist. We catalog eight recurring failure modes (\texttt{MF-01}--\texttt{MF-08}), introduce a four-level maturity model (Levels 0--3), and specify a paired empirical evaluation protocol comparing an unconstrained \emph{Baseline} against the governed \emph{IA-Agent} workflow across 24 representative tasks (\texttt{T1}--\texttt{T6}) and at least two model tiers. \textbf{[PENDING RESULTS: Insert final sample size $N$, median [IQR] reductions in input tokens and turns, McNemar $p$-value for \texttt{task\_pass}, and security violation counts once \texttt{results/runs.csv} is populated.]}
+\end{abstract}
+
+\noindent\textbf{Keywords:} Context Engineering; Agentic Software Engineering; Large Language Models; Software Maintenance; Legacy Institutional Systems; Security Governance.
+
+% ==========================================================================
+\section{Introduction}
+Software maintenance in institutional environments differs sharply from synthetic coding tasks. Production repositories commonly span hundreds of thousands of lines of code, contain multi-thousand-line components, duplicate near-identical modules, rely on relational database stored procedures, and enforce strict role-based access control (RBAC) across frontend and backend boundaries.
+
+When LLM coding agents operate without architectural constraints in such repositories, failures stem less from raw reasoning capability than from poor \emph{context governance} \cite{liu2024lost}. Blindly reading 4,000--13,000-line files, grepping across compiled output folders, or pasting full terminal dumps degrades attention, inflates token usage, and increases the risk of hallucinated database schemas or unintended edits.
+
+\textbf{Contributions.} This work delivers four concrete contributions:
+\begin{enumerate}
+  \item A four-layer \textbf{Context Engineering taxonomy} (\texttt{C1}--\texttt{C4}) separating invariant constitutional rules, on-demand domain skills, targeted contract discovery, and verification evidence.
+  \item A catalog of \textbf{eight operational failure modes} (\texttt{MF-01}--\texttt{MF-08}) mapped directly to countermeasures and measurable evaluation metrics.
+  \item A \textbf{four-level maturity model} (Levels 0--3) and reusable, anonymized \texttt{AGENTS.md} template for engineering teams and universities.
+  \item A \textbf{reproducible paired empirical protocol} (\texttt{RQ1}--\texttt{RQ4}) with 24 standardized tasks, an automated statistical analysis script, and open-science replication artifacts.
+\end{enumerate}
+
+% ==========================================================================
+\section{Background and Related Work}
+\paragraph{Repository-Level Coding Agents.} Recent benchmarks such as SWE-bench \cite{jimenez2024swebench} shifted evaluation from standalone functions to real-world repository issue resolution, revealing substantial gaps between demo performance and multi-file engineering tasks.
+
+\paragraph{Long-Context Degradation.} Empirical analyses show that LLMs struggle to consistently retrieve and apply relevant facts placed inside very long prompts (the ``lost in the middle'' phenomenon) \cite{liu2024lost}. Consequently, expanding context windows alone does not eliminate the need for disciplined retrieval and context curation.
+
+\paragraph{Security Risks in AI-Assisted Coding.} Prior studies document that developers interacting with AI coding assistants frequently introduce insecure patterns, weak validation, or misplaced trust in client-side checks \cite{perry2023users,pearce2022asleep}. Explicit verification checklists remain necessary in audited enterprise systems.
+
+\paragraph{Guidelines for Empirical Software Engineering.} Our evaluation protocol follows established empirical reporting principles \cite{kitchenham2002preliminary,wohlin2012experimentation}, emphasizing paired designs, non-parametric tests, effect transparency, and explicit threats to validity.
+
+% ==========================================================================
+\section{The IA-Agent Context Engineering Framework}
+\subsection{Four Context Layers}
+\begin{table}[htbp]
+\centering
+\caption{Taxonomy of the four context layers in the IA-Agent governance architecture.}
+\label{tab:layers}
+\begin{tabular}{p{2.3cm}p{4.3cm}p{3.0cm}p{3.5cm}}
+\toprule
+\textbf{Layer} & \textbf{Scope} & \textbf{Load Trigger} & \textbf{Primary Artifact} \\
+\midrule
+C1 Constitutional & Invariant rules, shell compatibility, security limits, read thresholds. & Always (session start). & \texttt{AGENTS.md} \\
+C2 Modular & Specialized domain standards (framework, WCAG, design, security). & On-demand per task domain. & \texttt{.agents/skills/*/SKILL.md} \\
+C3 Structural & Exact source paths, symbol locations, SQL contracts, duplicate families. & Prior to editing via scoped search. & \texttt{git grep}/\texttt{rg}, read-only SQL maps \\
+C4 Evidence & Targeted tests, syntax checks, trimmed diffs, security checklist. & Post-edit verification. & Test output, \texttt{git diff --stat} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Governed Session Lifecycle}
+Every agent session follows six sequential phases: (1) \emph{Classify} impacted layers, (2) \emph{Locate} source symbols excluding generated build directories, (3) \emph{Read by ranges} whenever a file meets or exceeds the partial-read threshold ($\ge 1{,}000$ lines), (4) \emph{Edit minimally} following local patterns, (5) \emph{Verify} with targeted checks and the security checklist, and (6) \emph{Report} changed files, commands executed, actual outputs, and any unverified risk.
+
+\subsection{Catalog of Failure Modes (\texttt{MF-01}--\texttt{MF-08})}
+Eight recurring failure modes are mapped to concrete countermeasures: context overflow (\texttt{MF-01}), build-folder pollution (\texttt{MF-02}), schema/contract hallucination (\texttt{MF-03}), scope creep (\texttt{MF-04}), duplicate-family drift (\texttt{MF-05}), terminal dump saturation (\texttt{MF-06}), server-side security bypass (\texttt{MF-07}), and unverified completion claims (\texttt{MF-08}). The complete operational catalog and task-by-context decision matrix are maintained in \texttt{CONTEXT\_SYSTEMATIZATION.md}.
+
+% ==========================================================================
+\section{Empirical Study Design}
+\subsection{Research Questions}
+\begin{itemize}
+  \item \textbf{RQ1 (Efficiency):} To what extent does IA-Agent reduce \texttt{input\_tokens}, \texttt{output\_tokens}, and total \texttt{turns} compared to an unconstrained Baseline?
+  \item \textbf{RQ2 (Correctness and Scope):} Does IA-Agent improve \texttt{task\_pass} while reducing \texttt{hallucinated\_refs} and \texttt{out\_of\_scope\_files}?
+  \item \textbf{RQ3 (Security Governance):} Does including an explicit minimum security checklist reduce \texttt{security\_violations} on API, SQL, file-handling, and RBAC tasks?
+  \item \textbf{RQ4 (Cross-Model Transferability):} Are observed improvements consistent across at least two distinct model tiers (fast/efficient vs.\ deep-reasoning)?
+\end{itemize}
+
+\subsection{Conditions, Task Bank, and Metrics}
+Each task in the 24-task bank (\texttt{T1}--\texttt{T6}, 4 tasks per category: massive components, multi-file replication, REST APIs, SQL/stored procedures, security/RBAC, and UI/WCAG accessibility) is executed from an identical clean repository commit under two paired conditions: \textbf{Baseline} (no \texttt{AGENTS.md}, skills, or checklist) and \textbf{IA-Agent} (full governance framework).
+
+Metrics recorded per run in \texttt{results/runs.csv} are: \texttt{input\_tokens}, \texttt{output\_tokens}, \texttt{turns}, \texttt{wall\_time\_sec}, binary \texttt{task\_pass}, \texttt{hallucinated\_refs}, \texttt{out\_of\_scope\_files}, and \texttt{security\_violations}. Continuous metrics are summarized via median and interquartile range (IQR) and compared using the paired Wilcoxon signed-rank test (or exact sign test when \texttt{scipy} is unavailable). Binary \texttt{task\_pass} outcomes are compared via the exact binomial McNemar test.
+
+% ==========================================================================
+\section{Results}
+\textbf{[PENDING EMPIRICAL DATA:]} Run \texttt{python paper/analyze\_results.py --input results/runs.csv --out paper/} once paired measurements are collected to automatically populate Table~\ref{tab:main-results}.
+
+\IfFileExists{tables_generated.tex}{\input{tables_generated.tex}}{}
+
+\subsection{RQ1: Context Efficiency}
+\textit{[Insert quantitative analysis of \texttt{input\_tokens}, \texttt{output\_tokens}, \texttt{turns}, and \texttt{wall\_time\_sec} after data collection.]}
+
+\subsection{RQ2: Correctness and Scope Discipline}
+\textit{[Insert \texttt{task\_pass} McNemar results, \texttt{hallucinated\_refs}, and \texttt{out\_of\_scope\_files} analysis.]}
+
+\subsection{RQ3: Security Governance}
+\textit{[Insert breakdown of \texttt{security\_violations} across categories \texttt{T3}, \texttt{T4}, and \texttt{T5}.]}
+
+\subsection{RQ4: Cross-Model Transferability}
+\textit{[Insert stratified comparison across fast/efficient and deep-reasoning model tiers.]}
+
+% ==========================================================================
+\section{Discussion and Threats to Validity}
+\subsection{Implications for Institutional Teams and Universities}
+Context engineering shifts productivity gains from ad-hoc prompt crafting to durable repository assets (\texttt{AGENTS.md}, modular skills, duplicate inventories, and security checklists) that persist across models and developer onboarding.
+
+\subsection{Threats to Validity}
+\begin{itemize}
+  \item \textbf{Internal validity:} LLM stochasticity may introduce run-to-run variance; mitigated by starting every pair from the identical commit, performing repeated runs (2--3 per cell), and logging exact model version, effort level, and date.
+  \item \textbf{External validity:} The initial motivating ecosystem uses Angular, Node.js/Express, and SQL Server; framework rules are phrased in a stack-agnostic form and accompanied by a reusable template.
+  \item \textbf{Construct validity:} Manual grading of \texttt{task\_pass} or \texttt{security\_violations} risks bias; mitigated via explicit binary acceptance rubrics, automated syntax/test checks, and optional double-blind review.
+  \item \textbf{Conclusion validity:} Skewed token and latency distributions justify non-parametric paired tests (Wilcoxon signed-rank, exact McNemar) and reporting median/IQR rather than means alone.
+\end{itemize}
+
+% ==========================================================================
+\section{Data Availability, Ethics, and Conclusion}
+No proprietary institutional source code, credentials, private URLs, or personal data are released in the public replication package. Only anonymized task descriptions, numeric run logs, analysis scripts, and reusable governance templates are published at \url{https://github.com/Leonel59/IA-Agent}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

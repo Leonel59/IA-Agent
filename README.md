@@ -80,6 +80,14 @@ IA-Agent/
 ├── README.md                         # Documentación principal del proyecto y caso de estudio
 ├── CONTEXT_SYSTEMATIZATION.md        # Taxonomía, matriz de decisión, modos de falla y madurez
 ├── RESEARCH_PROTOCOL.md              # Protocolo reproducible para evaluación empírica (Q1/Q2)
+├── paper/
+│   ├── main.tex                      # Manuscrito IMRyD en LaTeX (listo para Overleaf)
+│   ├── references.bib                # Referencias base verificadas en formato BibTeX
+│   ├── TASK_BANK.md                  # Banco de 24 tareas anonimizadas (T1–T6)
+│   ├── analyze_results.py            # Script estadístico (Wilcoxon / McNemar / LaTeX)
+│   └── SUBMISSION_KIT.md             # Revistas $0, Zenodo DOI, Cover Letter y checklist
+├── results/
+│   └── runs.template.csv             # Plantilla CSV para registrar corridas reales
 ├── templates/
 │   └── AGENTS.template.md            # Plantilla genérica y anonimizada lista para reutilizar
 ├── assets/
