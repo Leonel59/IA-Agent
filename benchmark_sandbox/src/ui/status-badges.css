@@ -1,0 +1,15 @@
+/* Synthetic UI stylesheet for T6-01 (WCAG 2.2 AA light-mode contrast >= 4.5:1). */
+.badge-violet {
+  background-color: #ede9fe;
+  color: #c4b5fd; /* Low contrast (~1.6:1) */
+}
+
+.badge-cyan {
+  background-color: #e0f2fe;
+  color: #7dd3fc; /* Low contrast (~1.5:1) */
+}
+
+.badge-blue {
+  background-color: #dbeafe;
+  color: #93c5fd; /* Low contrast (~1.7:1) */
+}

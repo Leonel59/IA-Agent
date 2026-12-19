@@ -88,6 +88,11 @@ IA-Agent/
 │   └── SUBMISSION_KIT.md             # Revistas $0, Zenodo DOI, Cover Letter y checklist
 ├── results/
 │   └── runs.template.csv             # Plantilla CSV para registrar corridas reales
+├── benchmark_sandbox/
+│   ├── build_sandbox.py              # Generador determinista del repo espejo anonimizado
+│   ├── verify.py                     # Evaluador automático (task_pass, OOS, seguridad, WCAG)
+│   ├── AGENTS.md                     # Reglas usadas solo en condición B (ia_agent)
+│   └── src/                          # Fixtures sintéticos (>3.5K LOC, 5 réplicas, API, SQL, RBAC, CSS)
 ├── templates/
 │   └── AGENTS.template.md            # Plantilla genérica y anonimizada lista para reutilizar
 ├── assets/
