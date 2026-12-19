@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IA a Escala Institucional: +800K Líneas de Código en SGI-UNAH</title>
-  <meta name="description" content="Cómo la ingeniería de contexto, AGENTS.md y Cursor permiten que un agente de IA domine un repositorio institucional de más de 800,000 líneas de código sin alucinaciones.">
+  <meta name="description" content="Caso de estudio y protocolo reproducible sobre cómo la ingeniería de contexto, AGENTS.md y agentes de IA gobiernan un repositorio institucional de más de 800,000 líneas de código.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1392,6 +1392,250 @@
       #theme-text, #share-text { display: none; }
       .lang-toggle-btn { padding: 0.4rem 0.65rem; }
     }
+
+    /* ==========================================================
+       RESEARCH, METHODOLOGY & REPRODUCIBILITY SECTION
+       ========================================================== */
+    .methodology-banner {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+      background: rgba(41, 151, 255, 0.08);
+      border: 1px solid rgba(41, 151, 255, 0.25);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .methodology-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent-blue);
+    }
+
+    .methodology-banner a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .bench-prelim-note {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rq-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.5rem;
+      backdrop-filter: blur(20px);
+      transition: transform 0.35s var(--apple-ease), border-color 0.35s var(--apple-ease);
+    }
+
+    .rq-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-focus);
+    }
+
+    .rq-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      border-radius: 999px;
+      padding: 0.2rem 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    body.theme-light .rq-tag {
+      background: rgba(2, 132, 199, 0.08);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+
+    .rq-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .rq-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .artifacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .artifact-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1.35rem;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s var(--apple-ease), border-color 0.3s var(--apple-ease), background 0.3s var(--apple-ease);
+    }
+
+    .artifact-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-focus);
+      background: var(--bg-card-hover);
+    }
+
+    .artifact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .artifact-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .artifact-desc {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .artifact-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+      margin-top: 0.35rem;
+    }
+
+    .validity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .validity-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .validity-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .validity-list strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .bibtex-panel {
+      background: var(--code-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .bibtex-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #c9d1d9;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    .bibtex-copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bibtex-copy-btn:hover {
+      background: rgba(0, 240, 255, 0.16);
+      border-color: rgba(0, 240, 255, 0.45);
+    }
+
+    .bibtex-code {
+      margin: 0;
+      padding: 1.15rem 1.2rem;
+      color: #e6edf3;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    @media (max-width: 900px) {
+      .research-grid,
+      .artifacts-grid,
+      .validity-list {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body id="hero-section">
@@ -1464,19 +1708,19 @@
       <div class="stats-strip">
         <div class="stat-card apple-reveal delay-1">
           <span class="stat-num gradient-text">+800K</span>
-          <span class="stat-label" data-i18n="stat_lines">Líneas de Código</span>
+          <span class="stat-label" data-i18n="stat_lines">Líneas en Alcance</span>
         </div>
         <div class="stat-card apple-reveal delay-2">
-          <span class="stat-num gradient-text">100%</span>
-          <span class="stat-label" data-i18n="stat_rules">Reglas Operativas</span>
+          <span class="stat-num gradient-text">6</span>
+          <span class="stat-label" data-i18n="stat_rules">Controles de Seguridad</span>
         </div>
         <div class="stat-card apple-reveal delay-3">
           <span class="stat-num gradient-text">4</span>
           <span class="stat-label" data-i18n="stat_layers">Capas de Contexto</span>
         </div>
         <div class="stat-card apple-reveal delay-4">
-          <span class="stat-num gradient-text">0</span>
-          <span class="stat-label" data-i18n="stat_hallucinations">Alucinaciones en Prod</span>
+          <span class="stat-num gradient-text">20–30</span>
+          <span class="stat-label" data-i18n="stat_hallucinations">Tareas en Protocolo</span>
         </div>
       </div>
 
@@ -1721,11 +1965,18 @@
          ========================================================== -->
     <section class="section-wrap" id="benchmark-section">
       <div class="section-header apple-reveal">
-        <span class="section-eyebrow" data-i18n="bench_eyebrow">Evaluación Empírica &middot; Modelos Frontier 2026</span>
+        <span class="section-eyebrow" data-i18n="bench_eyebrow">Referencia de Modelos &middot; Protocolo Empírico 2026</span>
         <h2 class="section-title" data-i18n="bench_title">LLM Benchmark: Modelos Frontier frente a +800K Líneas</h2>
         <p class="section-desc" data-i18n="bench_desc">
-          En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan obsoletos. Evaluamos cómo responden los modelos más potentes del momento &mdash;<strong>Claude Opus 5.5 / Sonnet 5, GPT-6.1 Sol, Cursor Composer 2.5, Gemini 3.8 Flash y Grok 4.7</strong>&mdash; frente a la arquitectura real del SGI: directivas de <code>AGENTS.md</code>, código SQL Server de +100K líneas (1,167 SPs) y cero regresiones en Angular 18.
+          En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan cortos. Esta sección combina una <strong>referencia pública de modelos frontier</strong> con las métricas operativas del ecosistema SGI (directivas de <code>AGENTS.md</code>, SQL Server y Angular 18) y enlaza al protocolo formal reproducible para su validación estadística pareada.
         </p>
+      </div>
+
+      <div class="methodology-banner apple-reveal delay-1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div data-i18n="bench_transparency_note">
+          <strong>Nota de transparencia metodológica:</strong> el gráfico superior muestra puntajes de referencia externa (<em>Artificial Analysis Intelligence Index</em>) y las tarjetas inferiores resumen estimaciones operativas preliminares previas a la publicación del dataset completo. La evaluación controlada pareada (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se rige por <a href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener">RESEARCH_PROTOCOL.md</a>.
+        </div>
       </div>
 
       <!-- Artificial Analysis Intelligence Index Showcase (Frontier Models) -->
@@ -1741,7 +1992,7 @@
             Artificial Analysis Benchmark
           </div>
         </div>
-        <p class="aa-panel-subtitle" data-i18n="bench_chart_sub">Artificial Analysis Intelligence Index &middot; Higher is better &middot; Rendimiento empírico en gobernanza institucional SGI</p>
+        <p class="aa-panel-subtitle" data-i18n="bench_chart_sub">Artificial Analysis Intelligence Index &middot; Higher is better &middot; Referencia externa (no sustituye el benchmark propio)</p>
 
         <!-- Vertical Bar Chart matching the screenshot -->
         <div class="aa-chart-container">
@@ -1837,23 +2088,107 @@
         <!-- Rendered and updated dynamically by JavaScript -->
       </div>
 
-      <!-- Comparative Key Stats Strip (Empirical Results on SGI) -->
+      <!-- Comparative Key Stats Strip (Preliminary Operational Estimates) -->
       <div class="bench-stats-strip apple-reveal delay-3">
         <div class="bench-stat-card">
-          <span class="bench-stat-badge" data-i18n="bstat1_badge">Impacto en Contexto</span>
+          <span class="bench-stat-badge" data-i18n="bstat1_badge">Impacto Estimado*</span>
           <span class="bench-stat-val">-78%</span>
-          <span class="bench-stat-lbl" data-i18n="bstat1_desc">Tokens consumidos por tarea compleja aplicando directivas de <code>AGENTS.md</code> vs prompting convencional sin reglas.</span>
+          <span class="bench-stat-lbl" data-i18n="bstat1_desc">Reducción estimada de tokens por tarea compleja aplicando lectura acotada y <code>AGENTS.md</code> vs prompting sin reglas.</span>
         </div>
         <div class="bench-stat-card">
-          <span class="bench-stat-badge" data-i18n="bstat2_badge">Tolerancia a Fallos</span>
+          <span class="bench-stat-badge" data-i18n="bstat2_badge">Referencia Operativa*</span>
           <span class="bench-stat-val">&lt; 0.6%</span>
-          <span class="bench-stat-lbl" data-i18n="bstat2_desc">Tasa de alucinación en las +100K líneas de código y procedimientos SQL Server gracias a la indexación estricta.</span>
+          <span class="bench-stat-lbl" data-i18n="bstat2_desc">Objetivo de tasa de referencias inexistentes en rutas y procedimientos SQL Server mediante indexación estricta.</span>
         </div>
         <div class="bench-stat-card">
-          <span class="bench-stat-badge" data-i18n="bstat3_badge">Calidad de Código</span>
+          <span class="bench-stat-badge" data-i18n="bstat3_badge">Calidad Objetivo*</span>
           <span class="bench-stat-val">98.2%</span>
-          <span class="bench-stat-lbl" data-i18n="bstat3_desc">Compilación limpia en Angular 18 con Signals y OnPush a la primera pasada sin alterar dependencias.</span>
+          <span class="bench-stat-lbl" data-i18n="bstat3_desc">Meta de verificación limpia en Angular 18 con Signals y OnPush a la primera pasada sin alterar dependencias.</span>
         </div>
+      </div>
+      <p class="bench-prelim-note apple-reveal delay-3" data-i18n="bench_prelim_note">
+        * Cifras ilustrativas/preliminares sujetas a reemplazo por mediana e IQR auditables una vez publicado <code>results/runs.csv</code> conforme a <code>RESEARCH_PROTOCOL.md</code>.
+      </p>
+    </section>
+
+    <!-- ==========================================================
+         RESEARCH, METHODOLOGY & REPRODUCIBILITY (Q1/Q2 READY)
+         ========================================================== -->
+    <section class="section-wrap" id="research-section">
+      <div class="section-header apple-reveal">
+        <span class="section-eyebrow" data-i18n="res_eyebrow">Rigor Académico &middot; Ciencia Abierta</span>
+        <h2 class="section-title" data-i18n="res_title">Protocolo Reproducible, Validez y Cómo Citar</h2>
+        <p class="section-desc" data-i18n="res_desc">
+          Todo lo necesario para que un revisor, investigador o equipo de ingeniería pueda auditar el diseño experimental, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones en su propio repositorio.
+        </p>
+      </div>
+
+      <div class="research-grid apple-reveal delay-1">
+        <div class="rq-card">
+          <span class="rq-tag">RQ1 &middot; Eficiencia</span>
+          <h3 class="rq-title" data-i18n="rq1_title">Consumo de contexto y turnos</h3>
+          <p class="rq-desc" data-i18n="rq1_desc">¿Cuánto se reducen los <code>input_tokens</code>, <code>output_tokens</code> y turnos necesarios al aplicar lectura parcial por rangos y reglas de <code>AGENTS.md</code>?</p>
+        </div>
+        <div class="rq-card">
+          <span class="rq-tag">RQ2 &middot; Exactitud</span>
+          <h3 class="rq-title" data-i18n="rq2_title">Resolución correcta y alcance</h3>
+          <p class="rq-desc" data-i18n="rq2_desc">¿Aumenta la tasa de éxito (<code>task_pass</code>) y disminuyen las referencias inexistentes (<code>hallucinated_refs</code>) y archivos modificados fuera de alcance?</p>
+        </div>
+        <div class="rq-card">
+          <span class="rq-tag">RQ3 &middot; Seguridad</span>
+          <h3 class="rq-title" data-i18n="rq3_title">Gobernanza y control de defectos</h3>
+          <p class="rq-desc" data-i18n="rq3_desc">¿Disminuyen las violaciones de seguridad (SQL concatenado, validaciones faltantes o permisos omitidos en servidor) al incluir un checklist obligatorio?</p>
+        </div>
+        <div class="rq-card">
+          <span class="rq-tag">RQ4 &middot; Transferibilidad</span>
+          <h3 class="rq-title" data-i18n="rq4_title">Estabilidad entre modelos</h3>
+          <p class="rq-desc" data-i18n="rq4_desc">¿Se mantiene la mejora tanto en modelos rápidos de bajo costo como en modelos de razonamiento profundo sobre el mismo banco de tareas?</p>
+        </div>
+      </div>
+
+      <div class="artifacts-grid apple-reveal delay-2">
+        <a class="artifact-card" href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener">
+          <span class="artifact-label">RESEARCH_PROTOCOL.md</span>
+          <span class="artifact-title" data-i18n="art1_title">Protocolo Empírico v1.0</span>
+          <span class="artifact-desc" data-i18n="art1_desc">Condiciones Baseline vs. IA-Agent, 6 categorías de tareas (20–30 casos), esquema CSV y pruebas estadísticas Wilcoxon/McNemar.</span>
+          <span class="artifact-cta" data-i18n="art_open">Ver en GitHub &rarr;</span>
+        </a>
+        <a class="artifact-card" href="https://github.com/Leonel59/IA-Agent/blob/main/templates/AGENTS.template.md" target="_blank" rel="noopener">
+          <span class="artifact-label">templates/AGENTS.template.md</span>
+          <span class="artifact-title" data-i18n="art2_title">Plantilla Abierta Reutilizable</span>
+          <span class="artifact-desc" data-i18n="art2_desc">Constitución operativa genérica y anonimizada con umbral de 1.000 líneas, búsquedas acotadas y checklist mínimo de seguridad.</span>
+          <span class="artifact-cta" data-i18n="art_open">Ver en GitHub &rarr;</span>
+        </a>
+        <a class="artifact-card" href="https://github.com/Leonel59/IA-Agent" target="_blank" rel="noopener">
+          <span class="artifact-label">github.com/Leonel59/IA-Agent</span>
+          <span class="artifact-title" data-i18n="art3_title">Repositorio y Hoja de Ruta</span>
+          <span class="artifact-desc" data-i18n="art3_desc">Documentación completa, recursos visuales, evolución hacia preprint con DOI (Zenodo/arXiv) y futuro envío a revista Q1/Q2.</span>
+          <span class="artifact-cta" data-i18n="art_repo">Explorar repo &rarr;</span>
+        </a>
+      </div>
+
+      <div class="validity-card apple-reveal delay-2">
+        <h3 data-i18n="val_title">Amenazas a la Validez &amp; Higiene de Privacidad</h3>
+        <div class="validity-list">
+          <div data-i18n="val_internal"><strong>Validez interna</strong>Mitigada mediante mismo commit inicial por tarea, repeticiones (2–3 corridas) y registro exacto de modelo y fecha.</div>
+          <div data-i18n="val_external"><strong>Validez externa</strong>Evaluación nacida en Angular + Node.js + SQL Server; los principios de contexto se documentan de forma agnóstica al stack.</div>
+          <div data-i18n="val_privacy"><strong>Privacidad y ética</strong>Cero código privado, credenciales, URLs internas ni datos personales reales de la institución. Todos los artefactos son anonimizados o sintéticos.</div>
+        </div>
+      </div>
+
+      <div class="bibtex-panel apple-reveal delay-3">
+        <div class="bibtex-header">
+          <span>BibTeX &middot; Citation</span>
+          <button class="bibtex-copy-btn" type="button" onclick="copyBibtex()" data-i18n="bibtex_copy">Copiar BibTeX</button>
+        </div>
+        <pre class="bibtex-code" id="bibtex-source">@misc{mejia2026iaagent,
+  author       = {Mejía Romero, Luis Leonel},
+  title        = {IA a Escala Institucional: Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza en Sistemas de +800K Líneas de Código},
+  year         = {2026},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/Leonel59/IA-Agent}},
+  note         = {Interactive case study and empirical evaluation protocol: https://leonel59.github.io/IA-Agent/}
+}</pre>
       </div>
     </section>
 
@@ -1880,7 +2215,13 @@
       </a>
     </div>
     <div class="footer-text">
-      <p class="footer-apple-tag" data-i18n="footer_tag">Diseñado con la filosofía de ingeniería de producto de Apple &middot; 2026</p>
+      <nav class="footer-links" aria-label="Enlaces del caso de estudio">
+        <a href="https://github.com/Leonel59/IA-Agent" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md" target="_blank" rel="noopener" data-i18n="footer_protocol">Protocolo Empírico</a>
+        <a href="https://github.com/Leonel59/IA-Agent/blob/main/templates/AGENTS.template.md" target="_blank" rel="noopener" data-i18n="footer_template">Plantilla AGENTS.md</a>
+        <a href="#research-section" data-i18n="footer_cite">Citar (BibTeX)</a>
+      </nav>
+      <p class="footer-apple-tag" data-i18n="footer_tag">Luis Leonel Mejía Romero &middot; Ingeniería de Contexto &middot; 2026</p>
     </div>
   </footer>
 
@@ -1891,7 +2232,7 @@
     const translations = {
       es: {
         page_title: "IA a Escala Institucional: +800K Líneas de Código en SGI-UNAH",
-        meta_desc: "Cómo la ingeniería de contexto, AGENTS.md y Cursor permiten que un agente de IA domine un repositorio institucional de más de 800,000 líneas de código sin alucinaciones.",
+        meta_desc: "Caso de estudio y protocolo reproducible sobre cómo la ingeniería de contexto, AGENTS.md y agentes de IA gobiernan un repositorio institucional de más de 800,000 líneas de código.",
         share_btn: "Compartir",
         share_title: "Copiar enlace",
         theme_light: "Tema Claro",
@@ -1907,10 +2248,10 @@
         hero_eyebrow: "Ingeniería de Contexto &middot; Arquitectura de Agentes",
         hero_title: "Más de 800.000 líneas.<br><span class=\"gradient-accent\">Un agente en control absoluto.</span>",
         hero_desc: "En proyectos masivos, los modelos de lenguaje no fallan por falta de inteligencia, sino por falta de arquitectura. Así convertimos el SGI de la UNAH en un sistema donde la IA no adivina: razona con precisión quirúrgica.",
-        stat_lines: "Líneas de Código",
-        stat_rules: "Reglas Operativas",
+        stat_lines: "Líneas en Alcance",
+        stat_rules: "Controles de Seguridad",
         stat_layers: "Capas de Contexto",
-        stat_hallucinations: "Alucinaciones en Prod",
+        stat_hallucinations: "Tareas en Protocolo",
 
         problem_eyebrow: "El Problema Real",
         problem_title: "El abismo entre las demos y los sistemas reales",
@@ -1949,28 +2290,59 @@
         sim_btn_2: "<span>@skills/accessibility</span> &middot; Auditar WCAG 2.2",
         sim_btn_3: "<span>@database</span> &middot; Validar Stored Procedure",
 
-        bench_eyebrow: "Evaluación Empírica &middot; Modelos Frontier 2026",
+        bench_eyebrow: "Referencia de Modelos &middot; Protocolo Empírico 2026",
         bench_title: "LLM Benchmark: Modelos Frontier frente a +800K Líneas",
-        bench_desc: "En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan obsoletos. Evaluamos cómo responden los modelos más potentes del momento &mdash;<strong>Claude Opus 5.5 / Sonnet 5, GPT-6.1 Sol, Cursor Composer 2.5, Gemini 3.8 Flash y Grok 4.7</strong>&mdash; frente a la arquitectura real del SGI: directivas de <code>AGENTS.md</code>, código SQL Server de +100K líneas (1,167 SPs) y cero regresiones en Angular 18.",
-        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; Rendimiento empírico en gobernanza institucional SGI",
+        bench_desc: "En sistemas institucionales con auditorías y miles de usuarios concurrentes, los benchmarks sintéticos quedan cortos. Esta sección combina una <strong>referencia pública de modelos frontier</strong> con las métricas operativas del ecosistema SGI (directivas de <code>AGENTS.md</code>, SQL Server y Angular 18) y enlaza al protocolo formal reproducible para su validación estadística pareada.",
+        bench_transparency_note: "<strong>Nota de transparencia metodológica:</strong> el gráfico superior muestra puntajes de referencia externa (<em>Artificial Analysis Intelligence Index</em>) y las tarjetas inferiores resumen estimaciones operativas preliminares previas a la publicación del dataset completo. La evaluación controlada pareada (<em>Baseline</em> vs. <em>IA-Agent</em>, pruebas Wilcoxon/McNemar) se rige por <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
+        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; Referencia externa (no sustituye el benchmark propio)",
         bench_flt_global: "Score Global SGI",
         bench_flt_rules: "Adherencia a AGENTS.md",
         bench_flt_sql: "Lógica SQL (+100K LOC)",
         bench_flt_tokens: "Eficiencia & Cero Desborde",
-        bstat1_badge: "Impacto en Contexto",
-        bstat1_desc: "Tokens consumidos por tarea compleja aplicando directivas de <code>AGENTS.md</code> vs prompting convencional sin reglas.",
-        bstat2_badge: "Tolerancia a Fallos",
-        bstat2_desc: "Tasa de alucinación en las +100K líneas de código y procedimientos SQL Server gracias a la indexación estricta.",
-        bstat3_badge: "Calidad de Código",
-        bstat3_desc: "Compilación limpia en Angular 18 con Signals y OnPush a la primera pasada sin alterar dependencias.",
+        bstat1_badge: "Impacto Estimado*",
+        bstat1_desc: "Reducción estimada de tokens por tarea compleja aplicando lectura acotada y <code>AGENTS.md</code> vs prompting sin reglas.",
+        bstat2_badge: "Referencia Operativa*",
+        bstat2_desc: "Objetivo de tasa de referencias inexistentes en rutas y procedimientos SQL Server mediante indexación estricta.",
+        bstat3_badge: "Calidad Objetivo*",
+        bstat3_desc: "Meta de verificación limpia en Angular 18 con Signals y OnPush a la primera pasada sin alterar dependencias.",
+        bench_prelim_note: "* Cifras ilustrativas/preliminares sujetas a reemplazo por mediana e IQR auditables una vez publicado <code>results/runs.csv</code> conforme a <code>RESEARCH_PROTOCOL.md</code>.",
+
+        res_eyebrow: "Rigor Académico &middot; Ciencia Abierta",
+        res_title: "Protocolo Reproducible, Validez y Cómo Citar",
+        res_desc: "Todo lo necesario para que un revisor, investigador o equipo de ingeniería pueda auditar el diseño experimental, reutilizar la plantilla <code>AGENTS.md</code> y replicar las mediciones en su propio repositorio.",
+        rq1_title: "Consumo de contexto y turnos",
+        rq1_desc: "¿Cuánto se reducen los <code>input_tokens</code>, <code>output_tokens</code> y turnos necesarios al aplicar lectura parcial por rangos y reglas de <code>AGENTS.md</code>?",
+        rq2_title: "Resolución correcta y alcance",
+        rq2_desc: "¿Aumenta la tasa de éxito (<code>task_pass</code>) y disminuyen las referencias inexistentes (<code>hallucinated_refs</code>) y archivos modificados fuera de alcance?",
+        rq3_title: "Gobernanza y control de defectos",
+        rq3_desc: "¿Disminuyen las violaciones de seguridad (SQL concatenado, validaciones faltantes o permisos omitidos en servidor) al incluir un checklist obligatorio?",
+        rq4_title: "Estabilidad entre modelos",
+        rq4_desc: "¿Se mantiene la mejora tanto en modelos rápidos de bajo costo como en modelos de razonamiento profundo sobre el mismo banco de tareas?",
+        art1_title: "Protocolo Empírico v1.0",
+        art1_desc: "Condiciones Baseline vs. IA-Agent, 6 categorías de tareas (20–30 casos), esquema CSV y pruebas estadísticas Wilcoxon/McNemar.",
+        art2_title: "Plantilla Abierta Reutilizable",
+        art2_desc: "Constitución operativa genérica y anonimizada con umbral de 1.000 líneas, búsquedas acotadas y checklist mínimo de seguridad.",
+        art3_title: "Repositorio y Hoja de Ruta",
+        art3_desc: "Documentación completa, recursos visuales, evolución hacia preprint con DOI (Zenodo/arXiv) y futuro envío a revista Q1/Q2.",
+        art_open: "Ver en GitHub &rarr;",
+        art_repo: "Explorar repo &rarr;",
+        val_title: "Amenazas a la Validez &amp; Higiene de Privacidad",
+        val_internal: "<strong>Validez interna</strong>Mitigada mediante mismo commit inicial por tarea, repeticiones (2–3 corridas) y registro exacto de modelo y fecha.",
+        val_external: "<strong>Validez externa</strong>Evaluación nacida en Angular + Node.js + SQL Server; los principios de contexto se documentan de forma agnóstica al stack.",
+        val_privacy: "<strong>Privacidad y ética</strong>Cero código privado, credenciales, URLs internas ni datos personales reales de la institución. Todos los artefactos son anonimizados o sintéticos.",
+        bibtex_copy: "Copiar BibTeX",
+        toast_bibtex_copied: "¡BibTeX copiado al portapapeles!",
 
         manifesto_quote: "&ldquo;La inteligencia artificial no reemplaza al arquitecto de software: premia al desarrollador que sabe estructurar, documentar y gobernar su sistema.&rdquo;",
         footer_top: "Inicio",
-        footer_tag: "Diseñado con la filosofía de ingeniería de producto de Apple &middot; 2026"
+        footer_protocol: "Protocolo Empírico",
+        footer_template: "Plantilla AGENTS.md",
+        footer_cite: "Citar (BibTeX)",
+        footer_tag: "Luis Leonel Mejía Romero &middot; Ingeniería de Contexto &middot; 2026"
       },
       en: {
         page_title: "Institutional-Scale AI: +800K Lines of Code in SGI-UNAH",
-        meta_desc: "How context engineering, AGENTS.md, and Cursor empower an AI agent to master an institutional codebase of over 800,000 lines with zero hallucinations.",
+        meta_desc: "Case study and reproducible protocol on how context engineering, AGENTS.md, and AI agents govern an institutional codebase of over 800,000 lines of code.",
         share_btn: "Share",
         share_title: "Copy link",
         theme_light: "Light Mode",
@@ -1986,10 +2358,10 @@
         hero_eyebrow: "Context Engineering &middot; Agent Architecture",
         hero_title: "Over 800,000 lines of code.<br><span class=\"gradient-accent\">An agent in total control.</span>",
         hero_desc: "In massive codebases, language models don't fail from lack of intelligence, but from lack of architecture. This is how we transformed UNAH's SGI into a system where AI doesn't guess: it reasons with surgical precision.",
-        stat_lines: "Lines of Code",
-        stat_rules: "Operational Rules",
+        stat_lines: "Lines in Scope",
+        stat_rules: "Security Controls",
         stat_layers: "Context Layers",
-        stat_hallucinations: "Hallucinations in Prod",
+        stat_hallucinations: "Protocol Tasks",
 
         problem_eyebrow: "The Real Challenge",
         problem_title: "The chasm between demos and production systems",
@@ -2028,24 +2400,55 @@
         sim_btn_2: "<span>@skills/accessibility</span> &middot; Audit WCAG 2.2",
         sim_btn_3: "<span>@database</span> &middot; Validate Stored Procedure",
 
-        bench_eyebrow: "Empirical Evaluation &middot; 2026 Frontier Models",
+        bench_eyebrow: "Model Reference &middot; Empirical Protocol 2026",
         bench_title: "LLM Benchmark: Frontier Models vs +800K Lines of Code",
-        bench_desc: "In audited institutional systems with thousands of concurrent users, synthetic benchmarks fall short. We evaluated the most capable frontier models &mdash;<strong>Claude Opus 5.5 / Sonnet 5, GPT-6.1 Sol, Cursor Composer 2.5, Gemini 3.8 Flash, and Grok 4.7</strong>&mdash; against the real-world SGI architecture: <code>AGENTS.md</code> governance, +100K LOC of SQL Server logic (1,167 SPs), and zero regressions in Angular 18.",
-        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; Empirical performance in SGI institutional governance",
+        bench_desc: "In audited institutional systems with thousands of concurrent users, synthetic benchmarks fall short. This section pairs an <strong>external frontier-model reference</strong> with SGI operational metrics (<code>AGENTS.md</code> governance, SQL Server, and Angular 18) and links to the formal reproducible protocol for paired statistical evaluation.",
+        bench_transparency_note: "<strong>Methodological transparency note:</strong> the chart above displays external third-party reference scores (<em>Artificial Analysis Intelligence Index</em>) and the cards below summarize preliminary operational estimates prior to publishing the full dataset. The controlled paired evaluation (<em>Baseline</em> vs. <em>IA-Agent</em>, Wilcoxon/McNemar tests) follows <a href=\"https://github.com/Leonel59/IA-Agent/blob/main/RESEARCH_PROTOCOL.md\" target=\"_blank\" rel=\"noopener\">RESEARCH_PROTOCOL.md</a>.",
+        bench_chart_sub: "Artificial Analysis Intelligence Index &middot; Higher is better &middot; External reference (does not replace the custom benchmark)",
         bench_flt_global: "Global SGI Score",
         bench_flt_rules: "AGENTS.md Adherence",
         bench_flt_sql: "SQL Logic (+100K LOC)",
         bench_flt_tokens: "Efficiency & Zero Overflow",
-        bstat1_badge: "Context Impact",
-        bstat1_desc: "Tokens consumed per complex task using <code>AGENTS.md</code> directives vs conventional unconstrained prompting.",
-        bstat2_badge: "Fault Tolerance",
-        bstat2_desc: "Hallucination rate across +100K lines of SQL Server code and stored procedures thanks to strict indexing.",
-        bstat3_badge: "Code Quality",
-        bstat3_desc: "Clean compilation in Angular 18 with Signals and OnPush on the first pass without altering dependencies.",
+        bstat1_badge: "Estimated Impact*",
+        bstat1_desc: "Estimated token reduction per complex task applying scoped reads and <code>AGENTS.md</code> vs unconstrained prompting.",
+        bstat2_badge: "Operational Target*",
+        bstat2_desc: "Target non-existent reference rate across SQL Server routes and stored procedures via strict indexing.",
+        bstat3_badge: "Quality Target*",
+        bstat3_desc: "Target first-pass clean verification in Angular 18 with Signals and OnPush without altering dependencies.",
+        bench_prelim_note: "* Illustrative/preliminary figures to be replaced by auditable median and IQR metrics once <code>results/runs.csv</code> is published under <code>RESEARCH_PROTOCOL.md</code>.",
+
+        res_eyebrow: "Academic Rigor &middot; Open Science",
+        res_title: "Reproducible Protocol, Validity & How to Cite",
+        res_desc: "Everything a peer reviewer, researcher, or engineering team needs to audit the experimental design, reuse the <code>AGENTS.md</code> template, and replicate measurements on their own repository.",
+        rq1_title: "Context usage and turns",
+        rq1_desc: "How much do <code>input_tokens</code>, <code>output_tokens</code>, and total turns drop when applying ranged partial reads and <code>AGENTS.md</code> rules?",
+        rq2_title: "Correctness and scope",
+        rq2_desc: "Does task success (<code>task_pass</code>) improve while non-existent references (<code>hallucinated_refs</code>) and out-of-scope file edits decrease?",
+        rq3_title: "Governance and defect control",
+        rq3_desc: "Do security violations (concatenated SQL, missing server-side validation or authorization checks) decrease with a mandatory checklist?",
+        rq4_title: "Cross-model transferability",
+        rq4_desc: "Does the improvement hold across both fast, low-cost models and deep-reasoning models on the same task bank?",
+        art1_title: "Empirical Protocol v1.0",
+        art1_desc: "Baseline vs. IA-Agent conditions, 6 task categories (20–30 cases), CSV schema, and Wilcoxon/McNemar statistical tests.",
+        art2_title: "Reusable Open Template",
+        art2_desc: "Generic, anonymized operating constitution with a 1,000-line partial-read threshold, scoped searches, and minimum security checklist.",
+        art3_title: "Repository & Roadmap",
+        art3_desc: "Full documentation, visual assets, path toward a DOI preprint (Zenodo/arXiv), and future Q1/Q2 journal submission.",
+        art_open: "View on GitHub &rarr;",
+        art_repo: "Explore repo &rarr;",
+        val_title: "Threats to Validity &amp; Privacy Hygiene",
+        val_internal: "<strong>Internal validity</strong>Mitigated using an identical initial commit per task, repeated runs (2–3), and exact logging of model and date.",
+        val_external: "<strong>External validity</strong>Evaluation rooted in Angular + Node.js + SQL Server; context principles are documented in a stack-agnostic form.",
+        val_privacy: "<strong>Privacy & ethics</strong>Zero private source code, credentials, internal URLs, or personal institutional data. All artifacts are anonymized or synthetic.",
+        bibtex_copy: "Copy BibTeX",
+        toast_bibtex_copied: "BibTeX copied to clipboard!",
 
         manifesto_quote: "&ldquo;Artificial intelligence does not replace the software architect: it rewards the developer who knows how to structure, document, and govern their system.&rdquo;",
         footer_top: "Top",
-        footer_tag: "Designed with Apple product engineering philosophy &middot; 2026"
+        footer_protocol: "Empirical Protocol",
+        footer_template: "AGENTS.md Template",
+        footer_cite: "Cite (BibTeX)",
+        footer_tag: "Luis Leonel Mejía Romero &middot; Context Engineering &middot; 2026"
       }
     };
 
@@ -2987,6 +3390,26 @@ return result.recordset; // Transacción segura sin concatenación de cadenas.`
     switchBenchmark('global');
 
     // Toast function
+    function copyBibtex() {
+      const el = document.getElementById('bibtex-source');
+      if (!el) return;
+      const text = el.textContent.trim();
+      const msg = (translations[currentLang] && translations[currentLang].toast_bibtex_copied) || 'BibTeX copied!';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
+          showToast(msg);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(msg);
+      }
+    }
+
     function showToast(msg) {
       const toast = document.getElementById('toast');
       const toastMsg = document.getElementById('toast-msg');
