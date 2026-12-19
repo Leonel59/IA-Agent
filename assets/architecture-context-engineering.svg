@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-label="Arquitectura de Ingeniería de Contexto — 4 Capas y Ciclo de Vida de 6 Fases">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="50%" stop-color="#0e1420"/>
+      <stop offset="100%" stop-color="#0a0e16"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#151c2b"/>
+      <stop offset="100%" stop-color="#101622"/>
+    </linearGradient>
+    <linearGradient id="c1Bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#2997ff"/>
+    </linearGradient>
+    <linearGradient id="c2Bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c6feb"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="c3Bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="c4Bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Institutional Frame -->
+  <rect x="1" y="1" width="1198" height="468" rx="14" fill="url(#canvasBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2"/>
+  <rect x="1" y="1" width="1198" height="468" rx="14" fill="url(#dotGrid)"/>
+
+  <!-- Header Bar -->
+  <text x="44" y="42" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.6">IA-AGENT ARCHITECTURE &middot; CONTEXT ENGINEERING</text>
+  <text x="44" y="68" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.4">Los 4 Pilares de Gobernanza en Sistemas de +800K LOC</text>
+  <rect x="972" y="34" width="184" height="28" rx="6" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="1064" y="52" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600">DOI: 10.5281/zenodo.25423271</text>
+
+  <line x1="44" y1="88" x2="1156" y2="88" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- ======================== LAYER CARDS C1 -> C4 ======================== -->
+
+  <!-- CARD C1 -->
+  <g filter="url(#cardShadow)">
+    <rect x="44" y="116" width="248" height="200" rx="10" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="44" y="116" width="248" height="4" rx="2" fill="url(#c1Bar)"/>
+  </g>
+  <rect x="62" y="136" width="40" height="20" rx="4" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.35"/>
+  <text x="82" y="150" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">C1</text>
+  <text x="112" y="150" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">SIEMPRE ACTIVA</text>
+  <text x="62" y="180" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">Constitución Operativa</text>
+  <text x="62" y="200" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">AGENTS.md</text>
+  <line x1="62" y1="214" x2="274" y2="214" stroke="#ffffff" stroke-opacity="0.07"/>
+  <circle cx="66" cy="234" r="2.2" fill="#38bdf8"/><text x="76" y="238" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Lectura parcial (>= 1.000 LOC)</text>
+  <circle cx="66" cy="256" r="2.2" fill="#38bdf8"/><text x="76" y="260" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Reglas de seguridad y secretos</text>
+  <circle cx="66" cy="278" r="2.2" fill="#38bdf8"/><text x="76" y="282" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Entorno Windows / PowerShell</text>
+  <text x="62" y="303" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Mitiga: MF-01, MF-04, MF-06</text>
+
+  <!-- Arrow C1 -> C2 -->
+  <line x1="294" y1="216" x2="316" y2="216" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- CARD C2 -->
+  <g filter="url(#cardShadow)">
+    <rect x="318" y="116" width="248" height="200" rx="10" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="318" y="116" width="248" height="4" rx="2" fill="url(#c2Bar)"/>
+  </g>
+  <rect x="336" y="136" width="40" height="20" rx="4" fill="#8b5cf6" fill-opacity="0.18" stroke="#a78bfa" stroke-opacity="0.38"/>
+  <text x="356" y="150" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">C2</text>
+  <text x="386" y="150" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">BAJO DEMANDA</text>
+  <text x="336" y="180" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">Skills Modulares</text>
+  <text x="336" y="200" fill="#a78bfa" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">.agents/skills/*/SKILL.md</text>
+  <line x1="336" y1="214" x2="548" y2="214" stroke="#ffffff" stroke-opacity="0.07"/>
+  <circle cx="340" cy="234" r="2.2" fill="#a78bfa"/><text x="350" y="238" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Patrones Angular 18 &amp; Signals</text>
+  <circle cx="340" cy="256" r="2.2" fill="#a78bfa"/><text x="350" y="260" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Accesibilidad WCAG 2.2 AA</text>
+  <circle cx="340" cy="278" r="2.2" fill="#a78bfa"/><text x="350" y="282" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Familias de duplicados</text>
+  <text x="336" y="303" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Mitiga: MF-05 + ruido</text>
+
+  <!-- Arrow C2 -> C3 -->
+  <line x1="568" y1="216" x2="590" y2="216" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- CARD C3 -->
+  <g filter="url(#cardShadow)">
+    <rect x="592" y="116" width="248" height="200" rx="10" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="592" y="116" width="248" height="4" rx="2" fill="url(#c3Bar)"/>
+  </g>
+  <rect x="610" y="136" width="40" height="20" rx="4" fill="#06b6d4" fill-opacity="0.16" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="630" y="150" text-anchor="middle" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">C3</text>
+  <text x="660" y="150" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">PRE-EDICIÓN</text>
+  <text x="610" y="180" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">Contratos &amp; Esquemas</text>
+  <text x="610" y="200" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">git grep / rg / SQL Maps</text>
+  <line x1="610" y1="214" x2="822" y2="214" stroke="#ffffff" stroke-opacity="0.07"/>
+  <circle cx="614" cy="234" r="2.2" fill="#22d3ee"/><text x="624" y="238" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Búsqueda solo en código fuente</text>
+  <circle cx="614" cy="256" r="2.2" fill="#22d3ee"/><text x="624" y="260" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Tablas, SPs y enums verificados</text>
+  <circle cx="614" cy="278" r="2.2" fill="#22d3ee"/><text x="624" y="282" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Consultas TOP 20 / LIMIT 20</text>
+  <text x="610" y="303" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Mitiga: MF-02, MF-03</text>
+
+  <!-- Arrow C3 -> C4 -->
+  <line x1="842" y1="216" x2="864" y2="216" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+
+  <!-- CARD C4 -->
+  <g filter="url(#cardShadow)">
+    <rect x="866" y="116" width="290" height="200" rx="10" fill="url(#cardBg)" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+    <rect x="866" y="116" width="290" height="4" rx="2" fill="url(#c4Bar)"/>
+  </g>
+  <rect x="884" y="136" width="40" height="20" rx="4" fill="#22c55e" fill-opacity="0.16" stroke="#4ade80" stroke-opacity="0.35"/>
+  <text x="904" y="150" text-anchor="middle" fill="#86efac" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">C4</text>
+  <text x="934" y="150" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.8">POST-EDICIÓN</text>
+  <text x="884" y="180" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700">Evidencia &amp; Verificación</text>
+  <text x="884" y="200" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">verify.py / Tests / Checklist</text>
+  <line x1="884" y1="214" x2="1138" y2="214" stroke="#ffffff" stroke-opacity="0.07"/>
+  <circle cx="888" cy="234" r="2.2" fill="#4ade80"/><text x="898" y="238" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">SQL parametrizado y RBAC backend</text>
+  <circle cx="888" cy="256" r="2.2" fill="#4ade80"/><text x="898" y="260" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Validación sintaxis / pruebas reales</text>
+  <circle cx="888" cy="278" r="2.2" fill="#4ade80"/><text x="898" y="282" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.8">Reporte auditable de riesgos</text>
+  <text x="884" y="303" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Mitiga: MF-07, MF-08</text>
+
+  <!-- ======================== 6-PHASE LIFECYCLE RAIL ======================== -->
+  <rect x="44" y="346" width="1112" height="86" rx="10" fill="#101521" stroke="#ffffff" stroke-opacity="0.09"/>
+  <text x="64" y="370" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="1.2">CICLO DE VIDA DE UNA SESIÓN AGÉNTICA GOBERNADA (6 FASES)</text>
+
+  <!-- Step Pills -->
+  <rect x="64"  y="384" width="158" height="34" rx="6" fill="#1a2234" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="143" y="405" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">1. Clasificar capas</text>
+  <line x1="224" y1="401" x2="242" y2="401" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrowMuted)"/>
+
+  <rect x="244" y="384" width="158" height="34" rx="6" fill="#1a2234" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="323" y="405" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">2. Localizar (grep/rg)</text>
+  <line x1="404" y1="401" x2="422" y2="401" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrowMuted)"/>
+
+  <rect x="424" y="384" width="158" height="34" rx="6" fill="#1a2234" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="503" y="405" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">3. Leer por rangos</text>
+  <line x1="584" y1="401" x2="602" y2="401" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrowMuted)"/>
+
+  <rect x="604" y="384" width="158" height="34" rx="6" fill="#1a2234" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="683" y="405" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">4. Editar mínimo</text>
+  <line x1="764" y1="401" x2="782" y2="401" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrowMuted)"/>
+
+  <rect x="784" y="384" width="158" height="34" rx="6" fill="#1a2234" stroke="#ffffff" stroke-opacity="0.1"/>
+  <text x="863" y="405" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">5. Verificar seguridad</text>
+  <line x1="944" y1="401" x2="962" y2="401" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrowMuted)"/>
+
+  <rect x="964" y="384" width="172" height="34" rx="6" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="1050" y="405" text-anchor="middle" fill="#bae6fd" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="11.5" font-weight="600">6. Reporte auditable</text>
+
+  <!-- Subtle Footer Signature -->
+  <text x="44" y="454" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Luis Leonel Mejía Romero &middot; github.com/Leonel59/IA-Agent &middot; 2026</text>
+  <text x="1156" y="454" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Principio rector: señal / ruido &gt; tamaño de ventana</text>
+</svg>

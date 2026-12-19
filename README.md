@@ -45,12 +45,9 @@ La página desplegada en **[leonel59.github.io/IA-Agent](https://leonel59.github
 
 No se trata únicamente de ampliar la ventana de contexto, sino de **aumentar la pureza, relevancia y trazabilidad** de lo que entra en ella.
 
-```mermaid
-flowchart TD
-    A["1. Constitución Operativa (AGENTS.md)<br/>Presupuesto de tokens · Lectura por rangos<br/>Reglas de seguridad · Compatibilidad de entorno"] --> B["2. Modular Skills (.agents/skills/)<br/>Conocimiento bajo demanda<br/>Angular · Accesibilidad · Diseño · Seguridad"]
-    B --> C["3. Mapas de Datos y Esquema<br/>Contratos SQL Server de solo lectura<br/>Búsqueda acotada (git grep / rg)"]
-    C --> D["4. Motor Agéntico & Verificación<br/>Edición mínima acotada · Revisión humana<br/>Pruebas y checklist de seguridad"]
-```
+<p align="center">
+  <img src="./assets/architecture-context-engineering.svg" width="100%" alt="Arquitectura de Ingeniería de Contexto — 4 Capas y Ciclo de Vida de 6 Fases" />
+</p>
 
 | Pilar | Rol dentro del sistema | Problema que evita |
 | :--- | :--- | :--- |
