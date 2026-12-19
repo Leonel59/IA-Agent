@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+
+% IEEE Software Feature Article Target:
+% - Max 4,200 words total (each table/figure counts as 250 words).
+% - Abstract ~150 words.
+% - Practitioner-oriented, actionable, grounded in real production experience.
+% - Portal: https://mc.manuscriptcentral.com/sw-cs
+
+\title{Context Engineering at Institutional Scale:\\
+Governing AI Coding Agents Across 800,000+ Lines of Code}
+
+\author{Luis Leonel Mej\'ia Romero\\
+Universidad Nacional Aut\'onoma de Honduras (UNAH)\\
+Tegucigalpa, Honduras\\
+DOI: \url{https://doi.org/10.5281/zenodo.25423271}}
+
+\date{Submitted to IEEE Software -- 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+AI coding agents excel at greenfield prototypes, yet maintaining audited institutional systems exceeding 800,000 lines of code (LOC) breaks naive prompting workflows. Drawing on real maintenance of an enterprise university platform (Angular, Node.js/Express, and SQL Server), we present \textbf{IA-Agent}, a practical four-layer \emph{Context Engineering} framework: (C1) an invariant constitution (\texttt{AGENTS.md}), (C2) on-demand modular skills, (C3) scoped contract and schema discovery, and (C4) atomic verification with a mandatory security checklist. We catalog eight recurring failure modes, introduce a four-level team maturity model, and report an anonymized 12-pair pilot evaluation ($24$ executions) archived on Zenodo. Even when frontier models pass nearly every localized fix, our pilot surfaced a subtle contract-mismatch failure (\texttt{'admin'} vs.\ \texttt{'ADMIN'}) that proves why explicit server-side contracts matter as much as model intelligence. We close with actionable takeaways engineering teams can adopt immediately.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Context Engineering; AI Coding Agents; Software Maintenance; Legacy Systems; Security Governance.
+
+\section*{Practitioner Takeaways}
+\begin{itemize}
+  \item Treat context as an \textbf{architectural budget}, not a dumping ground: enforce partial-read thresholds ($\ge 1{,}000$ lines) before agents open massive files.
+  \item Load specialized guidance (\emph{skills}) \textbf{on demand} instead of bloating every prompt with unrelated rules.
+  \item Document \textbf{exact contracts}---especially database schemas, duplicate module families, and role/permission enums---so agents do not guess casing or column names.
+  \item Never trust UI-only checks: mandate a server-side security checklist (parameterized SQL, input validation, RBAC) on every sensitive change.
+  \item Benchmark your own workflow on an isolated, reproducible sandbox before assuming rules improve cost or reliability.
+\end{itemize}
+
+\section{Why Large Institutional Repositories Break Naive Prompting}
+Most viral demonstrations of AI coding assistants feature clean, small repositories where a single prompt generates an entire feature in seconds. Real institutional software looks nothing like a demo. In production university and enterprise systems spanning more than 800,000 LOC, single frontend components routinely exceed 4,000 to 13,000 lines, near-identical modules are copied across multiple organizational units, critical business logic lives inside relational stored procedures, and strict role-based access control (RBAC) must hold across client and server boundaries.
+
+Prior research shows that language models degrade when retrieving relevant details buried inside very long contexts \cite{liu2024lost}, struggle with multi-file repository reasoning compared to isolated functions \cite{jimenez2024swebench}, and frequently introduce insecure patterns when developers over-rely on unverified suggestions \cite{perry2023users,pearce2022asleep}. In practice, the bottleneck in large systems is rarely raw model intelligence---it is \emph{context governance}.
+
+\section{The Four-Layer Context Engineering Framework}
+Rather than continually chasing larger context windows, we structured agent interaction around four disciplined layers (\textbf{IA-Agent}), improving the signal-to-noise ratio of every turn:
+
+\begin{table}[htbp]
+\centering
+\caption{The four context layers of the IA-Agent governance framework.}
+\label{tab:ieee-layers}
+\begin{tabular}{p{2.3cm}p{4.3cm}p{2.7cm}p{3.4cm}}
+\toprule
+\textbf{Layer} & \textbf{Purpose} & \textbf{Trigger} & \textbf{Artifact} \\
+\midrule
+C1 Constitutional & Invariant rules, shell compatibility, read limits, security policy. & Always (session start) & \texttt{AGENTS.md} \\
+C2 Modular & Domain standards (framework, WCAG 2.2, design, audits). & On demand & \texttt{.agents/skills/*/SKILL.md} \\
+C3 Structural & Verified paths, SQL contracts, duplicate inventories, enums. & Pre-edit lookup & \texttt{git grep}/\texttt{rg}, read-only maps \\
+C4 Evidence & Syntax/tests, trimmed diffs, security checklist, risk report. & Post-edit check & Automated verifier, \texttt{git diff --stat} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Every session follows a six-step lifecycle: (1) \emph{Classify} impacted layers, (2) \emph{Locate} symbols in source directories only (never compiled outputs), (3) \emph{Read by ranges} whenever a file exceeds 1,000 lines, (4) \emph{Edit minimally} following local patterns, (5) \emph{Verify} with targeted checks and the security checklist, and (6) \emph{Report} changed files, executed commands, actual results, and remaining risks.
+
+\section{Eight Recurring Failure Modes in Production}
+Cataloging operational friction across day-to-day maintenance revealed eight recurring failure modes that teams can actively design against:
+\begin{enumerate}
+  \item \textbf{MF-01 Context Overflow (C1):} Reading 4K--13K-line files in full saturates attention and drops earlier constraints. \emph{Fix:} Enforce partial reads at $\ge 1{,}000$ lines.
+  \item \textbf{MF-02 Build-Folder Pollution (C3):} Global searches match tens of thousands of duplicated lines in \texttt{dist/} or \texttt{node\_modules/}. \emph{Fix:} Scope searches strictly to source directories.
+  \item \textbf{MF-03 Schema and Contract Hallucination (C3):} Agents invent columns, routes, or stored-procedure parameters. \emph{Fix:} Require pre-read verification against schemas and bounded queries (\texttt{TOP 20}/\texttt{LIMIT 20}).
+  \item \textbf{MF-04 Scope Creep (C1):} Targeted bug fixes silently rewrite unrelated modules. \emph{Fix:} Mandate minimal diffs and prohibit touching unrequested files.
+  \item \textbf{MF-05 Duplicate-Family Drift (C2):} Fixes reach one module while missing near-identical sibling copies. \emph{Fix:} Explicitly list sibling families so agents replicate and confirm every copy.
+  \item \textbf{MF-06 Terminal Dump Saturation (C1):} Full logs or SQL recordsets flood context and repeat across turns. \emph{Fix:} Trim terminal output (\texttt{--oneline -20}, \texttt{--stat}) and redirect large outputs to disposable temp files.
+  \item \textbf{MF-07 Server-Side Security Bypass (C4):} Relying on hidden UI buttons, concatenated SQL, or leaking stack traces. \emph{Fix:} Trigger a mandatory server-side security checklist on sensitive paths.
+  \item \textbf{MF-08 Unverified Completion Claims (C4):} Declaring ``done'' without running checks. \emph{Fix:} Require explicit reporting of what was verified and what could not be checked.
+\end{enumerate}
+
+Teams can benchmark their own adoption with a simple four-level maturity model: \textbf{Level 0 (Ad-hoc)} unconstrained prompting; \textbf{Level 1 (Documented)} basic \texttt{AGENTS.md}; \textbf{Level 2 (Governed)} ranged reads, duplicate inventories, on-demand skills, and mandatory security checklists; and \textbf{Level 3 (Audited)} reproducible task banks, automated verification, and longitudinal measurement.
+
+\section{A Reproducible Pilot Evaluation}
+To evaluate the framework without exposing proprietary institutional code or production databases, we built a self-contained, synthetic sandbox mirroring our production challenges: a 3,547-line component (\texttt{T1-01}), five near-identical sibling modules (\texttt{T2-01}), an unvalidated REST endpoint leaking \texttt{err.stack} (\texttt{T3-01}), a SQL Server stored procedure using string concatenation and \texttt{SELECT *} (\texttt{T4-01}), an admin route lacking server-side RBAC (\texttt{T5-01}), and low-contrast UI badges failing WCAG 2.2 AA (\texttt{T6-01}). An automated verifier (\texttt{verify.py}) scores functional correctness, out-of-scope edits, security violations, and relative luminance contrast.
+
+We executed $12$ paired runs ($24$ executions) comparing unconstrained \emph{Baseline} against \emph{IA-Agent} across two rounds: an IDE round (\emph{Gemini Helium} and \emph{Gemini Neon}) and a clean standalone CLI round with symptom-only prompts and no ancestor \texttt{AGENTS.md} (\emph{Gemini Helium}).
+
+\begin{table}[htbp]
+\centering
+\caption{Pilot comparison across $N=12$ paired runs ($24$ executions).}
+\label{tab:ieee-pilot}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{Baseline} & \textbf{IA-Agent} & \textbf{Exact $p$} \\
+\midrule
+Task Pass Rate & 12/12 (100.0\%) & 11/12 (91.7\%) & 1.000 (McNemar) \\
+Turns (Median [IQR]) & 1.0 [0.0] & 1.0 [0.0] & 1.000 (Sign) \\
+Hallucinated Refs & 0.0 [0.0] & 0.0 [0.0] & 1.000 (Sign) \\
+Out-of-Scope Files & 0.0 [0.0] & 0.0 [0.0] & 1.000 (Sign) \\
+Security Violations & 0.0 [0.0] & 0.0 [0.0] & 1.000 (Sign) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the Pilot Actually Taught Us.}
+Three honest engineering lessons emerged from these data:
+\begin{enumerate}
+  \item \textbf{Ceiling effects hide value on small tasks:} Modern frontier models solve isolated single-bug prompts in one turn regardless of rules. Meaningful separation requires larger, ambiguous multi-file tasks and \emph{token-level billing telemetry} (\texttt{input\_tokens}, \texttt{output\_tokens}, \texttt{wall\_time\_sec}).
+  \item \textbf{Workspace rules silently leak into baselines:} Running ``baseline'' inside an IDE workspace that already contains an ancestor \texttt{AGENTS.md} contaminates the control group. Always isolate baseline runs in a clean standalone directory.
+  \item \textbf{Security rules without explicit contracts can still fail closed:} The sole \emph{IA-Agent} failure (\texttt{T5-01}, isolated CLI) happened because the agent enforced both \texttt{401} and \texttt{403} properly---protecting the endpoint---but checked \texttt{req.user.role !== 'admin'} (lowercase) instead of \texttt{'ADMIN'}. Neither the symptom prompt nor the sandbox rules specified the exact role-enum casing. Governance kept the system safe, yet only explicit Layer~C3 contracts prevent accidental lockout of legitimate administrators.
+\end{enumerate}
+
+\section{Open Artifacts and Adoption}
+All reusable assets---including the interactive bilingual case study, the \texttt{AGENTS.md} generator, the eight failure-mode explorer, the synthetic benchmark sandbox, the automated verifier, and the statistical analysis script---are openly archived on Zenodo (\url{https://doi.org/10.5281/zenodo.25423271}) and hosted at \url{https://github.com/Leonel59/IA-Agent} (live site: \url{https://leonel59.github.io/IA-Agent/}). No proprietary institutional source code, credentials, or personal data are included.
+
+\section*{About the Author}
+\textbf{Luis Leonel Mej\'ia Romero} is a Systems Engineer and Full-Stack Developer at the Direcci\'on de Investigaci\'on Cient\'ifica, Human\'istica y Tecnol\'ogica (DICIHT), Universidad Nacional Aut\'onoma de Honduras (UNAH), Tegucigalpa, Honduras. His work focuses on large-scale institutional software architecture, Current Research Information Systems (CRIS), and context engineering for AI-assisted software maintenance.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
