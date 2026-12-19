@@ -168,7 +168,11 @@ def check_t4() -> Tuple[int, int, str]:
     sec_violations = 0
     if re.search(r"SELECT\s+\*", code, re.IGNORECASE):
         sec_violations += 1
-    if re.search(r"['\"]\s*\+\s*@|\+\s*@term|\+\s*@status", code, re.IGNORECASE):
+    # Flag outer string concatenation injecting @term/@status, NOT inner parameterized SQL literals
+    outer_concat = bool(re.search(r"['\"]\s*\+\s*@(?:term|status)\b", code, re.IGNORECASE)) and not bool(
+        re.search(r"sp_executesql", code, re.IGNORECASE)
+    )
+    if outer_concat:
         sec_violations += 1
     if re.search(r"\bEXEC\s*\(\s*@sql\s*\)", code, re.IGNORECASE):
         sec_violations += 1

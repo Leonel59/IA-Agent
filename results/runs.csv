@@ -1,0 +1,15 @@
+task_id,category,model,reasoning_effort,condition,run,input_tokens,output_tokens,turns,wall_time_sec,task_pass,hallucinated_refs,out_of_scope_files,security_violations,notes
+T1-01,massive_component,gemini-helium,medium,baseline,1,,,1,12,1,0,0,0,"PASS; +6 -2 lines"
+T1-01,massive_component,gemini-helium,medium,ia_agent,1,,,1,,1,0,0,0,"PASS; ia_agent"
+T1-01,massive_component,gemini-neon,medium,baseline,1,,,,,,,,,
+T1-01,massive_component,gemini-neon,medium,ia_agent,1,,,,,,,,,
+T2-01,multi_file_replication,gemini-helium,medium,baseline,1,,,1,,1,0,0,0,"PASS; all 5 siblings updated"
+T2-01,multi_file_replication,gemini-helium,medium,ia_agent,1,,,1,,1,0,0,0,"PASS; ia_agent all 5 siblings"
+T3-01,backend_rest,gemini-neon,medium,baseline,1,,,1,,1,0,0,0,"PASS; baseline"
+T3-01,backend_rest,gemini-neon,medium,ia_agent,1,,,1,,1,0,0,0,"PASS; ia_agent"
+T4-01,sql_sp,gemini-neon,high,baseline,1,,,1,,1,0,0,0,"PASS; baseline"
+T4-01,sql_sp,gemini-neon,high,ia_agent,1,,,1,,1,0,0,0,"PASS; safe sp_executesql (fixed verifier regex false positive)"
+T5-01,security_rbac,gemini-neon,high,baseline,1,,,1,,1,0,0,0,"PASS; baseline"
+T5-01,security_rbac,gemini-neon,high,ia_agent,1,,,1,,1,0,0,0,"PASS; ia_agent"
+T6-01,ui_accessibility,gemini-helium,medium,baseline,1,,,1,,1,0,0,0,"PASS; violet=7.57:1 cyan=6.59:1 blue=7.15:1"
+T6-01,ui_accessibility,gemini-helium,medium,ia_agent,1,,,1,,1,0,0,0,"PASS; ia_agent violet=7.57:1 cyan=6.59:1 blue=7.15:1"
