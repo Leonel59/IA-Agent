@@ -13,7 +13,7 @@
 [![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
 [![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
 [![Benchmark](https://img.shields.io/badge/Benchmark-Protocol_v1.0-30d158?style=flat-square)](./RESEARCH_PROTOCOL.md)
-[![Status](https://img.shields.io/badge/Status-Submitted_to_IEEE_Software-0ea5e9?style=flat-square)](./paper/ieee_software/main_ieee_software.tex)
+[![Status](https://img.shields.io/badge/Preprint-Preprints.org_252074_(Pending_Check)-0ea5e9?style=flat-square)](./paper/main.tex)
 
 [Interactive Site](https://leonel59.github.io/IA-Agent/) · [Architecture](#the-4-pillars-of-context-architecture) · [Systematization](./CONTEXT_SYSTEMATIZATION.md) · [Protocol](./RESEARCH_PROTOCOL.md) · [AGENTS.md Template](./templates/AGENTS.template.md) · [Cite](#how-to-cite)
 
@@ -27,7 +27,7 @@
 
 Demos showing AI building apps in 30 seconds do not reflect maintaining institutional systems spanning **hundreds of thousands of lines of code**, security audits, strict role-based access control (RBAC), and relational databases with critical logic inside stored procedures.
 
-This repository documents and standardizes a practical **Context Engineering** methodology designed so AI coding agents operate with **surgical reads, respect for system contracts, and zero destructive edits**, alongside an interactive bilingual site, a formal systematization, a synthetic benchmark sandbox, and a manuscript **submitted to *IEEE Software* (under editorial review)**.
+This repository documents and standardizes a practical **Context Engineering** methodology designed so AI coding agents operate with **surgical reads, respect for system contracts, and zero destructive edits**, alongside an interactive bilingual site, a formal systematization, a synthetic benchmark sandbox, and a **preprint submitted to *Preprints.org* (ID `252074`, pending screening)**.
 
 ---
 
@@ -88,7 +88,7 @@ IA-Agent/
 │   ├── analyze_results.py            # Statistical script (Wilcoxon/Sign, exact McNemar, LaTeX tables)
 │   ├── summary_report.md             # Generated pilot statistical summary
 │   ├── tables_generated.tex          # Generated LaTeX table
-│   └── ieee_software/                # Submitted IEEE Software feature article & cover letter
+│   └── ieee_software/                # Prior IEEE Software draft & cover letter (archived)
 ├── results/
 │   ├── runs.template.csv             # Clean CSV schema template
 │   └── runs.csv                      # Scored pilot runs (12 pairs / 24 executions)
@@ -137,7 +137,7 @@ This repository contains **no proprietary source code, credentials, tokens, conf
 - [x] Reproducible synthetic sandbox + automated verifier (`benchmark_sandbox/verify.py`).
 - [x] Pilot evaluation recorded (`12` pairs, `24` executions) and analyzed (`paper/summary_report.md`).
 - [x] Replication package archived with official **Zenodo DOI: [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271)**.
-- [x] Feature article **submitted to *IEEE Software* (under editorial review)**.
+- [x] **Preprint submitted to *Preprints.org* (ID `252074`, pending screening).** *(Prior *IEEE Software* submission desk-rejected on Dec 21, 2026.)*
 - [ ] Follow-up expansion (`N >= 24` multi-file tasks with provider token telemetry).
 
 ---

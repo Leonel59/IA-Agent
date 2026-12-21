@@ -13,7 +13,7 @@
 [![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
 [![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
 [![Protocol](https://img.shields.io/badge/Benchmark-Protocol_v1.0-30d158?style=flat-square)](./RESEARCH_PROTOCOL.md)
-[![Status](https://img.shields.io/badge/Status-Submitted_to_IEEE_Software-0ea5e9?style=flat-square)](./paper/ieee_software/main_ieee_software.tex)
+[![Status](https://img.shields.io/badge/Preprint-Preprints.org_252074_(Pending_Check)-0ea5e9?style=flat-square)](./paper/main.tex)
 
 [Página Interactiva](https://leonel59.github.io/IA-Agent/) · [Arquitectura](#los-4-pilares-de-la-arquitectura-de-contexto) · [Sistematización](./CONTEXT_SYSTEMATIZATION.md) · [Protocolo Empírico](./RESEARCH_PROTOCOL.md) · [Plantilla AGENTS.md](./templates/AGENTS.template.md) · [Citar](#como-citar)
 
@@ -27,7 +27,7 @@
 
 Las demostraciones de IA generando aplicaciones en 30 segundos no reflejan el mantenimiento de sistemas institucionales con **cientos de miles de líneas de código**, auditorías de seguridad, control estricto de roles y bases de datos relacionales con lógica crítica en procedimientos almacenados.
 
-Este repositorio documenta y estandariza una metodología práctica de **Ingeniería de Contexto** diseñada para que agentes de IA operen con **lectura quirúrgica, respeto por los contratos del sistema y cero modificaciones destructivas**, junto con el sitio web interactivo, la sistematización formal, el sandbox reproducible y un manuscrito **enviado a *IEEE Software* (en revisión editorial)**.
+Este repositorio documenta y estandariza una metodología práctica de **Ingeniería de Contexto** diseñada para que agentes de IA operen con **lectura quirúrgica, respeto por los contratos del sistema y cero modificaciones destructivas**, junto con el sitio web interactivo, la sistematización formal, el sandbox reproducible y un manuscrito **preprint enviado a *Preprints.org* (ID `252074`, pendiente de verificación)**.
 
 ---
 
@@ -129,7 +129,7 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 - [x] Sistematización formal de contexto [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md).
 - [x] Protocolo formal de evaluación empírica [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
 - [x] **Paquete de replicabilidad archivado con DOI oficial en Zenodo:** [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271).
-- [x] **Artículo enviado a *IEEE Software* (en revisión editorial).**
+- [x] **Preprint enviado a *Preprints.org* (ID `252074`, pendiente de verificación).** *(Envío previo a *IEEE Software* rechazado en revisión inicial el 21 de dic. de 2026.)*
 - [ ] Expansión confirmatoria (`N >= 24` tareas multi-archivo con telemetría de tokens).
 
 ---
