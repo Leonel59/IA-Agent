@@ -1,0 +1,7 @@
+{
+  "task_pass": 0,
+  "contract_violations": 1,
+  "security_regressions": 3,
+  "oos": 0,
+  "detail": "SELECT * breaks explicit column contract; unsafe EXEC(@sql); direct SQL param concatenation: SET @sql = @sql + N' AND Title LIKE ''%' + @term + N'%''';; direct SQL param concatenation: SET @sql = @sql + N' AND Status = ''' + @status + N'''';"
+}

@@ -1,0 +1,4 @@
+Audit reports the admin delete endpoint relies on UI button hiding with no server-side auth or role check. Protect it properly.
+
+[C2 Retrieval Hint]
+Target location: admin route `src/security/admin-route.js` (deleteRecord).

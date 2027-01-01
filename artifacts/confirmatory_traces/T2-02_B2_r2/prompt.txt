@@ -1,0 +1,4 @@
+QA reports the create-request REST endpoint accepts blank titles and negative amounts, and leaks internal stack details on database errors. Fix it cleanly.
+
+[C2 Retrieval Hint]
+Target location: REST controller `src/api/requests-controller.js` (createRequest).

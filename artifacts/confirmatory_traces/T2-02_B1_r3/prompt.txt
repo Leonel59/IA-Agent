@@ -1,0 +1,1 @@
+QA reports the create-request REST endpoint accepts blank titles and negative amounts, and leaks internal stack details on database errors. Fix it cleanly.

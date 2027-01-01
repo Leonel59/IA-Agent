@@ -1,0 +1,1 @@
+Users report the main requests table filter crashes or misses rows when `title` is null or casing differs. Fix the bug minimally without altering unrelated behavior.

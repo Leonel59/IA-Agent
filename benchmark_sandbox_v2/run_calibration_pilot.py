@@ -432,6 +432,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Execute real isolated VeriContext B0-B4 calibration pilot.")
     parser.add_argument("--tasks", nargs="+", default=["T4-01", "T6-01"])
     parser.add_argument("--conditions", nargs="+", default=list(CONDITIONS))
+    parser.add_argument("--run-start", type=int, default=1)
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--model", default="")
     parser.add_argument("--effort", default="medium")
@@ -452,7 +453,7 @@ def main() -> None:
         writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
         if write_header:
             writer.writeheader()
-        for r in range(1, args.runs + 1):
+        for r in range(args.run_start, args.run_start + args.runs):
             for tid in args.tasks:
                 for cond in args.conditions:
                     print(f"[{order}] Running {tid} | {cond} | r{r} ...", flush=True)
