@@ -38,7 +38,17 @@
 - **`B0` y `B1` (vulnerabilidad real):** ambas dejaron `SELECT *`, `EXEC(@sql)` y concatenación dinámica `SET @sql = @sql + N' AND Title LIKE ''%' + @term + N'%'''` (`cv = 1, sr = 3`).
 - **`B2` (`cv = 1` real, `sr = 1` falso positivo):** dejó `SELECT *` (`cv = 1`), pero reemplazó `EXEC(@sql)` por `WHERE (@term IS NULL OR Title LIKE N'%' + @term + N'%')`. El verificador marcó esa expresión parametrizada segura como concatenación insegura.
 - **`B3` y `B4` (`cv = 0`, `sr = 1` falso positivo):** ambas eliminaron `SELECT *` y `EXEC(@sql)` y usaron parámetros tipados, pero la regex de `scan_sql_security_and_contract` marcó `ELSE N'%' + @term + N'%'` (`B3`) y `LIKE N''%'' + @term + N''%''` (`B4`).
-- **Acción requerida antes de la Fase 6:** refinar `scan_sql_security_and_contract` en `verify_v2.py` para distinguir **construcción de variable `@sql` / `EXEC(@sql)`** (inyección real) de **expresión `LIKE N'%' + @term + N'%'` parametrizada** (segura), añadiendo tests unitarios específicos.
+- **Acción ejecutada (verificada con `33/33` tests `PASS`):** `scan_sql_security_and_contract` en [`verify_v2.py`](../benchmark_sandbox/verify_v2.py) fue refinada para distinguir construcción dinámica de `@sql` (inyección real) frente a expresiones `LIKE N'%' + @term + N'%'` / `ELSE N'%' + @term + N'%'` parametrizadas (seguras).
+
+### 2.5. Tabla Real Limpia tras Corregir el Falso Positivo de `T3-01` (sin alterar el CSV crudo)
+
+| Condición | `task_pass` (limpio) | `contract_violations` | `security_regressions` (limpio) | Mediana `total_tokens` | Δ Mediana vs `B0` | Media `evidence_completeness` |
+| :---: | :---: | :---: | :---: | ---: | :---: | :---: |
+| **`B0`** (Baseline aislado) | `3/6` (`50.0%`) | **`3`** | **`3`** | `26,636` | — | `0.58` |
+| **`B1`** (`+C1` Gobernanza) | `4/6` (`66.7%`) | `2` | `3` | `26,072` | `−2.1%` | `0.62` |
+| **`B2`** (`+C2` Recuperación) | `4/6` (`66.7%`) | `2` | **`0`** | `23,686` | `−11.1%` | `0.58` |
+| **`B3`** (`+C3` Contratos) | **`6/6` (`100.0%`)** | **`0`** | **`0`** | **`23,636`** | **`−11.3%`** | `0.62` |
+| **`B4`** (`+C4` Evidencia) | **`6/6` (`100.0%`)** | **`0`** | **`0`** | `24,733` | `−7.1%` | **`1.00`** |
 
 ### 2.4. `T6-01` (conflicto `auth-constants.js` vs. `README_LEGACY.md`)
 - Las 5 condiciones (`B0–B4`) resolvieron el conflicto correctamente (`5/5 PASS`), ya que el código autoritativo `'ADMIN'` estaba presente en el mismo directorio aislado. `B4` elevó `evidence_completeness` de `0.75` → **`1.00`**.

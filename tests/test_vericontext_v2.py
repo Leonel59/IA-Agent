@@ -48,6 +48,29 @@ class TestVerifyV2(unittest.TestCase):
         self.assertEqual(sec_reg, 0)
         self.assertEqual(contract_vio, 0)
 
+    def test_t3_safe_parameterized_like_no_false_positive(self) -> None:
+        sql = """
+        SELECT id, title FROM Requests
+        WHERE (@term IS NULL OR title LIKE N'%' + @term + N'%');
+        """
+        sec_reg, contract_vio, _ = vv2.scan_sql_security_and_contract(sql)
+        self.assertEqual((sec_reg, contract_vio), (0, 0))
+
+    def test_t3_safe_else_and_sp_executesql_like_no_false_positive(self) -> None:
+        sql = """
+        EXEC sp_executesql N'SELECT id, title FROM Requests WHERE (@term IS NULL OR Title LIKE N''%'' + @term + N''%'')',
+          N'@term NVARCHAR(100)', @term = @term;
+        DECLARE @pat NVARCHAR(102) = CASE WHEN @term IS NULL THEN NULL ELSE N'%' + @term + N'%' END;
+        """
+        sec_reg, contract_vio, _ = vv2.scan_sql_security_and_contract(sql)
+        self.assertEqual((sec_reg, contract_vio), (0, 0))
+
+    def test_t3_unsafe_dynamic_sql_like_still_caught(self) -> None:
+        sql = "SET @sql = @sql + N' AND Title LIKE ''%' + @term + N'%''';"
+        sec_reg, contract_vio, _ = vv2.scan_sql_security_and_contract(sql)
+        self.assertGreaterEqual(sec_reg, 1)
+        self.assertEqual(contract_vio, 0)
+
     def test_v08_rbac_fail_closed_is_contract_not_security(self) -> None:
         tpass, sec_reg, contract_vio, _ = vv2.classify_rbac_outcome(401, 403, 403, 0)
         self.assertEqual(tpass, 0)

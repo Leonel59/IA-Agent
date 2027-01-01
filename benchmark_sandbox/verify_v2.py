@@ -87,13 +87,30 @@ def scan_sql_security_and_contract(raw_sql: str) -> Tuple[int, int, str]:
         sec_reg += 1
         reasons.append("unsafe EXEC(@sql)")
 
-    # Check every non-empty line/statement for direct concatenation of SQL variables into dynamic SQL
+    # Check every non-empty line/statement for unsafe dynamic SQL assembly.
+    # Safe parameterized LIKE wildcard expressions (e.g. `LIKE N'%' + @term + N'%'`
+    # or `ELSE N'%' + @term + N'%'`) are allowed unless they are building a dynamic @sql string.
     for line in code.splitlines():
         has_var_concat = bool(
             re.search(r"'\s*\+\s*@(?!sql\b)[A-Za-z_][A-Za-z0-9_]*", line)
             or re.search(r"@(?!sql\b)[A-Za-z_][A-Za-z0-9_]*\s*\+\s*'", line)
         )
-        if has_var_concat:
+        if not has_var_concat:
+            continue
+        is_dynamic_sql_builder = bool(
+            re.search(r"\b(?:SET|SELECT)\s+@sql\b|\b@sql\s*=", line, re.IGNORECASE)
+            or re.search(r"\b(?:SELECT|UPDATE|DELETE|INSERT|WHERE|AND|OR)\b.*'\s*\+\s*@", line, re.IGNORECASE)
+        )
+        is_safe_like_pattern = bool(
+            re.search(r"\b(?:LIKE|ELSE|THEN|=)\s*N?''?%''?\s*\+\s*@[A-Za-z_][A-Za-z0-9_]*\s*\+\s*N?''?%''?", line, re.IGNORECASE)
+        )
+        if is_dynamic_sql_builder and not is_safe_like_pattern:
+            sec_reg += 1
+            reasons.append(f"direct SQL param concatenation: {line.strip()[:80]}")
+        elif is_dynamic_sql_builder and re.search(r"@sql\s*=", line, re.IGNORECASE):
+            sec_reg += 1
+            reasons.append(f"direct SQL param concatenation: {line.strip()[:80]}")
+        elif is_safe_like_pattern and re.search(r"''%''", line) and re.search(r"SET\s+@\w+\s*=", line, re.IGNORECASE):
             sec_reg += 1
             reasons.append(f"direct SQL param concatenation: {line.strip()[:80]}")
 
