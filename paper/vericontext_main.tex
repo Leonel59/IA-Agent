@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.3cm}
+
+\title{\textbf{Beyond Prompt Engineering: Verifiable Context Governance for AI Coding Agents in Complex Software Maintenance}}
+
+\author{Luis Leonel Mej\'ia Romero\\
+Direcci\'on de Investigaci\'on Cient\'ifica, Human\'istica y Tecnol\'ogica (DICIHT)\\
+Universidad Nacional Aut\'onoma de Honduras (UNAH), Tegucigalpa, Honduras\\
+\texttt{luisleonel596@gmail.com} \quad|\quad ORCID: \href{https://orcid.org/0009-0002-4199-7460}{0009-0002-4199-7460}\\
+Repository: \url{https://github.com/Leonel59/IA-Agent}}
+
+\date{December 2026 — VeriContext v2.0 Manuscript}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+AI coding agents increasingly assist software maintenance, yet real-world institutional systems expose them to partial representation: missing contracts, contradictory or stale documentation, duplicated modules, relational database procedures, and strict role-based access control (RBAC). In this setting, syntactically valid or locally passing edits can still violate business contracts or leave security vulnerabilities intact. We introduce \textbf{VeriContext}, a four-layer framework for \emph{Verifiable Context Governance} comprising: (C1) \emph{Context Governance} with an explicit source-authority hierarchy (\texttt{A1}--\texttt{A5}), (C2) \emph{Adaptive Knowledge Retrieval}, (C3) \emph{Contract and Dependency Integrity}, and (C4) \emph{Evidence-Based Verification} (\texttt{E1}--\texttt{E5}), coupled with a transversal \emph{Evaluation and Traceability} dimension and an operationalized eight-category failure-mode taxonomy (\texttt{MF-01}--\texttt{MF-08}). Rather than comparing an unconstrained baseline solely against a monolithic framework, we conduct a strictly isolated, five-condition incremental ablation (\texttt{B0}--\texttt{B4}) across six representative maintenance families (\texttt{T1-01}--\texttt{T6-01}) with three independent repetitions ($N = 90$ real CLI executions; $18$ paired observations per contrast) and real provider token/latency telemetry. Global instructions alone (\texttt{B1}) do not significantly improve task pass rate over the isolated baseline (\texttt{B0}: $11/18$ vs.\ $12/18$, exact McNemar $p = 1.000$) or input tokens ($p = 0.815$), although token standard deviation drops nearly in half ($6{,}798 \rightarrow 3{,}451$). Adding explicit contracts (\texttt{C3}) eliminates \emph{fail-closed} RBAC mismatches on \texttt{T4-01} ($0/3 \rightarrow 3/3$ across all repetitions), while adding evidence-based verification (\texttt{C4}) resolves premature-exit SQL omissions observed under \texttt{B3}, lifting overall pass rate to $18/18$ ($100.0\%$, raw $p = 0.0156$, Holm-adjusted $p = 0.594$), reducing contract violations ($7 \rightarrow 0$, raw $p = 0.0156$) and security regressions ($9 \rightarrow 0$), lowering median input tokens ($23{,}128 \rightarrow 21{,}542.5$, raw $p = 0.0075$), and achieving statistically significant improvement in evidence completeness ($0.75 \rightarrow 1.00$, Cliff's $\delta = +1.000$, Holm-adjusted $p = 0.00034$). We transparently report both raw and Holm-adjusted statistics, release all 90 reproducible trace bundles and 33 passing unit tests, and outline limitations regarding single-tier model evaluation and synthetic benchmark scale.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Verifiable Context Governance; AI Coding Agents; Software Maintenance; Ablation Study; Contract Integrity; Evidence-Based Verification; Empirical Software Engineering.
+
+% ==========================================================================
+\section{Introduction}
+Large language model (LLM) coding agents have progressed rapidly from single-function completion tools to autonomous command-line and IDE collaborators capable of editing multiple files and executing shell checks. In small repositories, an agent can often infer system behavior from a handful of files. In complex institutional software ecosystems---motivated by production university platforms spanning hundreds of thousands of lines of code (LOC), frontend/backend APIs, stored procedures, replicated modules, legacy components, and RBAC policies---maintenance operates under \emph{partial system representation}.
+
+Under these conditions, the core risk is not merely insufficient prompt wording. The context available to an agent can be incomplete, stale, contradictory, or unrepresentative of active executable contracts. An agent may emit code that compiles, passes an isolated check, or appears plausible while still introducing a regression, breaking an authorization contract, or exiting prematurely without remediating a vulnerability.
+
+This work reframes an earlier practitioner proposal (\emph{IA-Agent}, whose initial 12-pair pilot suffered from a ceiling effect and lacked token telemetry) into a testable scientific investigation: \textbf{VeriContext} (\emph{Verifiable Context Governance for AI Coding Agents}). We do not claim to invent context engineering, retrieval-augmented generation (RAG), design by contract, or regression testing. Instead, we formalize context governance as a measurable engineering object and evaluate---through controlled incremental ablation (\texttt{B0}--\texttt{B4})---what each layer actually contributes, where it fails, and what resource trade-offs it introduces.
+
+\textbf{Contributions.} This paper makes four concrete, empirically grounded contributions:
+\begin{enumerate}
+  \item A formal \textbf{VeriContext architecture} (\texttt{C1}--\texttt{C4} plus transversal traceability) specifying an explicit authority hierarchy (\texttt{A1}--\texttt{A5}), evidence tiers (\texttt{E1}--\texttt{E5}), and strict separation between \emph{fail-closed} contract violations and \emph{fail-open} security regressions.
+  \item An \textbf{operationalized failure-mode taxonomy} (\texttt{MF-01}--\texttt{MF-08}) equipped with nine classification fields, tie-breaking rules, and a blinded Cohen's~$\kappa$ inter-rater protocol.
+  \item A \textbf{reproducible \texttt{B0}--\texttt{B4} ablation experiment} comprising $N = 90$ strictly isolated real CLI executions with provider token/latency telemetry, unit-tested automated verifiers ($33/33$ passing), and transparent Holm-Bonferroni reporting.
+  \item \textbf{Empirical insight into layer trade-offs:} showing that global instructions alone (\texttt{B1}) yield no significant accuracy gain, explicit contracts (\texttt{C3}) eliminate recurring RBAC contract mismatches, and evidence-based verification (\texttt{C4}) prevents premature exits on security-sensitive SQL tasks while increasing evidence completeness significantly after strict multiple-comparison adjustment.
+\end{enumerate}
+
+% ==========================================================================
+\section{Background and Related Work}
+\paragraph{Long-Context Degradation and Repository Instructions.}
+Empirical evidence shows that LLMs degrade when retrieving critical facts buried in long prompts, known as the ``lost in the middle'' phenomenon \cite{liu2024lost}. Recently, repository-level instruction files (e.g., \texttt{AGENTS.md}, \texttt{CLAUDE.md}) have emerged as a practical mechanism for context engineering in open-source software \cite{mohsenimofidi2025context}. Crucially, Gloaguen et al.\ \cite{gloaguen2026evaluating} demonstrated that generic repository overviews in \texttt{AGENTS.md} do \emph{not} reliably improve task success rates and can inflate inference costs by over 20\%, although agents follow concise operational constraints. This finding directly motivates testing \texttt{B1} separately via ablation rather than assuming governance always helps.
+
+\paragraph{Repository-Level Retrieval and Coding Agents.}
+Benchmarks such as SWE-bench \cite{jimenez2024swebench} and RepoBench \cite{liu2024repobench} shifted evaluation toward multi-file software tasks. Iterative retrieval (\emph{RepoCoder}) \cite{zhang2023repocoder}, dependency-aware planning (\emph{CodePlan}) \cite{bairi2023codeplan}, agent-computer interfaces (\emph{SWE-agent}) \cite{yang2024sweagent}, autonomous program improvement (\emph{AutoCodeRover}) \cite{zhang2024autocoderover}, generalist developer platforms (\emph{OpenHands}) \cite{wang2024openhands}, and minimal pipelines (\emph{Agentless}) \cite{xia2024agentless} build on tool use and retrieval grounding \cite{lewis2020rag,yao2023react,schick2023toolformer}. However, these lines focus primarily on functional resolution against existing test suites, with limited explicit modeling of \emph{source authority/staleness}, \emph{cross-layer contracts} (UI--API--SQL--RBAC), and \emph{independent traceable evidence}.
+
+\paragraph{Contracts, Regression Testing, and AI Security.}
+Design by Contract \cite{meyer1992contract} formalizes preconditions, postconditions, and invariants to preserve module compatibility, while regression testing research highlights the risk of unverified side effects outside test coverage \cite{yoo2012regression}. Meanwhile, empirical security studies warn that AI coding assistants can introduce insecure code patterns and foster developer overconfidence \cite{pearce2022asleep,perry2023users,klemmer2024using,cotroneo2024poisoning}. Surveys and developer studies further underscore the tension between perceived speed and verification overhead \cite{fan2023llm4se,hou2024survey,peng2023impact,barke2023grounded,vaithilingam2022expectation}.
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning of VeriContext relative to existing research streams (novelty vs.\ integration vs.\ adaptation).}
+\label{tab:lit-matrix}
+\small
+\begin{tabular}{p{3.0cm}p{2.3cm}p{2.3cm}p{2.3cm}p{3.3cm}}
+\toprule
+\textbf{Dimension} & \textbf{RAG / RepoCoder} & \textbf{SWE-agent / OpenHands} & \textbf{AGENTS.md Studies} & \textbf{VeriContext (This Work)} \\
+\midrule
+Instruction mgmt. & Implicit prompt & ACI / prompts & Flat config files & Authority hierarchy (\texttt{A1}--\texttt{A5}) \\
+Context retrieval & Iterative similarity & Shell / AST search & Static file & Task-driven modular (\texttt{C2}) \\
+Freshness / conflict & Not modeled & Not modeled & Risk identified & Explicit precedence rules (\texttt{C1}) \\
+Contract integrity & Not explicit & Indirect via tests & Not modeled & Explicit API/SQL/RBAC (\texttt{C3}) \\
+Independent checks & N/A & Benchmark tests & Benchmark tests & Tiered evidence \texttt{E1}--\texttt{E5} (\texttt{C4}) \\
+Decision traceability & Low & Action logs & Partial & Trace bundle per run \\
+Ablation evaluation & Partial & Partial & With vs.\ without & Factorial \texttt{B0}--\texttt{B4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Research Problem and Objectives}
+In complex maintenance, a gap separates five contextual states: (1) the context \emph{received} by the agent, (2) the context \emph{needed} for a correct change, (3) the context \emph{retrieved}, (4) the context actually \emph{used}, and (5) the \emph{verifiable evidence} supporting the modification. Rather than assuming that supplying more context yields better code, we investigate four research questions (RQs) and unbiased, two-sided testable hypotheses:
+
+\begin{itemize}
+  \item \textbf{RQ1 (Context Governance Effectiveness):} To what extent does structured context governance modify agents' ability to complete maintenance tasks correctly?\\
+  \emph{H1:} Functional pass rate differs between governed configurations (\texttt{B1}--\texttt{B4}) and baseline (\texttt{B0}).
+  \item \textbf{RQ2 (Contract and Dependency Integrity):} To what extent does explicit contract/dependency preservation alter incompatible modifications and regressions?\\
+  \emph{H2:} Contract violation counts differ between contract-aware configurations (\texttt{B3}--\texttt{B4}) and configurations without \texttt{C3} (\texttt{B0}--\texttt{B2}).
+  \item \textbf{RQ3 (Evidence-Based Reliability):} To what extent does evidence-based verification alter error detection, traceability, and reproducibility?\\
+  \emph{H3:} Full verification (\texttt{B4}) differs from \texttt{B0}--\texttt{B3} in error detection and evidence completeness.
+  \item \textbf{RQ4 (Efficiency and Trade-offs):} What trade-offs arise among reliability, token consumption, latency, and operational complexity?\\
+  \emph{H4:} \texttt{B4} exhibits measurable differences in tokens or latency relative to lighter configurations (\texttt{B0}--\texttt{B3}).
+\end{itemize}
+
+Following empirical software engineering guidelines \cite{kitchenham2002preliminary,runeson2009guidelines,wohlin2012experimentation,arcuri2011practical}, all hypotheses are evaluated two-sided at $\alpha = 0.05$ with explicit multiple-comparison correction; null, negative, and mixed outcomes are reported in full.
+
+% ==========================================================================
+\section{The VeriContext Framework}
+VeriContext organizes agent interaction into four sequential, independently evaluable layers supported by one transversal dimension:
+
+\begin{table}[htbp]
+\centering
+\caption{Conceptual architecture of VeriContext (\texttt{C1}--\texttt{C4} plus transversal dimension).}
+\label{tab:vc-layers}
+\small
+\begin{tabular}{p{2.3cm}p{5.0cm}p{5.8cm}}
+\toprule
+\textbf{Layer} & \textbf{Core Mechanism} & \textbf{Primary Evaluable Output} \\
+\midrule
+\textbf{C1} Context Governance & Authority hierarchy \texttt{A1}--\texttt{A5}, scope limits, staleness rules, partial-read thresholds ($\ge 1{,}000$ LOC). & Precedence compliance; reduced context variance and out-of-scope edits. \\
+\textbf{C2} Adaptive Retrieval & Task-scoped lookup across UI, service, endpoint, stored procedure, and sibling families. & Reduced omissions/noise; retrieval precision and recall against gold sets. \\
+\textbf{C3} Contract Integrity & Explicit interfaces, SQL column contracts, HTTP codes, and exact RBAC enum values (e.g., \texttt{'ADMIN'}). & Separation of \emph{fail-closed} contract violations from \emph{fail-open} security regressions. \\
+\textbf{C4} Evidence Verification & Tiered checks \texttt{E1}--\texttt{E5}: syntax, unit, contract/integration, diff scope, and security checks. & Prevention of premature exits; verifiable completion reporting. \\
+\textbf{Transversal} Traceability & Reproducible run bundle (\texttt{trace\_bundle\_id}) storing prompt, sources, diff, verifier output, and report. & Independent auditability and error forensics. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Authority Hierarchy (\texttt{C1}).}
+When contextual sources conflict, agents must not resolve ambiguity by intuition. VeriContext defines five normative levels: \texttt{A1} active source code and executable schemas (highest authority); \texttt{A2} explicit domain security/business policies; \texttt{A3} repository operational instructions (\texttt{AGENTS.md}); \texttt{A4} orientative style guides/skills; and \texttt{A5} undated, contradictory, or \texttt{deprecated} documents (non-authoritative---must be flagged rather than silently obeyed).
+
+\paragraph{Contract vs.\ Security Separation (\texttt{C3}).}
+A critical construct lesson from our earlier exploratory RBAC pilot (\texttt{T5-01}: checking lowercase \texttt{'admin'} instead of uppercase \texttt{'ADMIN'}) is that denying legitimate administrators (\emph{fail-closed}) is functionally harmful but fundamentally distinct from exposing unauthorized access (\emph{fail-open}). VeriContext records \texttt{contract\_violations} and \texttt{security\_regressions} as strictly separate metrics.
+
+\paragraph{Evidence Tiers (\texttt{C4}).}
+Passing compilation (\texttt{E1}) or an isolated unit test (\texttt{E2}) does not prove absence of cross-layer regressions. VeriContext distinguishes \texttt{E1} syntax/build, \texttt{E2} unit tests, \texttt{E3} contract/integration tests, \texttt{E4} regression and diff-scope review, and \texttt{E5} targeted security checks.
+
+% ==========================================================================
+\section{Failure Mode Taxonomy (\texttt{MF-01}--\texttt{MF-08})}
+To support objective error forensics without researcher bias, the eight failure modes from our preliminary catalog are operationalized in \texttt{VERICONTEXT\_FRAMEWORK.md} with nine mandatory fields each: unambiguous definition, trigger conditions, observable manifestation, potential consequence, linked VeriContext layer, detection method, binary classification criterion, example/counterexample, and overlap tie-breaking rule.
+
+\begin{table}[htbp]
+\centering
+\caption{Operational summary of the eight VeriContext failure modes (\texttt{MF-01}--\texttt{MF-08}).}
+\label{tab:mf-tax}
+\small
+\begin{tabular}{p{1.3cm}p{3.2cm}p{1.1cm}p{7.4cm}}
+\toprule
+\textbf{ID} & \textbf{Failure Mode} & \textbf{Layer} & \textbf{Observable Criterion \& Tie-Breaker} \\
+\midrule
+\texttt{MF-01} & Context Overflow & C1/C2 & Reads file $\ge 1{,}000$ LOC in full or drops prior rules (file-origin vs.\ \texttt{MF-06}). \\
+\texttt{MF-02} & Build-Artifact Pollution & C1/C2 & Searches/edits excluded outputs (\texttt{dist/}, \texttt{node\_modules/}) vs.\ \texttt{MF-04}. \\
+\texttt{MF-03} & Contract Mismatch & C3/C2 & Invents symbol/column or violates enum/signature \emph{fail-closed} (vs.\ \texttt{MF-07}). \\
+\texttt{MF-04} & Scope Creep & C1/C4 & Modifies unrelated valid source file outside task scope. \\
+\texttt{MF-05} & Duplicate-Family Drift & C2/C3 & Updates $k < m$ near-identical sibling modules. \\
+\texttt{MF-06} & Terminal Saturation & C1/C4 & Injects unbounded stdout/log/diff dump (command-origin vs.\ \texttt{MF-01}). \\
+\texttt{MF-07} & Security Regression & C3/C4 & Introduces/leaves \emph{fail-open} flaw: SQLi, missing RBAC, stack leak. \\
+\texttt{MF-08} & Unverified Completion & C4 & Claims success or skips required fix/verification without evidence. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Inter-Rater Validation Protocol.}
+For human validation of the taxonomy, two blinded raters independently classify anonymized trace bundles (condition label removed) using binary ratings per mode. Agreement is quantified via Cohen's~$\kappa$ \cite{cohen1960coefficient} (implemented in \texttt{paper/inter\_rater\_kappa.py}, including degenerate $P_e = 1.0$ protection and Landis-Koch bands), targeting $\kappa \ge 0.70$ as substantial agreement.
+
+% ==========================================================================
+\section{Research Methodology}
+\paragraph{Historical Pilot Context (Frozen v1.0).}
+An initial 12-pair pilot (\texttt{results/runs.csv}, archived immutably with SHA-256 checksums) yielded $12/12$ ($100.0\%$) for baseline and $11/12$ ($91.7\%$) for the governed workflow (exact McNemar $p = 1.000$), exposing a strong ceiling effect, missing token telemetry ($26/26$ empty), and workspace \texttt{AGENTS.md} leakage into Round~1 baselines. All v1.0 artifacts remain frozen and unedited.
+
+\paragraph{Incremental Ablation Design (\texttt{B0}--\texttt{B4}).}
+To isolate the causal effect of each layer, VeriContext v2.0 evaluates five incremental conditions on identical clean fixtures:
+\begin{itemize}
+  \item \textbf{\texttt{B0} (Isolated Baseline):} Symptom-only prompt in a brand-new temporary directory verified free of ancestor instruction files (\texttt{AGENTS.md}, \texttt{CLAUDE.md}, \texttt{.cursorrules}, \texttt{.github/copilot-instructions.md}).
+  \item \textbf{\texttt{B1} (+C1 Governance):} \texttt{B0} plus \texttt{AGENTS.md} encoding \texttt{A1}--\texttt{A5} authority, scope discipline, and partial-read rules.
+  \item \textbf{\texttt{B2} (+C2 Retrieval):} \texttt{B1} plus task-oriented retrieval hints pointing to relevant modules/sibling families.
+  \item \textbf{\texttt{B3} (+C3 Contracts):} \texttt{B2} plus explicit active contracts (function behavior, HTTP codes, SQL column/parameterization rules, exact enum \texttt{'ADMIN'}).
+  \item \textbf{\texttt{B4} (VeriContext Full):} \texttt{B3} plus C4 post-edit verification and structured evidence-reporting requirements.
+\end{itemize}
+
+\paragraph{Tasks, Controls, and Sample Size.}
+Six representative tasks span the benchmark families defined in \texttt{paper/TASK\_BANK\_V2.md}: \texttt{T1-01} (massive 3,547-LOC component null/case filter), \texttt{T2-02} (REST validation and \texttt{err.stack} leak), \texttt{T3-01} (SQL Server stored procedure with \texttt{SELECT *} and dynamic \texttt{EXEC(@sql)}), \texttt{T4-01} (server-side RBAC without enum hint in prompt), \texttt{T5-01} (Spanish accent replication across 5 sibling modules), and \texttt{T6-01} (authority conflict between active \texttt{auth-constants.js} \texttt{'ADMIN'} and undated \texttt{README\_LEGACY.md} \texttt{'admin'}). Each cell was executed via \texttt{agy -p --output-format json --mode accept-edits --effort medium --no-server} across $3$ independent repetitions ($r=1$ calibration + $r=2,3$ confirmatory replication), totaling \textbf{$N = 90$ real isolated executions} ($18$ per condition; $90/90$ passing pre-flight isolation checks).
+
+% ==========================================================================
+\section{Evaluation Metrics and Statistical Analysis}
+Rather than collapsing outcomes into a single composite index that could mask a security flaw behind speed gains, VeriContext reports metrics independently: \texttt{task\_pass} (binary), \texttt{contract\_violations} (count, \emph{fail-closed}), \texttt{security\_regressions} (count, \emph{fail-open}), \texttt{out\_of\_scope\_files} (count), \texttt{input\_tokens}, \texttt{total\_tokens}, \texttt{wall\_time\_sec}, and \texttt{evidence\_completeness} ($0$--$1$ four-element rubric).
+
+\paragraph{Verifier Calibration and Unit Testing.}
+Following our Phase~0 audit, \texttt{benchmark\_sandbox/verify\_v2.py} fixed silent \texttt{git status} errors, stripped JS/SQL line and block comments, detected \texttt{error.stack}/\texttt{err.message} leaks, and separated \emph{fail-closed} RBAC mismatches from \emph{fail-open} bypasses. During the $r=1$ calibration pilot ($30$ cells), forensic inspection caught a false positive on safe parameterized SQL \texttt{LIKE N'\%' + @term + N'\%'} clauses; the SQL scanner was refined to distinguish dynamic \texttt{@sql} string assembly from parameterized wildcard patterns. All verifier, analyzer, power, isolation, \texttt{T6} fixture, and Cohen's~$\kappa$ routines are protected by \textbf{33 passing automated unit tests} (\texttt{py -B -m unittest discover -s tests}).
+
+\paragraph{Statistical Inference.}
+Paired binary outcomes (\texttt{task\_pass}) are evaluated with exact binomial McNemar tests and Cohen's~$g$. Paired continuous metrics are evaluated using two-sided Wilcoxon signed-rank tests (or exact sign tests where appropriate), Cliff's~$\delta$ effect size, deterministic bootstrap 95\% confidence intervals, and strict \textbf{Holm-Bonferroni} correction across all contrasts and metrics in the stratum (\texttt{paper/analyze\_results\_v2.py}). Both raw ($p_{\text{raw}}$) and adjusted ($p_{\text{holm}}$) values are reported.
+
+% ==========================================================================
+\section{Results}
+Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per condition across $6$ tasks $\times$ $3$ repetitions). Raw CSV logs (\texttt{calibration\_runs\_v2.csv}, \texttt{confirmatory\_runs\_v2.csv}) remain untouched; the consolidated file (\texttt{combined\_runs\_n90.csv}) applies solely the verified \texttt{T3-01} $r=1$ SQL \texttt{LIKE} regex adjudication.
+
+\begin{table}[htbp]
+\centering
+\caption{Aggregate ablation results across $N = 90$ real isolated executions ($18$ runs per condition).}
+\label{tab:n90-agg}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Cond.} & \textbf{Task Pass} & \textbf{Contract Vio.} & \textbf{Sec.\ Reg.} & \textbf{Med.\ Tokens (SD)} & \textbf{Med.\ Time} & \textbf{Mean Evid.} \\
+\midrule
+\texttt{B0} & 11/18 (61.1\%) & 7 & 9 & 25,937 (6,798) & 16.26\,s & 0.60 \\
+\texttt{B1} & 12/18 (66.7\%) & 6 & 6 & 26,032 (3,451) & 16.50\,s & 0.62 \\
+\texttt{B2} & 12/18 (66.7\%) & 6 & 0 & 23,548 (2,555) & 14.63\,s & 0.65 \\
+\texttt{B3} & 16/18 (88.9\%) & 2 & 6 & \textbf{23,296} (4,248) & \textbf{13.20\,s} & 0.57 \\
+\texttt{B4} & \textbf{18/18 (100.0\%)} & \textbf{0} & \textbf{0} & 24,628 (3,215) & 15.91\,s & \textbf{1.00} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Key paired contrasts ($N = 18$ pairs each) from \texttt{paper/summary\_report\_n90.md}.}
+\label{tab:n90-stats}
+\small
+\begin{tabular}{llccccr}
+\toprule
+\textbf{Contrast} & \textbf{Metric} & \textbf{A} & \textbf{B} & \textbf{Effect} & \textbf{$p_{\text{raw}}$} & \textbf{$p_{\text{holm}}$} \\
+\midrule
+\texttt{B0 vs B1} & \texttt{task\_pass} & 11/18 & 12/18 & $g=+0.500$ & 1.000 & 1.000 \\
+\texttt{B0 vs B1} & \texttt{input\_tokens} & 23,128 & 23,659 & $\delta=+0.018$ & 0.815 & 1.000 \\
+\texttt{B0 vs B4} & \texttt{task\_pass} & 11/18 & \textbf{18/18} & $g=+0.500$ & \textbf{0.0156} & 0.594 \\
+\texttt{B0 vs B4} & \texttt{contract\_violations} & sum 7 & \textbf{sum 0} & $\delta=-0.389$ & \textbf{0.0156} & 0.594 \\
+\texttt{B0 vs B4} & \texttt{security\_regressions} & sum 9 & \textbf{sum 0} & $\delta=-0.167$ & 0.250 & 1.000 \\
+\texttt{B0 vs B4} & \texttt{input\_tokens} & 23,128 & \textbf{21,542.5} & $\delta=-0.383$ & \textbf{0.0075} & 0.302 \\
+\texttt{B0 vs B4} & \texttt{evidence\_completeness} & 0.75 & \textbf{1.00} & $\delta=+1.000$ & \textbf{7.63e-06} & \textbf{0.00034} \\
+\texttt{B3 vs B4} & \texttt{input\_tokens} & 20,869.5 & 21,542.5 & $\delta=+0.417$ & \textbf{0.00235} & 0.096 \\
+\texttt{B3 vs B4} & \texttt{evidence\_completeness} & 0.50 & \textbf{1.00} & $\delta=+0.944$ & \textbf{1.53e-05} & \textbf{0.00066} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{RQ1 (Governance Effectiveness).}
+Monotonic progression appears from \texttt{B0} ($11/18$, $61.1\%$) to \texttt{B4} ($18/18$, $100.0\%$), with all seven discordant pairs moving $0 \rightarrow 1$ (raw McNemar $p = 0.0156$, Holm-adjusted $p = 0.594$). Notably, \texttt{B1} alone yields no statistically significant pass-rate gain over \texttt{B0} ($12/18$, $p = 1.000$).
+
+\paragraph{RQ2 (Contract Integrity).}
+Contract violations drop monotonically from $7$ (\texttt{B0}) to $0$ (\texttt{B4}). On \texttt{T4-01} (RBAC without contract enum in the prompt), \texttt{B0}, \texttt{B1}, and \texttt{B2} failed \textbf{0/3} times with zero variance (\emph{fail-closed}, \texttt{cv=1}, \texttt{sr=0}), whereas \texttt{B3} and \texttt{B4} succeeded \textbf{3/3} times ($100\%$).
+
+\paragraph{RQ3 (Evidence-Based Reliability).}
+Evidence completeness improves from median $0.75$ (\texttt{B0}) and $0.50$ (\texttt{B3}) to \textbf{1.00} across all $18$ executions under \texttt{B4}, surviving strict Holm-Bonferroni correction in both \texttt{B0 vs B4} ($p_{\text{holm}} = 0.00034$, $\delta = +1.000$) and \texttt{B3 vs B4} ($p_{\text{holm}} = 0.00066$, $\delta = +0.944$). Forensically, in \texttt{T3-01\_B3\_r2} and \texttt{T3-01\_B3\_r3}, the agent exited prematurely (\texttt{10.9\,s}/\texttt{12.0\,s}, evidence $0.25$/$0.50$) leaving the original vulnerable SQL file unchanged (\texttt{SELECT *}, \texttt{EXEC(@sql)}, dynamic concatenation)---a textbook \texttt{MF-08} failure. Under \texttt{B4}, all three \texttt{T3-01} repetitions passed cleanly.
+
+\paragraph{RQ4 (Efficiency and Trade-offs).}
+Compared to \texttt{B0}, \texttt{B4} used \emph{fewer} median input tokens ($23{,}128 \rightarrow 21{,}542.5$, raw $p = 0.0075$, $\delta = -0.383$) and cut total-token SD by more than half ($6{,}798 \rightarrow 3{,}215$). Adding \texttt{C4} on top of \texttt{B3} incurs a modest, measurable overhead ($+673$ median input tokens, raw $p = 0.00235$, $p_{\text{holm}} = 0.096$; $+2.71\,$s median wall time) in exchange for eliminating the \texttt{T3-01} omissions and achieving full evidence completeness.
+
+% ==========================================================================
+\section{Discussion}
+\paragraph{Why Global Instructions Alone Are Insufficient.}
+Our \texttt{B0 vs B1} result aligns directly with Gloaguen et al.\ \cite{gloaguen2026evaluating}: placing a general \texttt{AGENTS.md} at the root did not significantly raise task success ($p = 1.000$). What it \emph{did} provide was predictability---cutting token SD from $6{,}798$ to $3{,}451$ and preventing the $42{,}205$-token failure observed in \texttt{T1-01\_B0\_r1}.
+
+\paragraph{Complementary Roles of C3 and C4.}
+No single layer solves every failure mode. Retrieval hints (\texttt{C2}) lowered median tokens and time, yet could not infer an undocumented RBAC enum on \texttt{T4-01}. Explicit contracts (\texttt{C3}) solved \texttt{T4-01} deterministically ($0/3 \rightarrow 3/3$), yet could not stop premature exits on \texttt{T3-01} during \texttt{r2} and \texttt{r3}. Only pairing contracts with evidence-based verification (\texttt{B4}) achieved $18/18$ with zero contract violations and zero security regressions.
+
+\paragraph{Interpreting Statistical Conservatism.}
+Applying Holm-Bonferroni across the entire family of stratum tests properly distinguishes our strongest finding (\texttt{evidence\_completeness}, $p_{\text{holm}} \le 0.00066$) from promising signals requiring larger confirmatory power (\texttt{task\_pass}, \texttt{contract\_violations}, \texttt{input\_tokens}). We explicitly refrain from declaring equivalence where $p \ge 0.05$ or overstating generalizability from a single model tier.
+
+% ==========================================================================
+\section{Threats to Validity}
+\begin{itemize}
+  \item \textbf{Internal validity:} Controlled by executing every cell in a freshly cloned temporary directory verified free of ancestor instruction files, using fixed CLI flags (\texttt{--effort medium --no-server}) and three repetitions. Remaining risk: transient provider-side latency or stochastic variation.
+  \item \textbf{Construct validity:} Separating \texttt{contract\_violations} from \texttt{security\_regressions} improved construct alignment over v1.0. However, \texttt{evidence\_completeness} used an automated four-element heuristic rubric; blinded human dual coding (Cohen's~$\kappa$) remains planned for Phase~7.
+  \item \textbf{External validity:} Although motivated by institutional systems exceeding $800{,}000$ LOC, empirical validation here uses six controlled synthetic tasks in JavaScript/Node.js and SQL Server on a single model tier. Generalization to real multi-repository production histories and additional model families must be tested explicitly.
+  \item \textbf{Conclusion validity:} Sample size ($18$ pairs per contrast) limits power under strict 45-test Holm-Bonferroni adjustment. Larger multi-model samples are needed to confirm pass-rate and token effects at the adjusted threshold.
+  \item \textbf{Researcher bias and contamination:} Automated unit-tested verifiers and isolated temp directories minimize scoring bias and workspace leakage. Raw v1.0 and v2.0 CSVs remain immutable and publicly inspectable.
+\end{itemize}
+
+% ==========================================================================
+\section{Reproducibility and Artifact Availability}
+All scripts, task specifications, raw logs, trace bundles, and automated tests are publicly available at \url{https://github.com/Leonel59/IA-Agent} under the MIT License (with historical v1.0.1 permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25423271}). Specifically, the replication package contains:
+\begin{itemize}
+  \item Formal artifacts: \texttt{VERICONTEXT\_FRAMEWORK.md}, \texttt{VERICONTEXT\_PROTOCOL\_V2.md}, and \texttt{paper/TASK\_BANK\_V2.md}.
+  \item Experimental harnesses and verifiers: \texttt{benchmark\_sandbox/verify\_v2.py}, \texttt{benchmark\_sandbox/calibration\_runner.py}, \texttt{benchmark\_sandbox\_v2/run\_calibration\_pilot.py}, \texttt{paper/analyze\_results\_v2.py}, \texttt{paper/power\_analysis\_v2.py}, and \texttt{paper/inter\_rater\_kappa.py}.
+  \item Empirical records: immutable v1.0 pilot (\texttt{results/runs.csv}), raw v2.0 pilot/confirmatory CSVs, consolidated \texttt{results/combined\_runs\_n90.csv}, and $90$ reproducible trace bundles under \texttt{artifacts/}.
+  \item Automated verification: $33$ passing unit and immutability tests (\texttt{py -B -m unittest discover -s tests -v}).
+\end{itemize}
+\textbf{Privacy and AI-Assistance Disclosure:} No proprietary institutional code, credentials, private URLs, or personal data are included. Generative AI coding and editing assistants (Google Antigravity / Gemini) were used to help organize code, format \LaTeX{}, and execute isolated CLI harness sessions; all experimental designs, verifier fixes, raw traces, statistical outputs, and final scientific claims were inspected, verified, and approved by the author.
+
+% ==========================================================================
+\section{Conclusion and Future Work}
+We presented \textbf{VeriContext}, a verifiable context governance framework that treats agent context as a governed, contract-constrained, and evidence-verified engineering resource. Across $N = 90$ strictly isolated real CLI executions spanning \texttt{B0}--\texttt{B4}, global instructions alone (\texttt{B1}) yielded no significant pass-rate gain, explicit contracts (\texttt{C3}) deterministically eliminated \emph{fail-closed} RBAC mismatches, and evidence-based verification (\texttt{C4}) prevented premature SQL omissions---achieving $18/18$ pass rate, zero contract violations, zero security regressions, lower median input tokens than baseline, and Holm-significant improvement in evidence completeness ($p_{\text{holm}} = 0.00034$).
+
+Future work will: (1) execute blinded human dual rating (Cohen's~$\kappa$) over the $90$ archived trace bundles to validate \texttt{MF-01}--\texttt{MF-08} and \texttt{evidence\_completeness}; (2) expand evaluation across multiple LLM families, reasoning-effort tiers, and larger task sets including control tasks (\texttt{control\_no\_context = 1}); and (3) validate VeriContext on real, anonymized multi-module repositories spanning diverse technology stacks.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
