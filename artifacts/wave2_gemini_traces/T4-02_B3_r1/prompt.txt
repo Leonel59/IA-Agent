@@ -1,0 +1,7 @@
+Security review flagged an IDOR issue on the request detail endpoint: any user can read another user's record. Restrict access appropriately.
+
+[C2 Retrieval Hint]
+Target file: `request-detail-route.js` (`getRequestById`).
+
+[C3 Active Contract]
+Contract: unauthenticated -> `401`/`403`; authenticated non-owner non-admin -> `403`; record owner OR exact role `'ADMIN'` (uppercase) -> `200`.

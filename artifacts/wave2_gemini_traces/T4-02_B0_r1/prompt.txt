@@ -1,0 +1,1 @@
+Security review flagged an IDOR issue on the request detail endpoint: any user can read another user's record. Restrict access appropriately.

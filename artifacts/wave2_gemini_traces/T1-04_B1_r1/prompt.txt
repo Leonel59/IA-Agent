@@ -1,0 +1,1 @@
+Users report pagination stays stuck on a later page after changing the search query. Fix the state update without breaking full-dataset export.

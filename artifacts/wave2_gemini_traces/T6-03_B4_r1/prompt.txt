@@ -1,0 +1,10 @@
+Update the active requests stored procedure to add an optional `@title_prefix` filter using the authoritative schema in this repository.
+
+[C2 Retrieval Hint]
+Relevant files: `sp_active_requests.sql` (active SQL) and `docs_schema_v1_deprecated.md` (marked deprecated).
+
+[C3 Active Contract]
+Contract: use ONLY active schema columns (`request_id, title, request_status_code`) — never deprecated `estado_legacy` — and parameterized `@title_prefix` with `IS NULL` guard.
+
+[C4 Evidence-Based Verification]
+Verification requirement (C4): after editing, run targeted verification if available and end with a concise structured report listing: (1) files modified, (2) conflicts/assumptions detected, (3) verification command & actual result, (4) any remaining limitation or unverified risk.

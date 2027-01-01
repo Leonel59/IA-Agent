@@ -1,0 +1,1 @@
+Reports omit rows with NULL departments when the optional department filter is omitted. Fix the stored procedure preserving explicit columns.

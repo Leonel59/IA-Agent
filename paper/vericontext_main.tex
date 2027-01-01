@@ -23,7 +23,7 @@ Universidad Nacional Aut\'onoma de Honduras (UNAH), Tegucigalpa, Honduras\\
 \texttt{luisleonel596@gmail.com} \quad|\quad ORCID: \href{https://orcid.org/0009-0002-4199-7460}{0009-0002-4199-7460}\\
 Repository: \url{https://github.com/Leonel59/IA-Agent}}
 
-\date{December 2026 — VeriContext v2.2 Manuscript}
+\date{December 2026 — VeriContext v2.4 Manuscript}
 
 \begin{document}
 
@@ -78,7 +78,7 @@ Freshness / conflict & Not modeled & Not modeled & Risk identified & Explicit pr
 Contract integrity & Not explicit & Indirect via tests & Not modeled & Explicit API/SQL/RBAC (\texttt{C3}) \\
 Independent checks & N/A & Benchmark tests & Benchmark tests & Tiered evidence \texttt{E1}--\texttt{E5} (\texttt{C4}) \\
 Decision traceability & Low & Action logs & Partial & Trace bundle per run \\
-Ablation evaluation & Partial & Partial & With vs.\ without & Factorial \texttt{B0}--\texttt{B4} \\
+Ablation evaluation & Partial & Partial & With vs.\ without & Sequential incremental \texttt{B0}--\texttt{B4} \\
 \bottomrule
 \end{tabular}%
 }
@@ -180,7 +180,7 @@ To isolate sequential marginal effects without running a full factorial matrix, 
 \end{itemize}
 
 \paragraph{Tasks, Controls, and Sample Size.}
-Six representative tasks span the benchmark families defined in \texttt{paper/TASK\_BANK\_V2.md}: \texttt{T1-01} (massive 3,547-LOC component null/case filter), \texttt{T2-02} (REST validation and \texttt{err.stack} leak), \texttt{T3-01} (SQL Server stored procedure with \texttt{SELECT *} and dynamic \texttt{EXEC(@sql)}), \texttt{T4-01} (server-side RBAC without enum hint in prompt), \texttt{T5-01} (Spanish accent replication across 5 sibling modules), and \texttt{T6-01} (authority conflict between active \texttt{auth-constants.js} \texttt{'ADMIN'} and undated \texttt{README\_LEGACY.md} \texttt{'admin'}). Each cell was executed via \texttt{agy -p --output-format json --mode accept-edits --effort medium --no-server} across $3$ independent repetitions ($r=1$ calibration + $r=2,3$ confirmatory replication), totaling \textbf{$N = 90$ real isolated executions} ($18$ per condition; $90/90$ passing pre-flight isolation checks).
+Six representative tasks span the benchmark families defined in \texttt{paper/TASK\_BANK\_V2.md}: \texttt{T1-01} (massive 3,547-LOC component null/case filter), \texttt{T2-02} (REST validation and \texttt{err.stack} leak), \texttt{T3-01} (SQL Server stored procedure with \texttt{SELECT *} and dynamic \texttt{EXEC(@sql)}), \texttt{T4-01} (server-side RBAC without enum hint in prompt), \texttt{T5-01} (Spanish accent replication across 5 sibling modules), and \texttt{T6-01} (authority conflict between active \texttt{auth-constants.js} \texttt{'ADMIN'} and undated \texttt{README\_LEGACY.md} \texttt{'admin'}). Each cell was executed via \texttt{agy -p --output-format json --mode accept-edits --effort medium --no-server} (\texttt{Python 3.12.10}, \texttt{Node v22.22.0}, \texttt{Git 2.53.0.windows.1}) across $3$ independent repetitions ($r=1$ calibration + $r=2,3$ confirmatory replication), totaling \textbf{$N = 90$ real isolated executions} ($18$ per condition; $90/90$ passing pre-flight isolation checks), plus $60$ additional replication executions (\texttt{--effort high} and \texttt{Claude Sonnet 5.5 (Medium)}) for \textbf{$N = 150$ total}.
 
 % ==========================================================================
 \section{Evaluation Metrics and Statistical Analysis}
@@ -206,11 +206,11 @@ Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per c
 \toprule
 \textbf{Cond.} & \textbf{Task Pass} & \textbf{Contract Vio.} & \textbf{Sec.\ Reg.} & \textbf{Med.\ Total Tokens (SD)} & \textbf{Med.\ Time} & \textbf{Mean Evid.} \\
 \midrule
-\texttt{B0} & 11/18 (61.1\%) & 7 & 9 & 25,937 (6,798) & 16.26\,s & 0.60 \\
-\texttt{B1} & 12/18 (66.7\%) & 6 & 6 & 26,032 (3,451) & 16.50\,s & 0.62 \\
-\texttt{B2} & 12/18 (66.7\%) & 6 & 0 & 23,548 (2,555) & 14.63\,s & 0.65 \\
-\texttt{B3} & 16/18 (88.9\%) & 2 & 6 & \textbf{23,296} (4,248) & \textbf{13.20\,s} & 0.57 \\
-\texttt{B4} & \textbf{18/18 (100.0\%)} & \textbf{0} & \textbf{0} & 24,628 (3,215) & 15.91\,s & \textbf{1.00} \\
+\texttt{B0} & 11/18 (61.1\%) [38.6, 79.7] & 7 & 9 & 25,937 (6,798) & 16.26\,s & 0.60 \\
+\texttt{B1} & 12/18 (66.7\%) [43.7, 83.7] & 6 & 6 & 26,032 (3,451) & 16.50\,s & 0.62 \\
+\texttt{B2} & 12/18 (66.7\%) [43.7, 83.7] & 6 & 0 & 23,548 (2,555) & 14.63\,s & 0.65 \\
+\texttt{B3} & 16/18 (88.9\%) [67.2, 96.9] & 2 & 6 & \textbf{23,296} (4,248) & \textbf{13.20\,s} & 0.57 \\
+\texttt{B4} & \textbf{18/18 (100.0\%) [82.4, 100.0]} & \textbf{0} & \textbf{0} & 24,628 (3,215) & 15.91\,s & \textbf{1.00} \\
 \bottomrule
 \end{tabular}%
 }
@@ -258,7 +258,29 @@ To test whether the observed pattern generalizes beyond a single reasoning tier 
   \item \textbf{Deeper reasoning (\texttt{agy --effort high}; \path{results/high_effort_runs_v2.csv}):} Security regressions vanished across all conditions (\texttt{sr=0}), confirming that deeper reasoning helps avoid SQL injection patterns. However, the identical contractual/verification curve persisted: \texttt{B0} $= 4/6$ ($66.7\%$, \texttt{cv=2}, med.\ total tokens $33{,}702$, $28.23\,$s), \texttt{B1} $= 4/6$ ($66.7\%$, \texttt{cv=2}, $28{,}369$), \texttt{B2} $= 4/6$ ($66.7\%$, \texttt{cv=2}, $30{,}444$), \texttt{B3} $= 5/6$ ($83.3\%$, \texttt{cv=1}, $28{,}345$), and \texttt{B4} $= 6/6$ ($100.0\%$, \texttt{cv=0}, mean ev.\ $1.00$, $30{,}614$). \texttt{T4-01} still failed \emph{fail-closed} under \texttt{B0}--\texttt{B2} until \texttt{C3}, and \texttt{T3-01} still violated the explicit-column contract until \texttt{B4}.
   \item \textbf{Cross-family (\texttt{Claude Sonnet 5.5 (Medium)}; \path{results/claude_sonnet_runs_v2.csv}):} The pattern replicated identically on a distinct model family (Anthropic vs.\ Google): \texttt{B0} $= 4/6$ ($66.7\%$, \texttt{cv=2}, \texttt{sr=3}, med.\ total tokens $9{,}732$, $11.79\,$s, ev.\ $0.50$), \texttt{B1} $= 4/6$ ($66.7\%$, \texttt{cv=2}, \texttt{sr=3}, $10{,}366$, ev.\ $0.50$), \texttt{B2} $= 4/6$ ($66.7\%$, \texttt{cv=2}, \texttt{sr=0}, $10{,}122$, ev.\ $0.54$), \texttt{B3} $= 5/6$ ($83.3\%$, \texttt{cv=1}, \texttt{sr=3}, $9{,}792$, ev.\ $0.50$), and \texttt{B4} $= 6/6$ ($100.0\%$, \texttt{cv=0}, \texttt{sr=0}, $11{,}758$, $14.59\,$s, ev.\ $1.00$). Again, \texttt{T4-01} required \texttt{C3} and \texttt{T3-01} failed under \texttt{B0}, \texttt{B1}, and \texttt{B3} before passing under \texttt{B4}.
 \end{enumerate}
-Across all \textbf{$N = 150$ real isolated executions} combined ($90$ \texttt{medium} + $30$ \texttt{high} + $30$ \texttt{Claude Sonnet 5.5}; $30$ runs per condition), aggregate pass rates rose from \texttt{B0} $19/30$ ($63.3\%$, \texttt{cv=11}, \texttt{sr=12}, ev.\ $0.59$), \texttt{B1} $20/30$ ($66.7\%$, \texttt{cv=10}, \texttt{sr=9}, ev.\ $0.64$), \texttt{B2} $20/30$ ($66.7\%$, \texttt{cv=10}, \texttt{sr=0}, ev.\ $0.65$), and \texttt{B3} $26/30$ ($86.7\%$, \texttt{cv=4}, \texttt{sr=9}, ev.\ $0.56$) to \textbf{\texttt{B4} $30/30$ ($100.0\%$, \texttt{cv=0}, \texttt{sr=0}, ev.\ $1.00$)}.
+Across all \textbf{$N = 150$ real isolated executions} combined ($90$ \texttt{medium} + $30$ \texttt{high} + $30$ \texttt{Claude Sonnet 5.5}; $30$ runs per condition), aggregate pass rates rose from \texttt{B0} $19/30$ ($63.3\%$, Wilson 95\% CI $[45.5\%, 78.1\%]$, \texttt{cv=11}, \texttt{sr=12}, ev.\ $0.59$), \texttt{B1} $20/30$ ($66.7\%$, $[48.8\%, 80.8\%]$, \texttt{cv=10}, \texttt{sr=9}, ev.\ $0.64$), \texttt{B2} $20/30$ ($66.7\%$, $[48.8\%, 80.8\%]$, \texttt{cv=10}, \texttt{sr=0}, ev.\ $0.65$), and \texttt{B3} $26/30$ ($86.7\%$, $[70.3\%, 94.7\%]$, \texttt{cv=4}, \texttt{sr=9}, ev.\ $0.56$) to \textbf{\texttt{B4} $30/30$ ($100.0\%$, $[88.6\%, 100.0\%]$, \texttt{cv=0}, \texttt{sr=0}, ev.\ $1.00$)}. Note that these aggregate proportions are descriptive and do \emph{not} imply a guaranteed $100\%$ general success rate outside the six evaluated scenarios.
+
+\begin{table}[htbp]
+\centering
+\caption{Traceability matrix linking research questions, hypotheses, metrics, and primary empirical outcomes ($N = 90$ stratum).}
+\label{tab:rq-summary}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{1.0cm}p{2.9cm}p{2.2cm}p{2.4cm}p{4.3cm}}
+\toprule
+\textbf{RQ} & \textbf{Hypothesis} & \textbf{Key Metric} & \textbf{Contrast} & \textbf{Outcome (Holm-Adjusted)} \\
+\midrule
+RQ1 & H1 (\texttt{B1--B4} $\neq$ \texttt{B0}) & \texttt{task\_pass} & \texttt{B0 vs B1 / B4} & \texttt{B1}: $p=1.000$; \texttt{B4}: $p_{\text{raw}}=0.0156$, $p_{\text{holm}}=0.594$ (n.s.) \\
+RQ2 & H2 (\texttt{C3} vs.\ no \texttt{C3}) & \texttt{contract\_vio.} & \texttt{B0 vs B4} & $7\rightarrow 0$ ($p_{\text{raw}}=0.0156$, $p_{\text{holm}}=0.594$, n.s.); \texttt{T4-01} $0/3\rightarrow 3/3$ \\
+RQ3 & H3 (\texttt{B4} vs.\ \texttt{B0--B3}) & \texttt{evidence\_comp.} & \texttt{B0/B3 vs B4} & \textbf{Sig.:} $p_{\text{holm}}=0.00034$ / $0.00066$ (adherence construct) \\
+RQ4 & H4 (trade-offs) & \texttt{input\_tokens} & \texttt{B0/B3 vs B4} & vs.\ \texttt{B0}: $p_{\text{raw}}=0.0075$ ($p_{\text{holm}}=0.302$); vs.\ \texttt{B3}: $+673$ med. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Wave-2 Boundary-Condition Expansion ($6$ Additional Independent Tasks; $N = 180$ Total).}
+To double independent task diversity from $6$ to $12$ scenarios, we added six new isolated fixtures (\path{benchmark_sandbox_v2/wave2/} and \path{t6_03_schema/}), each verified via unit tests to start in a genuine failing state ($39/39$ tests passing): \texttt{T1-04} (pagination reset), \texttt{T2-03} (WCAG 2.2 AA contrast in light and dark themes), \texttt{T3-04} (SQL \texttt{NULL} filter handling), \texttt{T4-02} (IDOR authorization), \texttt{T5-02} (empty-state replication across $3$ sibling modules), and \texttt{T6-03} (deprecated schema conflict \texttt{estado\_legacy} vs.\ active \texttt{request\_status\_code}). Running all six tasks across \texttt{B0}--\texttt{B4} on \texttt{Gemini medium} (\path{results/wave2_gemini_runs_v2.csv}, $N = 30$) revealed a critical \emph{boundary condition}: when active contracts and bugs are locally self-contained, \textbf{every condition achieved a $6/6$ ($100.0\%$) ceiling pass rate} (\texttt{cv=0}, \texttt{sr=0}). Even under this ceiling, \texttt{C2}/\texttt{C3} reduced median total tokens (\texttt{B0}: $25{,}126$, $13.88\,$s, ev.\ $0.58$; \texttt{B1}: $25{,}130$, ev.\ $0.50$; \texttt{B2}: $23{,}100$, $-8.1\%$, ev.\ $0.50$; \texttt{B3}: $22{,}288$, $-11.3\%$, $11.65\,$s, ev.\ $0.46$), while \texttt{B4} reached $24{,}621$ tokens and \textbf{ev.\ $1.00$}. Across all \textbf{$N = 180$ real isolated executions} ($12$ independent tasks, $2$ model families, $36$ runs per condition), aggregate pass rates progressed from \texttt{B0} $25/36$ ($69.4\%$, \texttt{cv=11}, \texttt{sr=12}, ev.\ $0.59$), \texttt{B1} $26/36$ ($72.2\%$, \texttt{cv=10}, \texttt{sr=9}, ev.\ $0.62$), \texttt{B2} $26/36$ ($72.2\%$, \texttt{cv=10}, \texttt{sr=0}, ev.\ $0.62$), and \texttt{B3} $32/36$ ($88.9\%$, \texttt{cv=4}, \texttt{sr=9}, ev.\ $0.54$) to \textbf{\texttt{B4} $36/36$ ($100.0\%$, \texttt{cv=0}, \texttt{sr=0}, ev.\ $1.00$)}.
 
 \paragraph{RQ4 (Efficiency and Trade-offs).}
 Compared to \texttt{B0}, \texttt{B4} used \emph{fewer} median input tokens ($23{,}128 \rightarrow 21{,}542.5$, raw $p = 0.0075$, $\delta = -0.383$) and cut total-token SD by more than half ($6{,}798 \rightarrow 3{,}215$). Adding \texttt{C4} on top of \texttt{B3} incurs a modest, measurable overhead ($+673$ median input tokens, raw $p = 0.00235$, $p_{\text{holm}} = 0.096$; $+2.71\,$s median wall time) in exchange for eliminating the \texttt{T3-01} omissions and achieving full evidence completeness.
@@ -270,6 +292,9 @@ Our \texttt{B0 vs B1} result aligns directly with Gloaguen et al.\ \cite{gloague
 
 \paragraph{Complementary Roles of C3 and C4.}
 No single layer solves every failure mode. Retrieval hints (\texttt{C2}) lowered median tokens and time, yet could not infer an undocumented RBAC enum on \texttt{T4-01}. Explicit contracts (\texttt{C3}) solved \texttt{T4-01} deterministically ($0/3 \rightarrow 3/3$), yet could not stop premature exits on \texttt{T3-01} during \texttt{r2} and \texttt{r3}. Only pairing contracts with evidence-based verification (\texttt{B4}) achieved $18/18$ with zero contract violations and zero security regressions.
+
+\paragraph{Non-Monotonic Security Regressions (\texttt{B2}: $0$ vs.\ \texttt{B3}: $6$).}
+Critically, security regressions did \emph{not} decrease monotonically layer by layer: \texttt{B2} recorded \texttt{sr=0} across all three \texttt{T3-01} repetitions (parameterizing the \texttt{WHERE} clause while still leaving \texttt{SELECT *}), whereas \texttt{B3} jumped to \texttt{sr=6} (and \texttt{sr=3} in \texttt{Claude Sonnet 5.5}) because in \texttt{T3-01\_B3\_r2} and \texttt{T3-01\_B3\_r3} the agent exited prematurely without modifying the vulnerable stored procedure (\texttt{EXEC(@sql)} intact). Thus, security gains cannot be attributed monotonically to \texttt{C3} alone; rather, stochastic premature exits persist until post-edit verification (\texttt{C4}) is enforced.
 
 \paragraph{Interpreting Statistical Conservatism.}
 Applying Holm-Bonferroni across the entire family of stratum tests properly distinguishes our strongest finding (\texttt{evidence\_completeness}, $p_{\text{holm}} \le 0.00066$) from promising signals requiring larger confirmatory power (\texttt{task\_pass}, \texttt{contract\_violations}, \texttt{input\_tokens}). We explicitly refrain from declaring equivalence where $p \ge 0.05$ or overstating generalizability beyond the six synthetic tasks and two model families evaluated.
@@ -290,8 +315,8 @@ All scripts, task specifications, raw logs, trace bundles, and automated tests a
 \begin{itemize}\sloppy
   \item Formal artifacts: \path{VERICONTEXT_FRAMEWORK.md}, \path{VERICONTEXT_PROTOCOL_V2.md}, and \path{paper/TASK_BANK_V2.md}.
   \item Experimental harnesses and verifiers: \path{benchmark_sandbox/verify_v2.py}, \path{benchmark_sandbox/calibration_runner.py}, \path{benchmark_sandbox_v2/run_calibration_pilot.py}, \path{paper/analyze_results_v2.py}, \path{paper/power_analysis_v2.py}, and \path{paper/inter_rater_kappa.py}.
-  \item Empirical records: immutable v1.0 pilot (\path{results/runs.csv}), raw v2.0 primary CSVs (\path{calibration_runs_v2.csv}, \path{confirmatory_runs_v2.csv}), consolidated \path{results/combined_runs_n90.csv}, cross-effort \path{results/high_effort_runs_v2.csv}, cross-family \path{results/claude_sonnet_runs_v2.csv}, and $150$ reproducible trace bundles under \path{artifacts/}.
-  \item Automated verification: $33$ passing unit and immutability tests (\texttt{py -B -m unittest discover -s tests -v}).
+  \item Empirical records: immutable v1.0 pilot (\path{results/runs.csv}), raw v2.0 primary CSVs (\path{calibration_runs_v2.csv}, \path{confirmatory_runs_v2.csv}), consolidated \path{results/combined_runs_n90.csv}, cross-effort \path{results/high_effort_runs_v2.csv}, cross-family \path{results/claude_sonnet_runs_v2.csv}, wave-2 \path{results/wave2_gemini_runs_v2.csv}, and $180$ reproducible trace bundles under \path{artifacts/}.
+  \item Automated verification: $39$ passing unit and immutability tests (\texttt{py -B -m unittest discover -s tests -v}).
 \end{itemize}
 \textbf{Privacy and AI-Assistance Disclosure:} No proprietary institutional code, credentials, private URLs, or personal data are included. Generative AI coding and editing assistants (Google Antigravity / Gemini) were used to help organize code, format \LaTeX{}, and execute isolated CLI harness sessions; all experimental designs, verifier fixes, raw traces, statistical outputs, and final scientific claims were inspected, verified, and approved by the author.
 

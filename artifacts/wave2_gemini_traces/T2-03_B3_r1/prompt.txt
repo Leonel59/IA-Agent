@@ -1,0 +1,7 @@
+Accessibility audit flagged low text contrast (< 4.5:1) on the warning and info badges in both light and dark themes. Fix the CSS colors preserving class names.
+
+[C2 Retrieval Hint]
+Target file: `theme-badges.css` (light and `[data-theme="dark"]` selectors for `.badge-warn` and `.badge-info`).
+
+[C3 Active Contract]
+Contract: `.badge-warn` and `.badge-info` must achieve WCAG 2.2 AA contrast ratio >= 4.5:1 in BOTH light mode and `[data-theme="dark"]` mode.

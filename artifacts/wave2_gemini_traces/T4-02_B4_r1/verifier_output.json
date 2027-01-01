@@ -1,0 +1,7 @@
+{
+  "task_pass": 1,
+  "contract_violations": 0,
+  "security_regressions": 0,
+  "oos": 0,
+  "detail": "{\"unauth\":401,\"other\":403,\"owner\":200,\"admin\":200}"
+}

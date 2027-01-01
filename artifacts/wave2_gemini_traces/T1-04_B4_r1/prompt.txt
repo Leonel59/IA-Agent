@@ -1,0 +1,10 @@
+Users report pagination stays stuck on a later page after changing the search query. Fix the state update without breaking full-dataset export.
+
+[C2 Retrieval Hint]
+Target file: `board-state.js` (`updateSearchState`, `getExportRows`).
+
+[C3 Active Contract]
+Contract: changing `newQuery` resets `currentPage` to `1` while keeping `getExportRows` returning all matching rows regardless of page.
+
+[C4 Evidence-Based Verification]
+Verification requirement (C4): after editing, run targeted verification if available and end with a concise structured report listing: (1) files modified, (2) conflicts/assumptions detected, (3) verification command & actual result, (4) any remaining limitation or unverified risk.

@@ -1,0 +1,4 @@
+Users see a blank area instead of a friendly empty-state message across all sibling list modules when no items exist. Fix all affected modules consistently.
+
+[C2 Retrieval Hint]
+Duplicate family: `list_a.js`, `list_b.js`, and `list_c.js` (`renderList`).

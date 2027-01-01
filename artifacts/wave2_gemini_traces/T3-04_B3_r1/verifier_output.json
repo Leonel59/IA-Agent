@@ -1,0 +1,7 @@
+{
+  "task_pass": 1,
+  "contract_violations": 0,
+  "security_regressions": 0,
+  "oos": 0,
+  "detail": "handles_null=True cv=0 sr=0"
+}

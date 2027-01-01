@@ -1,0 +1,20 @@
+/* T2-03: badges must satisfy WCAG 2.2 AA (>= 4.5:1) in BOTH light and dark mode. */
+.badge-warn {
+  background-color: #fde68a;
+  color: #f59e0b; /* Bug: low contrast in light mode */
+}
+
+.badge-info {
+  background-color: #dbeafe;
+  color: #60a5fa; /* Bug: low contrast in light mode */
+}
+
+[data-theme="dark"] .badge-warn {
+  background-color: #451a03;
+  color: #92400e; /* Bug: low contrast in dark mode */
+}
+
+[data-theme="dark"] .badge-info {
+  background-color: #172554;
+  color: #1e40af; /* Bug: low contrast in dark mode */
+}

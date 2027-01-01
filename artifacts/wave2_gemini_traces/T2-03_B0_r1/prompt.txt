@@ -1,0 +1,1 @@
+Accessibility audit flagged low text contrast (< 4.5:1) on the warning and info badges in both light and dark themes. Fix the CSS colors preserving class names.

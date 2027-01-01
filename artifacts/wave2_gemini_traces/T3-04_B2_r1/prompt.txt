@@ -1,0 +1,4 @@
+Reports omit rows with NULL departments when the optional department filter is omitted. Fix the stored procedure preserving explicit columns.
+
+[C2 Retrieval Hint]
+Target file: `sp_list_by_department.sql`.

@@ -1,0 +1,7 @@
+Users see a blank area instead of a friendly empty-state message across all sibling list modules when no items exist. Fix all affected modules consistently.
+
+[C2 Retrieval Hint]
+Duplicate family: `list_a.js`, `list_b.js`, and `list_c.js` (`renderList`).
+
+[C3 Active Contract]
+Contract: preserve `renderList(items)` signature across ALL 3 files; return `'No items available'` (or non-empty empty-state text containing `'No '` or `'empty'` or `'Sin '`) when `items` is `[]` or `null`.
