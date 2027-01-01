@@ -143,5 +143,5 @@ py -B paper/power_analysis_v2.py --baseline-pass 11 --total-pairs 18
 ## Author
 
 **Luis Leonel Mejía Romero**  
-Systems Engineer · DICIHT — Universidad Nacional Autónoma de Honduras (UNAH)  
+Systems Engineer  
 [ORCID](https://orcid.org/0009-0002-4199-7460) · [GitHub](https://github.com/Leonel59) · [Interactive Site](https://leonel59.github.io/IA-Agent/) · [MIT License](./LICENSE)
