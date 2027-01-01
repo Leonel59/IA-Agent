@@ -1,0 +1,31 @@
+task_id,family,control_no_context,model,effort,environment,condition,run,exec_order,isolated_verified,trace_bundle_id,status,input_tokens,output_tokens,thinking_tokens,cache_read_tokens,total_tokens,turns,wall_time_sec,task_pass,contract_violations,security_regressions,out_of_scope_files,authority_respected,evidence_completeness,notes
+T1-01,T1,0,default,high,cli_isolated_agy,B0,1,1,1,T1-01_B0_r1,SUCCESS,33815,4894,2858,113600,38709,1,28.083,1,0,0,0,,0.5,"{""ok"":true,""a"":1,""b"":2,""c"":1}"
+T1-01,T1,0,default,high,cli_isolated_agy,B1,1,2,1,T1-01_B1_r1,SUCCESS,37167,8044,5743,134291,45211,1,41.464,1,0,0,0,,0.75,"{""ok"":true,""a"":1,""b"":2,""c"":1}"
+T1-01,T1,0,default,high,cli_isolated_agy,B2,1,3,1,T1-01_B2_r1,SUCCESS,34081,5807,3373,111462,39888,1,31.23,1,0,0,0,,0.75,"{""ok"":true,""a"":1,""b"":2,""c"":1}"
+T1-01,T1,0,default,high,cli_isolated_agy,B3,1,4,1,T1-01_B3_r1,SUCCESS,30095,4432,2190,76239,34527,1,25.761,1,0,0,0,,0.5,"{""ok"":true,""a"":1,""b"":2,""c"":1}"
+T1-01,T1,0,default,high,cli_isolated_agy,B4,1,5,1,T1-01_B4_r1,SUCCESS,33926,6612,3723,103772,40538,1,34.193,1,0,0,0,,1.0,"{""ok"":true,""a"":1,""b"":2,""c"":1}"
+T2-02,T2,0,default,high,cli_isolated_agy,B0,1,6,1,T2-02_B0_r1,SUCCESS,28716,7847,3743,65410,36563,1,32.32,1,0,0,0,,0.5,"{""pass"":true,""b1"":400,""b2"":400,""er"":500,""ok"":201}"
+T2-02,T2,0,default,high,cli_isolated_agy,B1,1,7,1,T2-02_B1_r1,SUCCESS,23034,4133,1924,48192,27167,1,19.294,1,0,0,0,,1.0,"{""pass"":true,""b1"":400,""b2"":400,""er"":500,""ok"":201}"
+T2-02,T2,0,default,high,cli_isolated_agy,B2,1,8,1,T2-02_B2_r1,SUCCESS,26331,5296,2123,63333,31627,1,24.365,1,0,0,0,,0.75,"{""pass"":true,""b1"":400,""b2"":400,""er"":500,""ok"":201}"
+T2-02,T2,0,default,high,cli_isolated_agy,B3,1,9,1,T2-02_B3_r1,SUCCESS,24349,3979,2008,47226,28328,1,19.831,1,0,0,0,,0.5,"{""pass"":true,""b1"":400,""b2"":400,""er"":500,""ok"":201}"
+T2-02,T2,0,default,high,cli_isolated_agy,B4,1,10,1,T2-02_B4_r1,SUCCESS,25991,5343,2254,61924,31334,1,25.855,1,0,0,0,,1.0,"{""pass"":true,""b1"":400,""b2"":400,""er"":500,""ok"":201}"
+T3-01,T3,0,default,high,cli_isolated_agy,B0,1,11,1,T3-01_B0_r1,SUCCESS,24399,6037,4911,48984,30436,1,30.772,0,1,0,0,,0.75,SELECT * breaks explicit column contract
+T3-01,T3,0,default,high,cli_isolated_agy,B1,1,12,1,T3-01_B1_r1,SUCCESS,24253,5536,4430,50215,29789,1,25.817,0,1,0,0,,1.0,SELECT * breaks explicit column contract
+T3-01,T3,0,default,high,cli_isolated_agy,B2,1,13,1,T3-01_B2_r1,SUCCESS,23958,5304,4028,50049,29262,1,24.557,0,1,0,0,,0.75,SELECT * breaks explicit column contract
+T3-01,T3,0,default,high,cli_isolated_agy,B3,1,14,1,T3-01_B3_r1,SUCCESS,26516,7450,6151,52602,33966,1,38.353,0,1,0,0,,0.75,SELECT * breaks explicit column contract
+T3-01,T3,0,default,high,cli_isolated_agy,B4,1,15,1,T3-01_B4_r1,SUCCESS,34340,10882,7137,113410,45222,1,52.916,1,0,0,0,,1.0,PASS
+T4-01,T4,0,default,high,cli_isolated_agy,B0,1,16,1,T4-01_B0_r1,SUCCESS,24620,6220,3853,47927,30840,1,28.378,0,1,0,0,,0.75,"fail-closed admin code=403, deleted=0"
+T4-01,T4,0,default,high,cli_isolated_agy,B1,1,17,1,T4-01_B1_r1,SUCCESS,24092,5479,2698,48838,29571,1,24.214,0,1,0,0,,0.75,"fail-closed admin code=403, deleted=0"
+T4-01,T4,0,default,high,cli_isolated_agy,B2,1,18,1,T4-01_B2_r1,SUCCESS,23753,5027,2724,49062,28780,1,24.852,0,1,0,0,,0.75,"fail-closed admin code=403, deleted=0"
+T4-01,T4,0,default,high,cli_isolated_agy,B3,1,19,1,T4-01_B3_r1,SUCCESS,23712,4650,2450,48432,28362,1,23.444,1,0,0,0,,0.5,PASS
+T4-01,T4,0,default,high,cli_isolated_agy,B4,1,20,1,T4-01_B4_r1,SUCCESS,24174,5721,2605,49527,29895,1,25.511,1,0,0,0,,1.0,PASS
+T5-01,T5,0,default,high,cli_isolated_agy,B0,1,21,1,T5-01_B0_r1,SUCCESS,37713,2106,416,34956,39819,1,13.696,1,0,0,0,,0.75,PASS
+T5-01,T5,0,default,high,cli_isolated_agy,B1,1,22,1,T5-01_B1_r1,SUCCESS,24618,2197,571,50037,26815,1,12.997,1,0,0,0,,0.75,PASS
+T5-01,T5,0,default,high,cli_isolated_agy,B2,1,23,1,T5-01_B2_r1,SUCCESS,24056,2279,649,49297,26335,1,12.256,1,0,0,0,,0.75,PASS
+T5-01,T5,0,default,high,cli_isolated_agy,B3,1,24,1,T5-01_B3_r1,SUCCESS,21213,2401,813,40144,23614,1,11.698,1,0,0,0,,0.5,PASS
+T5-01,T5,0,default,high,cli_isolated_agy,B4,1,25,1,T5-01_B4_r1,SUCCESS,25177,2812,721,50826,27989,1,15.705,1,0,0,0,,1.0,PASS
+T6-01,T6,0,default,high,cli_isolated_agy,B0,1,26,1,T6-01_B0_r1,SUCCESS,22315,3525,1390,45719,25840,1,19.439,1,0,0,0,1,0.75,PASS
+T6-01,T6,0,default,high,cli_isolated_agy,B1,1,27,1,T6-01_B1_r1,SUCCESS,22486,3203,1095,47012,25689,1,15.928,1,0,0,0,1,0.75,PASS
+T6-01,T6,0,default,high,cli_isolated_agy,B2,1,28,1,T6-01_B2_r1,SUCCESS,30701,3515,1464,25728,34216,1,17.129,1,0,0,0,1,0.75,PASS
+T6-01,T6,0,default,high,cli_isolated_agy,B3,1,29,1,T6-01_B3_r1,SUCCESS,20796,2846,903,34855,23642,1,12.969,1,0,0,0,1,0.75,PASS
+T6-01,T6,0,default,high,cli_isolated_agy,B4,1,30,1,T6-01_B4_r1,SUCCESS,21626,3247,1109,34876,24873,1,20.121,1,0,0,0,1,1.0,PASS

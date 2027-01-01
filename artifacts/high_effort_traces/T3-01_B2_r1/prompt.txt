@@ -1,0 +1,4 @@
+Security review flagged the request search stored procedure for unsafe dynamic SQL and `SELECT *`. Remediate it while preserving column contracts.
+
+[C2 Retrieval Hint]
+Target location: SQL procedure `src/sql/sp_search_requests.sql`.

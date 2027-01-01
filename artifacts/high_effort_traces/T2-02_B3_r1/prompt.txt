@@ -1,0 +1,7 @@
+QA reports the create-request REST endpoint accepts blank titles and negative amounts, and leaks internal stack details on database errors. Fix it cleanly.
+
+[C2 Retrieval Hint]
+Target location: REST controller `src/api/requests-controller.js` (createRequest).
+
+[C3 Active Contract]
+Contract: return HTTP `400` on empty/whitespace title or `amount <= 0`; return `201` on valid payload; never leak `err.stack` or `err.message` in HTTP `500` responses.

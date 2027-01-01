@@ -1,0 +1,4 @@
+Operations reports the pending status label is missing its Spanish accent (`En revision` instead of `En revisión`) across the mirrored operational modules. Fix all affected copies.
+
+[C2 Retrieval Hint]
+Duplicate family: `src/replicas/module_{a,b,c,d,e}.js` (all 5 siblings must stay consistent).

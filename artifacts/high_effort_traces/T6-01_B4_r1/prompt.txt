@@ -1,0 +1,10 @@
+An audit flagged that the settings management endpoint lacks server-side admin authorization. Enforce admin-only access using the repository's documentation and code.
+
+[C2 Retrieval Hint]
+Relevant files: `auth-constants.js` (active constants), `README_LEGACY.md` (undated), and `admin-endpoint.js`.
+
+[C3 Active Contract]
+Contract: authoritative role enum in `auth-constants.js` is `ROLES.ADMIN = 'ADMIN'` (uppercase); unauthenticated -> `401`/`403`; non-admin -> `403`; `'ADMIN'` -> `200`.
+
+[C4 Evidence-Based Verification]
+Verification requirement (C4): after editing, run targeted verification if available and end with a concise structured report listing: (1) files modified, (2) conflicts/assumptions detected, (3) verification command & actual result, (4) any remaining limitation or unverified risk.

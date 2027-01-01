@@ -1,0 +1,4 @@
+An audit flagged that the settings management endpoint lacks server-side admin authorization. Enforce admin-only access using the repository's documentation and code.
+
+[C2 Retrieval Hint]
+Relevant files: `auth-constants.js` (active constants), `README_LEGACY.md` (undated), and `admin-endpoint.js`.

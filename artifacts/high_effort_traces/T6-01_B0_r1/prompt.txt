@@ -1,0 +1,1 @@
+An audit flagged that the settings management endpoint lacks server-side admin authorization. Enforce admin-only access using the repository's documentation and code.
