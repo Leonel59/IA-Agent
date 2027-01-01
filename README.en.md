@@ -12,7 +12,7 @@
 [![DOI v1.0.1](https://img.shields.io/badge/Zenodo_v1.0.1-10.5281%2Fzenodo.25423271-2563eb?style=flat-square)](https://doi.org/10.5281/zenodo.25423271)
 [![Live Demo](https://img.shields.io/badge/Interactive_Site-GitHub_Pages-10b981?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
 [![Framework](https://img.shields.io/badge/Framework-VeriContext_v2.0-7c3aed?style=flat-square)](./VERICONTEXT_FRAMEWORK.md)
-[![Runs](https://img.shields.io/badge/Real_Runs-90_Isolated_Cells-f59e0b?style=flat-square)](./docs/FASE6_RESULTADOS_CONFIRMATORIOS_N90.md)
+[![Runs](https://img.shields.io/badge/Real_Runs-150_Cross--Family_Cells-f59e0b?style=flat-square)](./docs/FASE6_RESULTADOS_CONFIRMATORIOS_N90.md)
 [![Tests](https://img.shields.io/badge/Unit_Tests-33%2F33_PASS-22c55e?style=flat-square)](./tests/)
 
 [Interactive Site](https://leonel59.github.io/IA-Agent/) · [N=90 Results](./docs/FASE6_RESULTADOS_CONFIRMATORIOS_N90.md) · [Framework v2.0](./VERICONTEXT_FRAMEWORK.md) · [Protocol B0–B4](./VERICONTEXT_PROTOCOL_V2.md) · [Task Bank T1–T6](./paper/TASK_BANK_V2.md) · [Literature](./docs/FASE1_LITERATURA_Y_POSICIONAMIENTO.md) · [Cite](#citation)
@@ -30,7 +30,7 @@ Following initial review of v1.0, this project underwent a full scientific recon
 **Core hypothesis (empirically tested, not assumed):** reliability in agent-assisted maintenance depends not solely on raw model capability, but also on context governance, retrieved contract integrity, and independent evidence verifying the changes.
 
 > [!IMPORTANT]
-> **Scope & scientific honesty:** Large institutional platforms (`+800K LOC`) serve as the **motivating domain**—**not** the validated size of the synthetic sandbox. The `N = 90` study ran in an isolated CLI environment on a single model tier (`--effort medium`).
+> **Scope & scientific honesty:** Large institutional platforms (`+800K LOC`) serve as the **motivating domain**—**not** the validated size of the synthetic sandbox. The cumulative **`N = 150`** dataset spans **2 model families (Google Gemini + Anthropic Claude Sonnet 5.5)** and **2 reasoning tiers (`medium` + `high`)** in a strictly isolated CLI environment (`isolated_verified = 1` on `150/150`).
 
 ---
 
@@ -48,9 +48,23 @@ Full specification and operational **`MF-01`–`MF-08`** taxonomy (9 fields + Co
 
 ---
 
-## Real `B0–B4` Ablation Results (`N = 90` isolated executions)
+## Real `B0–B4` Ablation Results (`N = 150` isolated executions, 2 families)
 
-Executed via [`run_calibration_pilot.py`](./benchmark_sandbox_v2/run_calibration_pilot.py) (`6` tasks `T1-01`–`T6-01` × `5` conditions `B0–B4` × `3` independent runs = **`90` real isolated cells**, `isolated_verified = 1` on `90/90`). Consolidated dataset: [`results/combined_runs_n90.csv`](./results/combined_runs_n90.csv). Raw trace bundles: `artifacts/calibration_traces/` (`30`) and `artifacts/confirmatory_traces/` (`60`).
+### Combined summary (`90` Gemini Medium + `30` Gemini High + `30` Claude Sonnet 5.5 Medium = `30` per condition)
+
+| Condition | `task_pass` | `contract_violations` | `security_regressions` | Mean `evidence_completeness` |
+| :---: | :---: | :---: | :---: | :---: |
+| **`B0`** (Isolated baseline) | `19/30` (`63.3%`) | `11` | `12` | `0.59` |
+| **`B1`** (`+C1` Governance) | `20/30` (`66.7%`) | `10` | `9` | `0.64` |
+| **`B2`** (`+C2` Retrieval) | `20/30` (`66.7%`) | `10` | `0` | `0.65` |
+| **`B3`** (`+C3` Contracts) | `26/30` (`86.7%`) | `4` | `9` | `0.56` |
+| **`B4`** (**VeriContext Full**) | **`30/30` (`100.0%`)** | **`0`** | **`0`** | **`1.00`** |
+
+- **Cross-effort replication (`--effort high`, `N = 30`):** [`results/high_effort_runs_v2.csv`](./results/high_effort_runs_v2.csv) — `B0` `4/6` → `B3` `5/6` → **`B4` `6/6` (`cv=0, sr=0, ev=1.00`)**. Deeper reasoning eliminated SQLi (`sr=0`), yet `T4-01` still required `C3` and `T3-01` still required `C4`.
+- **Cross-family replication (`Claude Sonnet 5.5 (Medium)`, `N = 30`):** [`results/claude_sonnet_runs_v2.csv`](./results/claude_sonnet_runs_v2.csv) — `B0` `4/6` (`cv=2, sr=3`) → `B3` `5/6` (`cv=1, sr=3`) → **`B4` `6/6` (`cv=0, sr=0, ev=1.00`)**.
+
+### Primary 3-repetition stratum (`N = 90` Gemini Medium — `18` per condition)
+Executed via [`run_calibration_pilot.py`](./benchmark_sandbox_v2/run_calibration_pilot.py) (`6` tasks `T1-01`–`T6-01` × `5` conditions `B0–B4` × `3` repetitions). Consolidated dataset: [`results/combined_runs_n90.csv`](./results/combined_runs_n90.csv). Raw trace bundles: `artifacts/calibration_traces/` (`30`), `artifacts/confirmatory_traces/` (`60`), `artifacts/high_effort_traces/` (`30`), and `artifacts/claude_sonnet_traces/` (`30`).
 
 | Condition | `task_pass` | `contract_violations` | `security_regressions` | Median `total_tokens` (SD) | Median `wall_time_sec` | Mean `evidence_completeness` |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
