@@ -188,7 +188,6 @@
         <a href="#ablation" data-i18n="nav_abl">Ablación B0–B4</a>
         <a href="#taxonomy" data-i18n="nav_tax">Taxonomía MF</a>
         <a href="#evidence" data-i18n="nav_ev">Evidencia</a>
-        <a href="#roadmap" data-i18n="nav_road">Fases</a>
       </nav>
       <div class="controls">
         <button class="btn" id="langBtn" type="button" aria-label="Toggle language">EN</button>
@@ -314,32 +313,6 @@
       </div>
     </section>
 
-    <section id="roadmap">
-      <h2 data-i18n="road_title">Hoja de Ruta por Fases</h2>
-      <p class="sub" data-i18n="road_sub">Reconstrucción científica ejecutada con puertas de calidad, pruebas unitarias y verificación forense.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Fase</th>
-              <th>Entregable principal</th>
-              <th>Estado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Fase 0</strong></td><td>Auditoría quirúrgica y congelamiento SHA-256 de línea base v1.0 (<code>docs/FASE0_AUDITORIA_QUIRURGICA.md</code>)</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 1</strong></td><td>Matriz de literatura, brecha científica, RQ1–RQ4, H1–H4 y 31 referencias BibTeX verificadas</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 2</strong></td><td><code>VERICONTEXT_FRAMEWORK.md</code> (A1–A5, E1–E5, taxonomía MF-01–MF-08 y protocolo κ)</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 3</strong></td><td><code>VERICONTEXT_PROTOCOL_V2.md</code> (B0–B4), <code>TASK_BANK_V2.md</code> (T1–T6 + 4 controles) y esquema CSV v2</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 4</strong></td><td><code>verify_v2.py</code>, <code>analyze_results_v2.py</code>, suite <code>tests/</code> (33/33 PASS), LICENSE/CONTRIBUTING/SECURITY, READMEs e <code>index.html</code></td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 5</strong></td><td>Potencia/aislamiento, fixtures <code>T6</code>, Cohen's κ y piloto real de 30 celdas (<code>docs/FASE5_RESULTADOS_PILOTO_REAL.md</code>)</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 6</strong></td><td>Replicación confirmatoria N = 90 real aislada, Holm-Bonferroni y forense (<code>docs/FASE6_RESULTADOS_CONFIRMATORIOS_N90.md</code>)</td><td class="status-done">✓ Completada</td></tr>
-            <tr><td><strong>Fase 7</strong></td><td>Doble clasificación ciega humana (Cohen's κ) sobre las trazas N = 90</td><td class="status-next">Pendiente</td></tr>
-            <tr><td><strong>Fase 8</strong></td><td>Manuscrito VeriContext v2.0 (12 secciones) y paquete de reproducibilidad</td><td class="status-next">Pendiente</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -388,7 +361,7 @@
 
     const I18N = {
       es: {
-        nav_arch: "Arquitectura", nav_abl: "Ablación B0–B4", nav_tax: "Taxonomía MF", nav_ev: "Evidencia", nav_road: "Fases",
+        nav_arch: "Arquitectura", nav_abl: "Ablación B0–B4", nav_tax: "Taxonomía MF", nav_ev: "Evidencia",
         eyebrow: "VeriContext v2.0 · Verifiable Context Governance",
         hero_title: 'Beyond Prompt Engineering:<br /><span class="grad">Verifiable Context Governance</span>',
         hero_lead: "Marco científico y protocolo experimental para gobernar, recuperar, restringir y verificar el contexto de agentes de programación durante mantenimiento de software complejo. No asumimos superioridad sin evidencia: la sometemos a ablación B0–B4, separación de contratos/seguridad y trazabilidad reproducible.",
@@ -407,16 +380,14 @@
         abl_sub: "Compara qué capas están activas en cada condición para aislar el aporte real —o sobrecosto— de cada mecanismo.",
         tax_title: "Taxonomía Operacional (MF-01 – MF-08)",
         tax_sub: "Cada modo de fallo incluye definición, disparador, detección, criterio binario, ejemplo/contraejemplo y regla de desempate.",
-        ev_title: "Transparencia Empírica y Piloto Congelado v1.0",
-        ev_sub: "No ocultamos resultados nulos ni negativos. El piloto histórico v1.0 permanece inmutable con checksums SHA-256 verificados.",
-        ev_note: "<strong>Alcance científico honesto:</strong> Los sistemas institucionales con <code>+800K LOC</code> motivan esta investigación, pero no representan la escala del sandbox sintético validado en v1.0. La fase confirmatoria v2.0 justificará <code>N</code> mediante análisis de potencia (Fase 5).",
-        ev_p1: "Baseline alcanzó <strong>12/12 (100.0%)</strong> e IA-Agent <strong>11/12 (91.7%)</strong>, McNemar exacto <code>p = 1.000</code>. Se detectó un posible efecto techo y falta de telemetría de tokens en v1.0.",
-        ev_p2: "El único fallo protegió <code>401/403</code> pero bloqueó admins legítimos (<em>fail-closed</em>). En v2.0 se separa explícitamente como <code>contract_violations</code> frente a <code>security_regressions</code> (<em>fail-open</em>).",
-        road_title: "Hoja de Ruta por Fases",
-        road_sub: "Reconstrucción científica ejecutada con puertas de calidad, pruebas unitarias y verificación forense."
+        ev_title: "Resultados Reales de Ablación (N = 90) y Replicaciones (N = 150)",
+        ev_sub: "Datos 100 % reales en CLI aislada (Gemini Medium, Gemini High y Claude Sonnet 5.5; CSV crudos intactos).",
+        ev_note: "<strong>Alcance científico honesto:</strong> Los sistemas con <code>+800K LOC</code> motivan la investigación, no la escala del sandbox sintético. Reportamos tanto <code>p_raw</code> como <code>p_holm</code> sin <em>p-hacking</em>.",
+        ev_p1: "<code>evidence_completeness</code>: <strong>p_holm = 0.00034</strong> (δ = +1.000). Señales en <code>task_pass</code> (<code>p_raw = 0.0156</code>, <code>p_holm = 0.594</code>), <code>contract_violations</code> (<code>p_raw = 0.0156</code>) e <code>input_tokens</code> (<code>p_raw = 0.0075</code>, δ = -0.383).",
+        ev_p2: "En <code>T4-01</code> (RBAC), <code>B0–B2</code> aprobaron <strong>0/3 (fail-closed)</strong> y <code>B3–B4</code> <strong>3/3</strong>. En <code>T3-01</code> (SQL), <code>B3</code> salió prematuramente en <code>r2/r3</code> (<code>MF-08</code>), mientras <code>B4</code> aprobó <strong>3/3</strong>."
       },
       en: {
-        nav_arch: "Architecture", nav_abl: "B0–B4 Ablation", nav_tax: "MF Taxonomy", nav_ev: "Evidence", nav_road: "Phases",
+        nav_arch: "Architecture", nav_abl: "B0–B4 Ablation", nav_tax: "MF Taxonomy", nav_ev: "Evidence",
         eyebrow: "VeriContext v2.0 · Verifiable Context Governance",
         hero_title: 'Beyond Prompt Engineering:<br /><span class="grad">Verifiable Context Governance</span>',
         hero_lead: "A scientific framework and experimental protocol to govern, retrieve, constrain, and verify the context used by coding agents in complex software maintenance. We do not assume superiority without evidence: we test it through B0–B4 ablation, contract/security separation, and reproducible traceability.",
@@ -439,9 +410,7 @@
         ev_sub: "100% real isolated CLI runs (6 tasks × 5 conditions × 3 repetitions; raw CSVs untouched, null results reported).",
         ev_note: "<strong>Honest scientific scope:</strong> Large institutional platforms (<code>+800K LOC</code>) motivate this research, not the synthetic sandbox size. We report both <code>p_raw</code> and <code>p_holm</code> without <em>p-hacking</em>.",
         ev_p1: "<code>evidence_completeness</code>: <strong>p_holm = 0.00034</strong> (δ = +1.000). Strong raw signals on <code>task_pass</code> (<code>p_raw = 0.0156</code>, <code>p_holm = 0.594</code>), <code>contract_violations</code> (<code>p_raw = 0.0156</code>), and <code>input_tokens</code> (<code>p_raw = 0.0075</code>, δ = -0.383).",
-        ev_p2: "On <code>T4-01</code> (RBAC), <code>B0–B2</code> failed <strong>0/3 (fail-closed)</strong> while <code>B3–B4</code> passed <strong>3/3</strong>. On <code>T3-01</code> (SQL), <code>B3</code> exited prematurely in <code>r2/r3</code> (<code>MF-08</code>), while <code>B4</code> passed <strong>3/3</strong>.",
-        road_title: "Phased Reconstruction Roadmap",
-        road_sub: "Scientific reconstruction executed with quality gates, unit tests, and forensic verification."
+        ev_p2: "On <code>T4-01</code> (RBAC), <code>B0–B2</code> passed <strong>0/3 (fail-closed)</strong> while <code>B3–B4</code> passed <strong>3/3</strong>. On <code>T3-01</code> (SQL), <code>B3</code> exited prematurely in <code>r2/r3</code> (<code>MF-08</code>), while <code>B4</code> passed <strong>3/3</strong>."
       }
     };
 
