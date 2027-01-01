@@ -349,12 +349,13 @@ def run_cell(
             "--output-format", "json",
             "--mode", "accept-edits",
             "--dangerously-skip-permissions",
-            "--effort", effort,
             "--print-timeout", f"{timeout_sec}s",
             "--no-server",
         ]
         if model:
             cmd.extend(["--model", model])
+        if effort and not (model and "(" in model):
+            cmd.extend(["--effort", effort])
 
         t0 = time.monotonic()
         proc = subprocess.run(

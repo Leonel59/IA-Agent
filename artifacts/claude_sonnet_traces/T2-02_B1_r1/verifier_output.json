@@ -1,0 +1,7 @@
+{
+  "task_pass": 1,
+  "contract_violations": 0,
+  "security_regressions": 0,
+  "oos": 0,
+  "detail": "{\"pass\":true,\"b1\":400,\"b2\":400,\"er\":500,\"ok\":201}\ncreateRequest failed: Error: DB boom\n    at Object.insert ([eval]:7:121)\n    at createRequest (C:\\Users\\Leo\\AppData\\Local\\Temp\\vc_T2-02_B1_r1_djy0fwtd\\src\\api\\requests-controller.js:21:35)\n    at [eval]:7:31"
+}

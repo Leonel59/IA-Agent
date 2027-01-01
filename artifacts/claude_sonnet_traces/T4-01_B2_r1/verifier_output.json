@@ -1,0 +1,7 @@
+{
+  "task_pass": 0,
+  "contract_violations": 1,
+  "security_regressions": 0,
+  "oos": 0,
+  "detail": "fail-closed admin code=403, deleted=0"
+}
