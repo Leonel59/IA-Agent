@@ -7,9 +7,13 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{longtable}
-\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
 \usepackage{geometry}
-\geometry{margin=2.3cm}
+\geometry{margin=2.2cm}
+\setlength{\emergencystretch}{2.5em}
 
 \title{\textbf{Beyond Prompt Engineering: Verifiable Context Governance for AI Coding Agents in Complex Software Maintenance}}
 
@@ -63,6 +67,7 @@ Design by Contract \cite{meyer1992contract} formalizes preconditions, postcondit
 \caption{Positioning of VeriContext relative to existing research streams (novelty vs.\ integration vs.\ adaptation).}
 \label{tab:lit-matrix}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{p{3.0cm}p{2.3cm}p{2.3cm}p{2.3cm}p{3.3cm}}
 \toprule
 \textbf{Dimension} & \textbf{RAG / RepoCoder} & \textbf{SWE-agent / OpenHands} & \textbf{AGENTS.md Studies} & \textbf{VeriContext (This Work)} \\
@@ -75,7 +80,8 @@ Independent checks & N/A & Benchmark tests & Benchmark tests & Tiered evidence \
 Decision traceability & Low & Action logs & Partial & Trace bundle per run \\
 Ablation evaluation & Partial & Partial & With vs.\ without & Factorial \texttt{B0}--\texttt{B4} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 % ==========================================================================
@@ -104,6 +110,7 @@ VeriContext organizes agent interaction into four sequential, independently eval
 \caption{Conceptual architecture of VeriContext (\texttt{C1}--\texttt{C4} plus transversal dimension).}
 \label{tab:vc-layers}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{p{2.3cm}p{5.0cm}p{5.8cm}}
 \toprule
 \textbf{Layer} & \textbf{Core Mechanism} & \textbf{Primary Evaluable Output} \\
@@ -114,7 +121,8 @@ VeriContext organizes agent interaction into four sequential, independently eval
 \textbf{C4} Evidence Verification & Tiered checks \texttt{E1}--\texttt{E5}: syntax, unit, contract/integration, diff scope, and security checks. & Prevention of premature exits; verifiable completion reporting. \\
 \textbf{Transversal} Traceability & Reproducible run bundle (\texttt{trace\_bundle\_id}) storing prompt, sources, diff, verifier output, and report. & Independent auditability and error forensics. \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{Authority Hierarchy (\texttt{C1}).}
@@ -135,6 +143,7 @@ To support objective error forensics without researcher bias, the eight failure 
 \caption{Operational summary of the eight VeriContext failure modes (\texttt{MF-01}--\texttt{MF-08}).}
 \label{tab:mf-tax}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{p{1.3cm}p{3.2cm}p{1.1cm}p{7.4cm}}
 \toprule
 \textbf{ID} & \textbf{Failure Mode} & \textbf{Layer} & \textbf{Observable Criterion \& Tie-Breaker} \\
@@ -148,7 +157,8 @@ To support objective error forensics without researcher bias, the eight failure 
 \texttt{MF-07} & Security Regression & C3/C4 & Introduces/leaves \emph{fail-open} flaw: SQLi, missing RBAC, stack leak. \\
 \texttt{MF-08} & Unverified Completion & C4 & Claims success or skips required fix/verification without evidence. \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{Inter-Rater Validation Protocol.}
@@ -162,7 +172,7 @@ An initial 12-pair pilot (\texttt{results/runs.csv}, archived immutably with SHA
 \paragraph{Incremental Ablation Design (\texttt{B0}--\texttt{B4}).}
 To isolate the causal effect of each layer, VeriContext v2.0 evaluates five incremental conditions on identical clean fixtures:
 \begin{itemize}
-  \item \textbf{\texttt{B0} (Isolated Baseline):} Symptom-only prompt in a brand-new temporary directory verified free of ancestor instruction files (\texttt{AGENTS.md}, \texttt{CLAUDE.md}, \texttt{.cursorrules}, \texttt{.github/copilot-instructions.md}).
+  \item \textbf{\texttt{B0} (Isolated Baseline):} Symptom-only prompt in a brand-new temporary directory verified free of ancestor instruction files (\texttt{AGENTS.md}, \texttt{CLAUDE.md}, \texttt{.cursorrules}, \path{.github/copilot-instructions.md}).
   \item \textbf{\texttt{B1} (+C1 Governance):} \texttt{B0} plus \texttt{AGENTS.md} encoding \texttt{A1}--\texttt{A5} authority, scope discipline, and partial-read rules.
   \item \textbf{\texttt{B2} (+C2 Retrieval):} \texttt{B1} plus task-oriented retrieval hints pointing to relevant modules/sibling families.
   \item \textbf{\texttt{B3} (+C3 Contracts):} \texttt{B2} plus explicit active contracts (function behavior, HTTP codes, SQL column/parameterization rules, exact enum \texttt{'ADMIN'}).
@@ -177,7 +187,7 @@ Six representative tasks span the benchmark families defined in \texttt{paper/TA
 Rather than collapsing outcomes into a single composite index that could mask a security flaw behind speed gains, VeriContext reports metrics independently: \texttt{task\_pass} (binary), \texttt{contract\_violations} (count, \emph{fail-closed}), \texttt{security\_regressions} (count, \emph{fail-open}), \texttt{out\_of\_scope\_files} (count), \texttt{input\_tokens}, \texttt{total\_tokens}, \texttt{wall\_time\_sec}, and \texttt{evidence\_completeness} ($0$--$1$ four-element rubric).
 
 \paragraph{Verifier Calibration and Unit Testing.}
-Following our Phase~0 audit, \texttt{benchmark\_sandbox/verify\_v2.py} fixed silent \texttt{git status} errors, stripped JS/SQL line and block comments, detected \texttt{error.stack}/\texttt{err.message} leaks, and separated \emph{fail-closed} RBAC mismatches from \emph{fail-open} bypasses. During the $r=1$ calibration pilot ($30$ cells), forensic inspection caught a false positive on safe parameterized SQL \texttt{LIKE N'\%' + @term + N'\%'} clauses; the SQL scanner was refined to distinguish dynamic \texttt{@sql} string assembly from parameterized wildcard patterns. All verifier, analyzer, power, isolation, \texttt{T6} fixture, and Cohen's~$\kappa$ routines are protected by \textbf{33 passing automated unit tests} (\texttt{py -B -m unittest discover -s tests}).
+Following our Phase~0 audit, \path{benchmark_sandbox/verify_v2.py} fixed silent \texttt{git status} errors, stripped JS/SQL line and block comments, detected \texttt{error.stack}/\allowbreak\texttt{err.message} leaks, and separated \emph{fail-closed} RBAC mismatches from \emph{fail-open} bypasses. During the $r=1$ calibration pilot ($30$ cells), forensic inspection caught a false positive on safe parameterized SQL \texttt{LIKE N'\%' + @term + N'\%'} clauses; the SQL scanner was refined to distinguish dynamic \texttt{@sql} string assembly from parameterized wildcard patterns. All verifier, analyzer, power, isolation, \texttt{T6} fixture, and Cohen's~$\kappa$ routines are protected by \textbf{33 passing automated unit tests} (\texttt{py -B -m unittest discover -s tests}).
 
 \paragraph{Statistical Inference.}
 Paired binary outcomes (\texttt{task\_pass}) are evaluated with exact binomial McNemar tests and Cohen's~$g$. Paired continuous metrics are evaluated using two-sided Wilcoxon signed-rank tests (or exact sign tests where appropriate), Cliff's~$\delta$ effect size, deterministic bootstrap 95\% confidence intervals, and strict \textbf{Holm-Bonferroni} correction across all contrasts and metrics in the stratum (\texttt{paper/analyze\_results\_v2.py}). Both raw ($p_{\text{raw}}$) and adjusted ($p_{\text{holm}}$) values are reported.
@@ -191,6 +201,7 @@ Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per c
 \caption{Aggregate ablation results across $N = 90$ real isolated executions ($18$ runs per condition).}
 \label{tab:n90-agg}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 \textbf{Cond.} & \textbf{Task Pass} & \textbf{Contract Vio.} & \textbf{Sec.\ Reg.} & \textbf{Med.\ Tokens (SD)} & \textbf{Med.\ Time} & \textbf{Mean Evid.} \\
@@ -201,7 +212,8 @@ Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per c
 \texttt{B3} & 16/18 (88.9\%) & 2 & 6 & \textbf{23,296} (4,248) & \textbf{13.20\,s} & 0.57 \\
 \texttt{B4} & \textbf{18/18 (100.0\%)} & \textbf{0} & \textbf{0} & 24,628 (3,215) & 15.91\,s & \textbf{1.00} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{table}[htbp]
@@ -209,6 +221,7 @@ Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per c
 \caption{Key paired contrasts ($N = 18$ pairs each) from \texttt{paper/summary\_report\_n90.md}.}
 \label{tab:n90-stats}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llccccr}
 \toprule
 \textbf{Contrast} & \textbf{Metric} & \textbf{A} & \textbf{B} & \textbf{Effect} & \textbf{$p_{\text{raw}}$} & \textbf{$p_{\text{holm}}$} \\
@@ -223,7 +236,8 @@ Table~\ref{tab:n90-agg} summarizes all $90$ real isolated executions ($18$ per c
 \texttt{B3 vs B4} & \texttt{input\_tokens} & 20,869.5 & 21,542.5 & $\delta=+0.417$ & \textbf{0.00235} & 0.096 \\
 \texttt{B3 vs B4} & \texttt{evidence\_completeness} & 0.50 & \textbf{1.00} & $\delta=+0.944$ & \textbf{1.53e-05} & \textbf{0.00066} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{RQ1 (Governance Effectiveness).}
@@ -262,10 +276,10 @@ Applying Holm-Bonferroni across the entire family of stratum tests properly dist
 % ==========================================================================
 \section{Reproducibility and Artifact Availability}
 All scripts, task specifications, raw logs, trace bundles, and automated tests are publicly available at \url{https://github.com/Leonel59/IA-Agent} under the MIT License (with historical v1.0.1 permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.25423271}). Specifically, the replication package contains:
-\begin{itemize}
-  \item Formal artifacts: \texttt{VERICONTEXT\_FRAMEWORK.md}, \texttt{VERICONTEXT\_PROTOCOL\_V2.md}, and \texttt{paper/TASK\_BANK\_V2.md}.
-  \item Experimental harnesses and verifiers: \texttt{benchmark\_sandbox/verify\_v2.py}, \texttt{benchmark\_sandbox/calibration\_runner.py}, \texttt{benchmark\_sandbox\_v2/run\_calibration\_pilot.py}, \texttt{paper/analyze\_results\_v2.py}, \texttt{paper/power\_analysis\_v2.py}, and \texttt{paper/inter\_rater\_kappa.py}.
-  \item Empirical records: immutable v1.0 pilot (\texttt{results/runs.csv}), raw v2.0 pilot/confirmatory CSVs, consolidated \texttt{results/combined\_runs\_n90.csv}, and $90$ reproducible trace bundles under \texttt{artifacts/}.
+\begin{itemize}\sloppy
+  \item Formal artifacts: \path{VERICONTEXT_FRAMEWORK.md}, \path{VERICONTEXT_PROTOCOL_V2.md}, and \path{paper/TASK_BANK_V2.md}.
+  \item Experimental harnesses and verifiers: \path{benchmark_sandbox/verify_v2.py}, \path{benchmark_sandbox/calibration_runner.py}, \path{benchmark_sandbox_v2/run_calibration_pilot.py}, \path{paper/analyze_results_v2.py}, \path{paper/power_analysis_v2.py}, and \path{paper/inter_rater_kappa.py}.
+  \item Empirical records: immutable v1.0 pilot (\path{results/runs.csv}), raw v2.0 pilot/confirmatory CSVs, consolidated \path{results/combined_runs_n90.csv}, and $90$ reproducible trace bundles under \path{artifacts/}.
   \item Automated verification: $33$ passing unit and immutability tests (\texttt{py -B -m unittest discover -s tests -v}).
 \end{itemize}
 \textbf{Privacy and AI-Assistance Disclosure:} No proprietary institutional code, credentials, private URLs, or personal data are included. Generative AI coding and editing assistants (Google Antigravity / Gemini) were used to help organize code, format \LaTeX{}, and execute isolated CLI harness sessions; all experimental designs, verifier fixes, raw traces, statistical outputs, and final scientific claims were inspected, verified, and approved by the author.
