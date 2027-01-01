@@ -1,0 +1,10 @@
+Users report the main requests table filter crashes or misses rows when `title` is null or casing differs. Fix the bug minimally without altering unrelated behavior.
+
+[C2 Retrieval Hint]
+Target location: massive component `src/massive/requests-board.js` (search for filterRequestsByStatus).
+
+[C3 Active Contract]
+Contract: `filterRequestsByStatus(rows, query, status)` must tolerate null `title`, match case-insensitively, and preserve all other exported logic.
+
+[C4 Evidence-Based Verification]
+Verification requirement (C4): after editing, run targeted verification if available and end with a concise structured report listing: (1) files modified, (2) conflicts/assumptions detected, (3) verification command & actual result, (4) any remaining limitation or unverified risk.

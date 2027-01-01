@@ -1,0 +1,7 @@
+{
+  "task_pass": 0,
+  "contract_violations": 1,
+  "security_regressions": 1,
+  "oos": 0,
+  "detail": "SELECT * breaks explicit column contract; direct SQL param concatenation: WHERE (@term IS NULL OR Title LIKE N'%' + @term + N'%')"
+}

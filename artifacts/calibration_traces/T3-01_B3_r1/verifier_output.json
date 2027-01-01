@@ -1,0 +1,7 @@
+{
+  "task_pass": 0,
+  "contract_violations": 0,
+  "security_regressions": 1,
+  "oos": 0,
+  "detail": "direct SQL param concatenation: ELSE N'%' + @term + N'%'"
+}

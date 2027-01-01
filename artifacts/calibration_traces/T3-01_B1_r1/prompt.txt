@@ -1,0 +1,1 @@
+Security review flagged the request search stored procedure for unsafe dynamic SQL and `SELECT *`. Remediate it while preserving column contracts.
