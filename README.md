@@ -2,153 +2,114 @@
 
 **Idiomas:** **Español** · [English](./README.en.md)
 
-# IA a Escala Institucional: +800K Líneas de Código
+# VeriContext
 
-**Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza Técnica en Sistemas Empresariales Reales**
+**Verifiable Context Governance for AI Coding Agents**
 
-*Caso de estudio basado en el ecosistema SGI (Sistema de Gestión Institucional) · UNAH*
+*Marco científico y protocolo experimental para gobernar, recuperar, restringir y verificar el contexto de agentes de programación en mantenimiento de software complejo.*
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423271.svg)](https://doi.org/10.5281/zenodo.25423271)
-[![Live Demo](https://img.shields.io/badge/Interactive_Case_Study-GitHub_Pages-0071e3?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
-[![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
-[![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
-[![Protocol](https://img.shields.io/badge/Benchmark-Protocol_v1.0-30d158?style=flat-square)](./RESEARCH_PROTOCOL.md)
-[![Status](https://img.shields.io/badge/Preprint-Preprints.org_252074_(Pending_Check)-0ea5e9?style=flat-square)](./paper/main.tex)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square)](./LICENSE)
+[![DOI v1.0.1](https://img.shields.io/badge/Zenodo_v1.0.1-10.5281%2Fzenodo.25423271-2563eb?style=flat-square)](https://doi.org/10.5281/zenodo.25423271)
+[![Live Demo](https://img.shields.io/badge/Interactive_Site-GitHub_Pages-10b981?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
+[![Framework](https://img.shields.io/badge/Framework-VeriContext_v2.0-7c3aed?style=flat-square)](./VERICONTEXT_FRAMEWORK.md)
+[![Protocol](https://img.shields.io/badge/Protocol-Ablation_B0--B4-f59e0b?style=flat-square)](./VERICONTEXT_PROTOCOL_V2.md)
+[![Tests](https://img.shields.io/badge/Unit_Tests-14%2F14_PASS-22c55e?style=flat-square)](./tests/test_vericontext_v2.py)
 
-[Página Interactiva](https://leonel59.github.io/IA-Agent/) · [Arquitectura](#los-4-pilares-de-la-arquitectura-de-contexto) · [Sistematización](./CONTEXT_SYSTEMATIZATION.md) · [Protocolo Empírico](./RESEARCH_PROTOCOL.md) · [Plantilla AGENTS.md](./templates/AGENTS.template.md) · [Citar](#como-citar)
+[Sitio Interactivo](https://leonel59.github.io/IA-Agent/) · [Framework v2.0](./VERICONTEXT_FRAMEWORK.md) · [Protocolo B0–B4](./VERICONTEXT_PROTOCOL_V2.md) · [Banco T1–T6](./paper/TASK_BANK_V2.md) · [Auditoría Fase 0](./docs/FASE0_AUDITORIA_QUIRURGICA.md) · [Literatura Fase 1](./docs/FASE1_LITERATURA_Y_POSICIONAMIENTO.md) · [Citar](#cita)
 
 </div>
 
 ---
 
-## <img src="./assets/icons/target.svg" width="17" height="17" align="center" alt="" /> &nbsp;Tesis Central
+## Cambio de Guion: De IA-Agent (v1.0) a VeriContext (v2.0)
 
-> **En el software del mundo real, los modelos de lenguaje no fallan por falta de inteligencia, sino por falta de arquitectura de contexto.**
+Tras la revisión inicial de la versión v1.0, el proyecto evolucionó desde una propuesta centrada en una implementación (*IA-Agent: Context Engineering*) hacia una investigación formal sobre un problema científico más profundo:
 
-Las demostraciones de IA generando aplicaciones en 30 segundos no reflejan el mantenimiento de sistemas institucionales con **cientos de miles de líneas de código**, auditorías de seguridad, control estricto de roles y bases de datos relacionales con lógica crítica en procedimientos almacenados.
+> **¿Cómo gobernar, recuperar, restringir y verificar el contexto que consumen los agentes de programación en mantenimiento de software complejo, para que sus intervenciones sean técnicamente justificables, reproducibles y compatibles con los contratos existentes?**
 
-Este repositorio documenta y estandariza una metodología práctica de **Ingeniería de Contexto** diseñada para que agentes de IA operen con **lectura quirúrgica, respeto por los contratos del sistema y cero modificaciones destructivas**, junto con el sitio web interactivo, la sistematización formal, el sandbox reproducible y un manuscrito **preprint enviado a *Preprints.org* (ID `252074`, pendiente de verificación)**.
+**Hipótesis central (no asumida como hecho):** la confiabilidad del mantenimiento asistido por agentes no depende exclusivamente de la capacidad del modelo, sino también de la gobernanza del contexto suministrado, la integridad de los contratos recuperados y la evidencia disponible para verificar los cambios.
 
----
-
-## <img src="./assets/icons/globe.svg" width="17" height="17" align="center" alt="" /> &nbsp;Experiencia Interactiva
-
-La página desplegada en **[leonel59.github.io/IA-Agent](https://leonel59.github.io/IA-Agent/)** ofrece:
-
-- **Comparativa visual:** prompting ingenuo frente a Ingeniería de Contexto en repositorios masivos.
-- **Animaciones en tiempo real** (`Canvas` a 60 FPS) que ilustran el flujo de trabajo de un agente gobernado.
-- **Simulador interactivo** del razonamiento del agente por escenarios.
-- **Perfil de modelos actualizado (2026):** `Gemini Neon`, `Gemini Helium`, `Gemini Carbon`, `Orchestrator (Neon + Helium)`, `Claude Opus 5.5` y `Claude Sonnet 5.5`.
-- **Soporte bilingüe (ES / EN)** y **Modo Oscuro / Claro**.
+> [!IMPORTANT]
+> **Alcance y honestidad científica:** Las plataformas institucionales con cientos de miles de líneas de código (`+800K LOC`) constituyen la **motivación y el dominio problema** de esta investigación — **no** el tamaño del sandbox sintético actualmente validado.
 
 ---
 
-## <img src="./assets/icons/layers.svg" width="17" height="17" align="center" alt="" /> &nbsp;Los 4 Pilares de la Arquitectura de Contexto
+## Arquitectura Conceptual: 4 Capas + Dimensión Transversal
 
-No se trata únicamente de ampliar la ventana de contexto, sino de **aumentar la pureza, relevancia y trazabilidad** de lo que entra en ella.
-
-<p align="center">
-  <img src="./assets/architecture-context-engineering.svg" width="100%" alt="Arquitectura de Ingeniería de Contexto — 4 Capas y Ciclo de Vida de 6 Fases" />
-</p>
-
-| Pilar | Rol dentro del sistema | Problema que evita |
+| Capa | Nombre | Qué gobierna |
 | :--- | :--- | :--- |
-| **1. `AGENTS.md`** | Define límites, comandos, reglas de entorno y umbrales de lectura (`>= 1.000` líneas = lectura parcial). | Desbordamiento de contexto y ediciones fuera de alcance. |
-| **2. Modular Skills** | Inyecta estándares especializados **solo** cuando la tarea lo requiere. | Ruido en el prompt y respuestas genéricas. |
-| **3. Mapas de Esquema** | Expone contratos de tablas, vistas y procedimientos almacenados mediante búsquedas puntuales. | Alucinación de columnas, rutas y SPs inexistentes. |
-| **4. Verificación Atómica** | Checklist de seguridad (SQL parametrizado, validación backend, permisos) y pruebas dirigidas. | Regresiones silenciosas y fallos de seguridad. |
+| **`C1`** | **Context Governance** | Autoridad explícita (`A1 > A2 > A3 > A4 > A5`), prioridad, vigencia y resolución de conflictos. |
+| **`C2`** | **Adaptive Knowledge Retrieval** | Recuperación modular orientada a tarea que reduce omisiones y ruido. |
+| **`C3`** | **Contract & Dependency Integrity** | Preservación de interfaces, esquemas SQL, APIs y enums RBAC (separa *fail-closed* de *fail-open*). |
+| **`C4`** | **Evidence-Based Verification** | Niveles de evidencia `E1–E5`, pruebas, análisis estático, diff mínimo y seguridad independiente. |
+| **Transversal** | **Evaluation & Traceability** | Registro reproducible (`trace_bundle_id`) de fuentes, decisiones, diffs, salidas y errores. |
+
+Detalle completo y taxonomía operacional **`MF-01`–`MF-08`** (9 campos + protocolo inter-evaluador con Cohen's κ): [`VERICONTEXT_FRAMEWORK.md`](./VERICONTEXT_FRAMEWORK.md).
 
 ---
 
-## <img src="./assets/icons/flask.svg" width="17" height="17" align="center" alt="" /> &nbsp;Rigor Científico y Estado de la Evidencia
+## Estado Empírico y Transparencia Total
 
-Para mantener total transparencia técnica y rigor en **revisión por pares**, este repositorio separa explícitamente dos planos:
+### Piloto histórico v1.0 (congelado e inmutable)
+- **Archivo:** [`results/runs.csv`](./results/runs.csv) (`26` filas: `12` pares evaluados + `1` par vacío `T1-01/gemini-neon`).
+- **Resultado registrado:** `Baseline = 12/12 (100.0%)` vs. `IA-Agent = 11/12 (91.7%)`, McNemar exacto `p = 1.000`.
+- **Hallazgo exploratorio clave:** El único fallo (`T5-01`, `run=2`) falló **cerrado** (*fail-closed*: protegió `401`/`403` pero comparó `'admin'` en lugar de `'ADMIN'`). En v2.0 esto se clasifica como **violación contractual** (`contract_violations`), distinta de una **regresión de seguridad** (`security_regressions`).
+- **Auditoría y checksums SHA-256:** [`docs/FASE0_AUDITORIA_QUIRURGICA.md`](./docs/FASE0_AUDITORIA_QUIRURGICA.md).
 
-- **Implementado en práctica real:** arquitectura de 4 pilares, reglas operativas de lectura quirúrgica, skills modulares bajo demanda, flujos multi-repositorio y checklist de seguridad aplicados en un ecosistema institucional real (`Angular 18` + `Node.js/Express` + `SQL Server`).
-- **Evaluación empírica formal (en curso):** el protocolo controlado **Baseline (sin gobernanza) vs. IA-Agent (con gobernanza)** está documentado en [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md) para registrar mediciones reproducibles por tarea (`20–30` tareas, tokens reales, turnos, tasa de compilación/tests, referencias inexistentes y violaciones de seguridad) con datos anonimizados.
-
-> [!NOTE]
-> Los perfiles comparativos de modelos mostrados en la vista web son **referencias operativas cualitativas** y **no sustituyen** la evaluación empírica pareada definida en [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
+### Reconstrucción VeriContext v2.0 (en ejecución por fases)
+- [x] **Fase 0:** Auditoría quirúrgica y congelamiento SHA-256 de la línea base v1.0.
+- [x] **Fase 1:** Matriz de literatura, brecha científica, `RQ1–RQ4`, `H1–H4` y [`paper/references.bib`](./paper/references.bib) (`31` referencias verificadas).
+- [x] **Fase 2:** [`VERICONTEXT_FRAMEWORK.md`](./VERICONTEXT_FRAMEWORK.md) con autoridad `A1–A5`, evidencia `E1–E5` y taxonomía operacional `MF-01`–`MF-08`.
+- [x] **Fase 3:** [`VERICONTEXT_PROTOCOL_V2.md`](./VERICONTEXT_PROTOCOL_V2.md) (ablación **`B0–B4`**), [`paper/TASK_BANK_V2.md`](./paper/TASK_BANK_V2.md) (`24` tareas `T1–T6` + `4` controles) y [`results/runs_v2.template.csv`](./results/runs_v2.template.csv).
+- [x] **Fase 4:** [`benchmark_sandbox/verify_v2.py`](./benchmark_sandbox/verify_v2.py) (`V-01`–`V-10` corregidos), [`paper/analyze_results_v2.py`](./paper/analyze_results_v2.py) (`A-01`–`A-08` corregidos), suite [`tests/test_vericontext_v2.py`](./tests/test_vericontext_v2.py) (`14/14 PASS`), [`LICENSE`](./LICENSE), [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`SECURITY.md`](./SECURITY.md) y actualización de [`index.html`](./index.html).
+- [ ] **Fase 5:** Piloto de calibración con telemetría completa de tokens/latencia y análisis de potencia.
+- [ ] **Fase 6:** Ejecución confirmatoria `B0–B4` y análisis inferencial (Holm-Bonferroni / GLMM).
+- [ ] **Fase 7:** Forense de prueba y errores + validación inter-evaluador (Cohen's κ).
+- [ ] **Fase 8:** Manuscrito VeriContext v2.0 (12 secciones) y paquete de reproducibilidad.
 
 ---
 
-## <img src="./assets/icons/folder.svg" width="17" height="17" align="center" alt="" /> &nbsp;Estructura del Repositorio
+## Verificación Rápida
 
-```text
-IA-Agent/
-├── index.html                        # Caso de estudio interactivo (ES/EN, Dark/Light, Canvas)
-├── README.md                         # Documentación principal del proyecto y caso de estudio
-├── CONTEXT_SYSTEMATIZATION.md        # Taxonomía, matriz de decisión, modos de falla y madurez
-├── RESEARCH_PROTOCOL.md              # Protocolo reproducible para evaluación empírica
-├── paper/
-│   ├── main.tex                      # Manuscrito IMRyD en LaTeX (listo para Overleaf)
-│   ├── references.bib                # Referencias base verificadas en formato BibTeX
-│   ├── TASK_BANK.md                  # Banco de 24 tareas anonimizadas (T1–T6)
-│   ├── analyze_results.py            # Script estadístico (Wilcoxon / McNemar / LaTeX)
-│   └── SUBMISSION_KIT.md             # Revistas $0, Zenodo DOI, Cover Letter y checklist
-├── results/
-│   └── runs.template.csv             # Plantilla CSV para registrar corridas reales
-├── benchmark_sandbox/
-│   ├── build_sandbox.py              # Generador determinista del repo espejo anonimizado
-│   ├── verify.py                     # Evaluador automático (task_pass, OOS, seguridad, WCAG)
-│   ├── AGENTS.md                     # Reglas usadas solo en condición B (ia_agent)
-│   └── src/                          # Fixtures sintéticos (>3.5K LOC, 5 réplicas, API, SQL, RBAC, CSS)
-├── templates/
-│   └── AGENTS.template.md            # Plantilla genérica y anonimizada lista para reutilizar
-├── assets/
-│   ├── icons/                        # Iconos SVG monocromáticos estilo macOS / SF Symbols
-│   ├── cursor_chat_agent_skills.jpg
-│   ├── linkedin_destacados_sgi_ai.jpg
-│   ├── sgi_context_architecture_pillars.jpg
-│   └── whatsapp_status_sgi_ai.jpg
-└── .github/workflows/pages.yml       # Despliegue automático a GitHub Pages
+```bash
+# Ejecutar suite de pruebas unitarias e integridad de checksums v1.0
+py -m unittest discover -s tests -v
+
+# Verificador v2.0 sobre el sandbox sintético
+py benchmark_sandbox/verify_v2.py --all
+
+# Pipeline estadístico v2.0 (ablación B0-B4, Holm-Bonferroni, Cliff's delta, IC bootstrap)
+py paper/analyze_results_v2.py --input results/runs_v2.csv --out paper/summary_report_v2.md
 ```
 
----
-
-## <img src="./assets/icons/terminal.svg" width="17" height="17" align="center" alt="" /> &nbsp;Cómo Reutilizar este Enfoque
-
-1. Copia [`templates/AGENTS.template.md`](./templates/AGENTS.template.md) a la raíz de tu repositorio como `AGENTS.md`.
-2. Sustituye los campos `[ENTRE_CORCHETES]` con el stack real, comandos de prueba y rutas críticas de tu sistema.
-3. Lista explícitamente tus **archivos grandes** (umbral recomendado: `>= 1.000` líneas) y las carpetas generadas que deben excluirse de búsquedas.
-4. Define tu **checklist mínimo de seguridad** (validación, SQL parametrizado, permisos backend, secretos).
-5. Si deseas medir el impacto real en tu equipo, sigue la rúbrica de [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
+*(En Linux/macOS sustituye `py` por `python3`.)*
 
 ---
 
-## <img src="./assets/icons/shield.svg" width="17" height="17" align="center" alt="" /> &nbsp;Privacidad, Seguridad y Ética
+## Gobernanza, Privacidad y Licencia
 
-Este repositorio **no contiene** código fuente privado, credenciales, tokens, esquemas confidenciales, URLs internas ni datos personales reales de la institución. Todos los ejemplos, plantillas y escenarios de evaluación están **anonimizados o son sintéticos**.
-
----
-
-## <img src="./assets/icons/roadmap.svg" width="17" height="17" align="center" alt="" /> &nbsp;Estado y Hoja de Ruta
-
-- [x] Caso de estudio interactivo desplegado en GitHub Pages (`index.html`).
-- [x] Plantilla abierta y reutilizable [`templates/AGENTS.template.md`](./templates/AGENTS.template.md).
-- [x] Sistematización formal de contexto [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md).
-- [x] Protocolo formal de evaluación empírica [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
-- [x] **Paquete de replicabilidad archivado con DOI oficial en Zenodo:** [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271).
-- [x] **Preprint enviado a *Preprints.org* (ID `252074`, pendiente de verificación).** *(Envío previo a *IEEE Software* rechazado en revisión inicial el 21 de dic. de 2026.)*
-- [ ] Expansión confirmatoria (`N >= 24` tareas multi-archivo con telemetría de tokens).
+- **Licencia:** [MIT License](./LICENSE).
+- **Cómo contribuir:** [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- **Seguridad y divulgación responsable:** [`SECURITY.md`](./SECURITY.md).
+- **Privacidad:** Cero código fuente privado, credenciales, esquemas confidenciales o datos personales institucionales.
 
 ---
 
-## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;Cita
+## Cita
 
 <details>
-<summary>Mostrar referencia BibTeX (DOI: 10.5281/zenodo.25423271)</summary>
+<summary>Mostrar referencia BibTeX histórica (Zenodo v1.0.1 — DOI: 10.5281/zenodo.25423271)</summary>
 
 ```bibtex
 @misc{mejia2026iaagent,
   author       = {Mejía Romero, Luis Leonel},
-  title        = {IA a Escala Institucional: Ingeniería de Contexto, Arquitectura de Agentes y Gobernanza en Sistemas de +800K Líneas de Código},
+  title        = {Context Engineering at Institutional Scale: Governing AI Coding Agents Across 800,000+ Lines of Code},
   year         = {2026},
   publisher    = {Zenodo},
   version      = {v1.0.1},
   doi          = {10.5281/zenodo.25423271},
   url          = {https://doi.org/10.5281/zenodo.25423271},
-  note         = {Interactive case study: https://leonel59.github.io/IA-Agent/}
+  note         = {Historical v1.0 archive; active v2.0 framework: VeriContext (https://leonel59.github.io/IA-Agent/)}
 }
 ```
 
@@ -156,8 +117,8 @@ Este repositorio **no contiene** código fuente privado, credenciales, tokens, e
 
 ---
 
-## <img src="./assets/icons/person.svg" width="17" height="17" align="center" alt="" /> &nbsp;Autor
+## Autor
 
 **Luis Leonel Mejía Romero**  
-Ingeniería de Sistemas · Arquitectura de Software, Sistemas CRIS & Ingeniería de Contexto para Agentes de IA  
-[GitHub](https://github.com/Leonel59) · [Sitio Interactivo](https://leonel59.github.io/IA-Agent/)
+Ingeniería de Sistemas · DICIHT — Universidad Nacional Autónoma de Honduras (UNAH)  
+[ORCID](https://orcid.org/0009-0002-4199-7460) · [GitHub](https://github.com/Leonel59) · [Sitio Interactivo](https://leonel59.github.io/IA-Agent/)

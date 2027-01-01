@@ -2,150 +2,103 @@
 
 **Languages:** [Español](./README.md) · **English**
 
-# Institutional-Scale AI: +800K Lines of Code
+# VeriContext
 
-**Context Engineering, Agent Architecture, and Technical Governance for Real-World Enterprise Systems**
+**Verifiable Context Governance for AI Coding Agents**
 
-*Case study grounded in UNAH's SGI (Institutional Management System) ecosystem*
+*A scientific framework and experimental protocol to govern, retrieve, constrain, and verify the context used by coding agents in complex software maintenance.*
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423271.svg)](https://doi.org/10.5281/zenodo.25423271)
-[![Live Demo](https://img.shields.io/badge/Interactive_Case_Study-GitHub_Pages-0071e3?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
-[![Stack](https://img.shields.io/badge/Stack-Angular_18_%7C_Node.js_%7C_SQL_Server-1d1d1f?style=flat-square)](https://github.com/Leonel59/IA-Agent)
-[![Methodology](https://img.shields.io/badge/Method-Context_Engineering-5e5ce6?style=flat-square)](./CONTEXT_SYSTEMATIZATION.md)
-[![Benchmark](https://img.shields.io/badge/Benchmark-Protocol_v1.0-30d158?style=flat-square)](./RESEARCH_PROTOCOL.md)
-[![Status](https://img.shields.io/badge/Preprint-Preprints.org_252074_(Pending_Check)-0ea5e9?style=flat-square)](./paper/main.tex)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square)](./LICENSE)
+[![DOI v1.0.1](https://img.shields.io/badge/Zenodo_v1.0.1-10.5281%2Fzenodo.25423271-2563eb?style=flat-square)](https://doi.org/10.5281/zenodo.25423271)
+[![Live Demo](https://img.shields.io/badge/Interactive_Site-GitHub_Pages-10b981?style=flat-square&logo=githubpages&logoColor=white)](https://leonel59.github.io/IA-Agent/)
+[![Framework](https://img.shields.io/badge/Framework-VeriContext_v2.0-7c3aed?style=flat-square)](./VERICONTEXT_FRAMEWORK.md)
+[![Protocol](https://img.shields.io/badge/Protocol-Ablation_B0--B4-f59e0b?style=flat-square)](./VERICONTEXT_PROTOCOL_V2.md)
+[![Tests](https://img.shields.io/badge/Unit_Tests-14%2F14_PASS-22c55e?style=flat-square)](./tests/test_vericontext_v2.py)
 
-[Interactive Site](https://leonel59.github.io/IA-Agent/) · [Architecture](#the-4-pillars-of-context-architecture) · [Systematization](./CONTEXT_SYSTEMATIZATION.md) · [Protocol](./RESEARCH_PROTOCOL.md) · [AGENTS.md Template](./templates/AGENTS.template.md) · [Cite](#how-to-cite)
+[Interactive Site](https://leonel59.github.io/IA-Agent/) · [Framework v2.0](./VERICONTEXT_FRAMEWORK.md) · [Protocol B0–B4](./VERICONTEXT_PROTOCOL_V2.md) · [Task Bank T1–T6](./paper/TASK_BANK_V2.md) · [Phase 0 Audit](./docs/FASE0_AUDITORIA_QUIRURGICA.md) · [Phase 1 Literature](./docs/FASE1_LITERATURA_Y_POSICIONAMIENTO.md) · [Cite](#citation)
 
 </div>
 
 ---
 
-## <img src="./assets/icons/target.svg" width="17" height="17" align="center" alt="" /> &nbsp;Core Thesis
+## Scientific Pivot: From IA-Agent (v1.0) to VeriContext (v2.0)
 
-> **In real-world software, language models do not fail from a lack of intelligence—they fail from a lack of context architecture.**
+Following initial review of v1.0, this project shifted from presenting a context-engineering tool (*IA-Agent*) to defending a testable scientific research agenda:
 
-Demos showing AI building apps in 30 seconds do not reflect maintaining institutional systems spanning **hundreds of thousands of lines of code**, security audits, strict role-based access control (RBAC), and relational databases with critical logic inside stored procedures.
+> **How can we govern, retrieve, constrain, and verify the context consumed by AI coding agents during complex software maintenance so that their interventions are technically justifiable, reproducible, and compatible with existing system contracts?**
 
-This repository documents and standardizes a practical **Context Engineering** methodology designed so AI coding agents operate with **surgical reads, respect for system contracts, and zero destructive edits**, alongside an interactive bilingual site, a formal systematization, a synthetic benchmark sandbox, and a **preprint submitted to *Preprints.org* (ID `252074`, pending screening)**.
+**Core hypothesis (not assumed as fact):** reliability in agent-assisted maintenance depends not solely on raw model capability, but also on context governance, the integrity of retrieved contracts, and independent evidence verifying the resulting changes.
 
----
-
-## <img src="./assets/icons/globe.svg" width="17" height="17" align="center" alt="" /> &nbsp;Interactive Experience
-
-The live site at **[leonel59.github.io/IA-Agent](https://leonel59.github.io/IA-Agent/)** includes:
-
-- **Visual contrast:** naive prompting vs. governed Context Engineering on massive codebases.
-- **Real-time animations** (`Canvas` at 60 FPS) illustrating a governed agent workflow.
-- **Failure-mode explorer (`MF-01`–`MF-08`)** filterable by context layer (`C1–C4`).
-- **Interactive `AGENTS.md` generator** with live preview, copy, and `.md` download.
-- **2026 model role profile:** `Gemini Carbon`, `Orchestrator (Neon + Helium)`, `Gemini Neon`, `Gemini Helium`, `Claude Opus 5.5`, `Claude Sonnet 5.5`, and `Cursor Composer 2.5`.
-- **Full ES / EN toggle** and **Light / Dark modes**.
+> [!IMPORTANT]
+> **Scope & scientific honesty:** Large institutional platforms (`+800K LOC`) serve as the **motivating domain** for this research—**not** as the empirically validated size of the current synthetic sandbox.
 
 ---
 
-## <img src="./assets/icons/layers.svg" width="17" height="17" align="center" alt="" /> &nbsp;The 4 Pillars of Context Architecture
+## Conceptual Architecture: 4 Layers + Transversal Dimension
 
-The goal is not merely expanding the context window, but **increasing the purity, relevance, and traceability** of everything entering it.
-
-<p align="center">
-  <img src="./assets/architecture-context-engineering.en.svg" width="100%" alt="Context Engineering Architecture — 4 Layers and 6-Phase Lifecycle" />
-</p>
-
-| Pillar | Role in the system | Failure mode prevented |
+| Layer | Name | Responsibility |
 | :--- | :--- | :--- |
-| **1. `AGENTS.md` (C1)** | Defines boundaries, shell rules, security policy, and partial-read thresholds (`>= 1,000` lines). | Context overflow and out-of-scope edits. |
-| **2. Modular Skills (C2)** | Loads specialized domain standards **only** when the task requires them. | Prompt noise and generic advice. |
-| **3. Schema & Contract Maps (C3)** | Surfaces real tables, views, enums, and stored procedures through scoped searches. | Hallucinated columns, routes, and SPs. |
-| **4. Atomic Verification (C4)** | Enforces a server-side security checklist and targeted automated checks. | Silent regressions and security bypasses. |
+| **`C1`** | **Context Governance** | Explicit source authority (`A1 > A2 > A3 > A4 > A5`), priority, freshness, and conflict resolution. |
+| **`C2`** | **Adaptive Knowledge Retrieval** | Task-driven modular retrieval minimizing both omission and noise. |
+| **`C3`** | **Contract & Dependency Integrity** | Preservation of interfaces, SQL schemas, APIs, and RBAC enums (separates *fail-closed* from *fail-open*). |
+| **`C4`** | **Evidence-Based Verification** | Evidence tiers `E1–E5`, targeted tests, static checks, diff scope, and security verification. |
+| **Transversal** | **Evaluation & Traceability** | Reproducible run bundle (`trace_bundle_id`) capturing sources, decisions, diffs, outputs, and errors. |
+
+Full specification and operational **`MF-01`–`MF-08`** taxonomy (9 fields + Cohen's κ inter-rater protocol): [`VERICONTEXT_FRAMEWORK.md`](./VERICONTEXT_FRAMEWORK.md).
 
 ---
 
-## <img src="./assets/icons/flask.svg" width="17" height="17" align="center" alt="" /> &nbsp;Empirical Status & Transparency
+## Empirical Status & Transparency
 
-- **Pilot dataset (`results/runs.csv`):** `N = 12` scored paired runs (`24` executions) comparing unconstrained *Baseline* vs. *IA-Agent* across two rounds (IDE pilot + isolated CLI round with symptom-only prompts).
-- **Results:** *Baseline* `12/12 (100.0%)` vs. *IA-Agent* `11/12 (91.7%)`, exact McNemar `p = 1.000`, `0` out-of-scope edits. The single failure (`T5-01`) failed **closed** (correctly enforced `401`/`403`, but checked `'admin'` lowercase instead of `'ADMIN'`), illustrating why explicit Layer C3 contracts matter.
-- **Replication package:** archived permanently on Zenodo (**[`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271)**, release `v1.0.1`).
+### Frozen v1.0 pilot (immutable historical baseline)
+- **File:** [`results/runs.csv`](./results/runs.csv) (`26` rows: `12` scored pairs + `1` empty pair `T1-01/gemini-neon`).
+- **Observed outcome:** `Baseline = 12/12 (100.0%)` vs. `IA-Agent = 11/12 (91.7%)`, exact McNemar `p = 1.000`.
+- **Exploratory finding:** The sole failure (`T5-01`, `run=2`) failed **closed** (enforced `401`/`403`, but checked `'admin'` lowercase instead of `'ADMIN'`). In v2.0, this is cleanly separated as a **contract violation** (`contract_violations`), distinct from a **security regression** (`security_regressions`).
+- **Audit & SHA-256 checksums:** [`docs/FASE0_AUDITORIA_QUIRURGICA.md`](./docs/FASE0_AUDITORIA_QUIRURGICA.md).
 
-> [!NOTE]
-> The model role profiles shown on the web page are **qualitative operational references**, not official third-party benchmark scores.
+### VeriContext v2.0 Phased Reconstruction
+- [x] **Phase 0:** Surgical baseline audit & SHA-256 freeze of v1.0 artifacts.
+- [x] **Phase 1:** Literature matrix, research gap, `RQ1–RQ4`, `H1–H4`, and [`paper/references.bib`](./paper/references.bib) (`31` verified references).
+- [x] **Phase 2:** [`VERICONTEXT_FRAMEWORK.md`](./VERICONTEXT_FRAMEWORK.md) (`A1–A5` authority, `E1–E5` evidence, operational `MF-01`–`MF-08`).
+- [x] **Phase 3:** [`VERICONTEXT_PROTOCOL_V2.md`](./VERICONTEXT_PROTOCOL_V2.md) (**`B0–B4`** ablation), [`paper/TASK_BANK_V2.md`](./paper/TASK_BANK_V2.md) (`24` tasks `T1–T6` + `4` controls), and [`results/runs_v2.template.csv`](./results/runs_v2.template.csv).
+- [x] **Phase 4:** [`benchmark_sandbox/verify_v2.py`](./benchmark_sandbox/verify_v2.py) (`V-01`–`V-10` fixed), [`paper/analyze_results_v2.py`](./paper/analyze_results_v2.py) (`A-01`–`A-08` fixed), [`tests/test_vericontext_v2.py`](./tests/test_vericontext_v2.py) (`14/14 PASS`), [`LICENSE`](./LICENSE), [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`SECURITY.md`](./SECURITY.md), and refreshed [`index.html`](./index.html).
+- [ ] **Phase 5:** Calibration pilot with complete token/latency telemetry and power analysis.
+- [ ] **Phase 6:** Confirmatory `B0–B4` execution and inferential analysis (Holm-Bonferroni / GLMM).
+- [ ] **Phase 7:** Error forensics and inter-rater reliability validation (Cohen's κ).
+- [ ] **Phase 8:** VeriContext v2.0 12-section manuscript and replication package.
 
 ---
 
-## <img src="./assets/icons/folder.svg" width="17" height="17" align="center" alt="" /> &nbsp;Repository Structure
+## Quick Verification
 
-```text
-IA-Agent/
-├── index.html                        # Interactive case study (ES/EN, Dark/Light, Generator, Explorer)
-├── README.md                         # Primary documentation (Spanish)
-├── README.en.md                      # English documentation (this file)
-├── CONTEXT_SYSTEMATIZATION.md        # 4-layer taxonomy, decision matrix, MF-01..MF-08, maturity model
-├── RESEARCH_PROTOCOL.md              # Reproducible paired empirical protocol + pilot v2 learnings
-├── paper/
-│   ├── main.tex                      # Extended IMRyD manuscript (LaTeX / Overleaf)
-│   ├── references.bib                # 26 verified academic references (BibTeX)
-│   ├── TASK_BANK.md                  # 24 anonymized benchmark tasks (T1–T6)
-│   ├── analyze_results.py            # Statistical script (Wilcoxon/Sign, exact McNemar, LaTeX tables)
-│   ├── summary_report.md             # Generated pilot statistical summary
-│   ├── tables_generated.tex          # Generated LaTeX table
-│   └── ieee_software/                # Prior IEEE Software draft & cover letter (archived)
-├── results/
-│   ├── runs.template.csv             # Clean CSV schema template
-│   └── runs.csv                      # Scored pilot runs (12 pairs / 24 executions)
-├── benchmark_sandbox/
-│   ├── build_sandbox.py              # Deterministic synthetic fixture generator
-│   ├── verify.py                     # Automated verifier (task_pass, OOS, security, WCAG 2.2)
-│   ├── AGENTS.md                     # Rules loaded only in Condition B (ia_agent)
-│   └── src/                          # Synthetic fixtures (>3.5K LOC, 5 siblings, API, SQL, RBAC, CSS)
-├── templates/
-│   └── AGENTS.template.md            # Generic, anonymized reusable template
-├── assets/
-│   ├── architecture-context-engineering.svg
-│   ├── favicon.svg
-│   └── icons/                        # Monochrome macOS / SF-Symbols-inspired SVG icons
-└── .github/workflows/pages.yml       # GitHub Pages workflow
+```bash
+# Run unit tests and v1.0 baseline immutability checks
+py -m unittest discover -s tests -v
+
+# Run v2.0 verifier on the synthetic sandbox
+py benchmark_sandbox/verify_v2.py --all
+
+# Run v2.0 statistical analysis pipeline (B0-B4, Holm-Bonferroni, Cliff's delta, bootstrap CI)
+py paper/analyze_results_v2.py --input results/runs_v2.csv --out paper/summary_report_v2.md
 ```
 
----
-
-## <img src="./assets/icons/terminal.svg" width="17" height="17" align="center" alt="" /> &nbsp;Quick Start
-
-1. Copy [`templates/AGENTS.template.md`](./templates/AGENTS.template.md) to your repository root as `AGENTS.md` (or use the interactive generator on the live site).
-2. To run the synthetic verifier locally:
-   ```bash
-   python benchmark_sandbox/build_sandbox.py
-   python benchmark_sandbox/verify.py --all
-   ```
-3. To regenerate the statistical report and LaTeX table:
-   ```bash
-   python paper/analyze_results.py --input results/runs.csv --out paper
-   ```
+*(On Linux/macOS replace `py` with `python3`.)*
 
 ---
 
-## <img src="./assets/icons/shield.svg" width="17" height="17" align="center" alt="" /> &nbsp;Privacy, Security & Ethics
+## Governance, Privacy & License
 
-This repository contains **no proprietary source code, credentials, tokens, confidential schemas, internal URLs, or personal institutional data**. All examples, templates, and sandbox fixtures are **anonymized or synthetic**.
-
----
-
-## <img src="./assets/icons/roadmap.svg" width="17" height="17" align="center" alt="" /> &nbsp;Status & Roadmap
-
-- [x] Interactive bilingual case study deployed on GitHub Pages (`index.html`).
-- [x] Open reusable template [`templates/AGENTS.template.md`](./templates/AGENTS.template.md) and interactive generator.
-- [x] Formal systematization [`CONTEXT_SYSTEMATIZATION.md`](./CONTEXT_SYSTEMATIZATION.md) and empirical protocol [`RESEARCH_PROTOCOL.md`](./RESEARCH_PROTOCOL.md).
-- [x] Reproducible synthetic sandbox + automated verifier (`benchmark_sandbox/verify.py`).
-- [x] Pilot evaluation recorded (`12` pairs, `24` executions) and analyzed (`paper/summary_report.md`).
-- [x] Replication package archived with official **Zenodo DOI: [`10.5281/zenodo.25423271`](https://doi.org/10.5281/zenodo.25423271)**.
-- [x] **Preprint submitted to *Preprints.org* (ID `252074`, pending screening).** *(Prior *IEEE Software* submission desk-rejected on Dec 21, 2026.)*
-- [ ] Follow-up expansion (`N >= 24` multi-file tasks with provider token telemetry).
+- **License:** [MIT License](./LICENSE).
+- **Contributing:** [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+- **Security Policy:** [`SECURITY.md`](./SECURITY.md).
+- **Privacy:** Zero proprietary source code, credentials, confidential schemas, or institutional personal data.
 
 ---
 
-## <img src="./assets/icons/book.svg" width="17" height="17" align="center" alt="" /> &nbsp;Citation
+## Citation
 
 <details>
-<summary>Show BibTeX citation (DOI: 10.5281/zenodo.25423271)</summary>
+<summary>Show historical BibTeX citation (Zenodo v1.0.1 — DOI: 10.5281/zenodo.25423271)</summary>
 
 ```bibtex
 @misc{mejia2026iaagent,
@@ -156,7 +109,7 @@ This repository contains **no proprietary source code, credentials, tokens, conf
   version      = {v1.0.1},
   doi          = {10.5281/zenodo.25423271},
   url          = {https://doi.org/10.5281/zenodo.25423271},
-  note         = {Interactive case study: https://leonel59.github.io/IA-Agent/}
+  note         = {Historical v1.0 archive; active v2.0 framework: VeriContext (https://leonel59.github.io/IA-Agent/)}
 }
 ```
 
@@ -164,8 +117,8 @@ This repository contains **no proprietary source code, credentials, tokens, conf
 
 ---
 
-## <img src="./assets/icons/person.svg" width="17" height="17" align="center" alt="" /> &nbsp;Author
+## Author
 
 **Luis Leonel Mejía Romero**  
-Systems Engineer · Full-Stack Developer, DICIHT — Universidad Nacional Autónoma de Honduras (UNAH)  
-[ORCID](https://orcid.org/0009-0002-4199-7460) · [GitHub](https://github.com/Leonel59) · [Interactive Site](https://leonel59.github.io/IA-Agent/) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25423271)
+Systems Engineer · DICIHT — Universidad Nacional Autónoma de Honduras (UNAH)  
+[ORCID](https://orcid.org/0009-0002-4199-7460) · [GitHub](https://github.com/Leonel59) · [Interactive Site](https://leonel59.github.io/IA-Agent/)
